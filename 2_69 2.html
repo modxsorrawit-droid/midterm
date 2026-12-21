@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบทดสอบชีววิทยา - แนวข้อสอบกลางภาคเทอม 2 ปี 69</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Thai"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f0f9ff;
+            background-image: radial-gradient(at 0% 0%, hsla(168, 76%, 92%, 1) 0px, transparent 50%),
+                              radial-gradient(at 100% 0%, hsla(199, 89%, 92%, 1) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .explanation-box {
+            animation: fadeSlideDown 0.25s ease-out forwards;
+        }
+        @keyframes fadeSlideDown {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Sticky Header & Real-time Scoreboard -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-teal-100 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-sky-500 text-white flex items-center justify-center shadow-md shadow-teal-500/20 shrink-0">
+                        <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-bold bg-gradient-to-r from-teal-700 to-sky-700 bg-clip-text text-transparent leading-tight">
+                            แบบทดสอบชีววิทยา (ปรนัย 4 ตัวเลือก)
+                        </h1>
+                        <p class="text-xs text-slate-500 font-medium">แนวข้อสอบกลางภาคเทอม 2 ปี 69 • 50 ข้อ</p>
+                    </div>
+                </div>
+
+                <!-- Scoreboard Pills -->
+                <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>ถูก: <strong id="score-correct">0</strong></span>
+                    </div>
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200">
+                        <i data-lucide="x-circle" class="w-4 h-4"></i>
+                        <span>ผิด: <strong id="score-wrong">0</strong></span>
+                    </div>
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 text-sky-700 border border-sky-200">
+                        <i data-lucide="list-checks" class="w-4 h-4"></i>
+                        <span>ทำแล้ว: <strong id="score-answered">0</strong> / <strong id="score-total">50</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="mt-3 w-full bg-slate-200/80 rounded-full h-2 overflow-hidden flex">
+                <div id="bar-correct" class="bg-emerald-500 h-2 transition-all duration-300" style="width: 0%"></div>
+                <div id="bar-wrong" class="bg-rose-400 h-2 transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- Controls: Search, Action Buttons & Filter Tabs -->
+        <section class="space-y-4 mb-6">
+            <div class="flex flex-col sm:flex-row gap-3">
+                <!-- Search Input -->
+                <div class="relative flex-1">
+                    <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input
+                        type="text"
+                        id="search-input"
+                        placeholder="ค้นหาโจทย์ ตัวเลือก หรือเลขข้อ (เช่น เฟิน, พยาธิ, 12)..."
+                        class="w-full pl-11 pr-10 py-2.5 bg-white border border-slate-200 rounded-2xl shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500 text-sm transition-all"
+                    >
+                    <button id="clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 rounded-full">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button id="shuffle-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition-all active:scale-95">
+                        <i data-lucide="shuffle" class="w-4 h-4"></i>
+                        <span>สุ่มลำดับข้อ</span>
+                    </button>
+                    <button id="reveal-all-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-white hover:bg-teal-50 text-teal-700 border border-teal-200 rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition-all active:scale-95">
+                        <i data-lucide="eye" class="w-4 h-4"></i>
+                        <span id="reveal-all-text">ดูเฉลยทั้งหมด</span>
+                    </button>
+                    <button id="reset-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition-all active:scale-95">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>เริ่มใหม่</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="filter-tabs"></div>
+        </section>
+
+        <!-- Showing status -->
+        <div class="flex items-center justify-between text-xs sm:text-sm text-slate-500 mb-3 px-1">
+            <span id="showing-status">กำลังแสดง 50 จาก 50 ข้อ</span>
+            <span id="accuracy-badge" class="hidden font-semibold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full"></span>
+        </div>
+
+        <!-- Quiz Questions Container -->
+        <div id="quiz-container" class="space-y-4"></div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-16 px-4 bg-white/80 rounded-3xl border border-dashed border-slate-300">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center">
+                <i data-lucide="search-x" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-700 mb-1">ไม่พบข้อสอบที่ค้นหา</h3>
+            <p class="text-sm text-slate-500 mb-4">ลองเปลี่ยนคำค้นหาหรือกดดูหมวดหมู่ "ทั้งหมด"</p>
+            <button id="reset-filters-btn" class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-sm font-medium rounded-xl transition-colors">
+                ล้างตัวกรอง
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white/60 border-t border-slate-200/70 py-5 mt-8">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm text-slate-500">
+            <p>แบบทดสอบชีววิทยา • แนวข้อสอบกลางภาคเทอม 2 ปี 69 • บันทึกคำตอบและคะแนนอัตโนมัติในเบราว์เซอร์</p>
+        </div>
+    </footer>
+
+    <!-- Custom Confirm Modal -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl shadow-xl max-w-sm w-full p-6 border border-slate-100">
+            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center mb-4">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 mb-2">รีเซ็ตเริ่มทำใหม่ทั้งหมด?</h3>
+            <p class="text-sm text-slate-500 mb-6">คำตอบที่เลือกไว้และคะแนนทั้งหมดจะถูกล้างกลับเป็น 0 คุณต้องการดำเนินการต่อหรือไม่</p>
+            <div class="flex gap-3 justify-end">
+                <button id="modal-cancel" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors">ยกเลิก</button>
+                <button id="modal-confirm" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-500 hover:bg-rose-600 text-white shadow-sm transition-colors">รีเซ็ตทั้งหมด</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const choiceLabels = ["ก", "ข", "ค", "ง"];
+
+        // ข้อสอบปรนัย 4 ตัวเลือก ครบทั้ง 50 ข้อ (ข้อ 1-5, 7-32, 34-52)
+        const baseQuestions = [
+            {
+                id: 1, category: "โพรทิสตา & มอเนอรา",
+                question: "ข้อใดกล่าวถึงอาณาจักรโพรทิสตาได้อย่างถูกต้อง",
+                options: [
+                    "เป็นสิ่งมีชีวิตโพรคาริโอต ไม่มีเยื่อหุ้มนิวเคลียส",
+                    "เป็นสิ่งมีชีวิตยูคาริโอต ส่วนใหญ่เป็นเซลล์เดียว และไม่มีการเจริญเป็นเอ็มบริโอ",
+                    "มีผนังเซลล์เป็นไคทินทุกชนิดและดำรงชีวิตเป็นผู้ย่อยสลายเท่านั้น",
+                    "มีการพัฒนาเนื้อเยื่อและอวัยวะที่ซับซ้อนเหมือนพืชและสัตว์"
+                ],
+                answer: 1,
+                explanation: "โพรทิสต์เป็นสิ่งมีชีวิตยูคาริโอต (มีเยื่อหุ้มนิวเคลียส) มีทั้งเซลล์เดียวและหลายเซลล์ที่ยังไม่มีเนื้อเยื่อที่แท้จริงและไม่มีระยะเอ็มบริโอ"
+            },
+            {
+                id: 2, category: "โพรทิสตา & มอเนอรา",
+                question: "โพรทิสต์ในข้อใดเป็นสาเหตุให้เกิดปรากฏการณ์ขี้ปลาวาฬ (Red tide)",
+                options: [
+                    "ไดโนแฟลเจลเลต (Dinoflagellate)",
+                    "ไดอะตอม (Diatom)",
+                    "ยูกลีนา (Euglena)",
+                    "พารามีเซียม (Paramecium)"
+                ],
+                answer: 0,
+                explanation: "ไดโนแฟลเจลเลต เช่น Gymnodinium และ Gonyaulax เมื่อเพิ่มจำนวนอย่างรวดเร็วจะทำให้น้ำทะเลเปลี่ยนสีและอาจสร้างสารพิษได้"
+            },
+            {
+                id: 3, category: "โพรทิสตา & มอเนอรา",
+                question: "โพรทิสต์กลุ่มใดที่เคลื่อนที่โดยการใช้เท้าเทียม (Pseudopodia)",
+                options: [
+                    "พารามีเซียม (Paramecium)",
+                    "ยูกลีนา (Euglena)",
+                    "อะมีบา (Amoeba)",
+                    "พลาสโมเดียม (Plasmodium)"
+                ],
+                answer: 2,
+                explanation: "อะมีบาอยู่ในกลุ่มไรโซโปดา ใช้ไซโทพลาซึมที่ไหลเวียนยื่นออกมาเป็นเท้าเทียมเพื่อเคลื่อนที่และโอบล้อมอาหาร"
+            },
+            {
+                id: 4, category: "ฟังไจ",
+                question: "ข้อใดไม่เกี่ยวข้องกับสิ่งมีชีวิตจำพวกเห็ดรา",
+                options: [
+                    "มีผนังเซลล์ประกอบด้วยสารไคทิน",
+                    "ดำรงชีวิตเป็นผู้ย่อยสลายอินทรียสาร",
+                    "มีการสังเคราะห์ด้วยแสงโดยใช้คลอโรฟิลล์",
+                    "สืบพันธุ์ได้ทั้งแบบอาศัยเพศและไม่อาศัยเพศโดยใช้สปอร์"
+                ],
+                answer: 2,
+                explanation: "เห็ดรา (Fungi) ไม่มีคลอโรฟิลล์ จึงสร้างอาหารเองไม่ได้ ต้องหลั่งเอนไซม์ออกมาย่อยแล้วดูดซึมสารอาหาร"
+            },
+            {
+                id: 5, category: "ฟังไจ",
+                question: "ดอกเห็ดฟางหรือเห็ดนางรมที่เรานำมารับประทานเกิดจากโครงสร้างใด",
+                options: [
+                    "ราก ลำต้น และใบที่แท้จริง",
+                    "เส้นใยรา (Hypha/Mycelium) ที่รวมตัวกันอย่างหนาแน่น",
+                    "การสะสมแป้งภายในเซลล์พืช",
+                    "การรวมตัวของไซยาโนแบคทีเรีย"
+                ],
+                answer: 1,
+                explanation: "ดอกเห็ดคือส่วนของ fruiting body ที่เกิดจากเส้นใยไมซีเลียมรวมตัวกันเพื่อสร้างสปอร์ (Basidiospore)"
+            },
+            {
+                id: 7, category: "โพรทิสตา & มอเนอรา",
+                question: "ข้อใดเป็นลักษณะร่วมกันของพารามีเซียม ยีสต์ และสไปโรไจรา",
+                options: [
+                    "เป็นเซลล์โพรคาริโอตเหมือนกัน",
+                    "เป็นเซลล์ยูคาริโอตที่มีเยื่อหุ้มนิวเคลียสเหมือนกัน",
+                    "มีคลอโรฟิลล์และสังเคราะห์ด้วยแสงได้เหมือนกัน",
+                    "มีผนังเซลล์เป็นเพปทิโดไกลแคนเหมือนกัน"
+                ],
+                answer: 1,
+                explanation: "ทั้งพารามีเซียม ยีสต์ และสไปโรไจรา ต่างเป็นสิ่งมีชีวิตยูคาริโอตที่มีนิวเคลียสและออร์แกเนลล์ที่มีเยื่อหุ้ม"
+            },
+            {
+                id: 8, category: "โพรทิสตา & มอเนอรา",
+                question: "ลักษณะสำคัญที่สุดที่นำมาเป็นหลักในการจำแนกสาหร่ายออกเป็นกลุ่มๆ คือข้อใด",
+                options: [
+                    "ขนาดและความยาวของลำต้น",
+                    "ชนิดของรงควัตถุ (Pigment)",
+                    "จำนวนหนวดที่ใช้เคลื่อนที่",
+                    "แหล่งที่อยู่อาศัยในน้ำจืดหรือน้ำเค็ม"
+                ],
+                answer: 1,
+                explanation: "หลักสำคัญในการจำแนกสาหร่ายคือชนิดของรงควัตถุ เช่น คลอโรฟิลล์ แคโรทีนอยด์ ไฟโคบิลิน รวมถึงอาหารสะสมและผนังเซลล์"
+            },
+            {
+                id: 9, category: "ฟังไจ",
+                question: "ฟังไจที่อยู่เป็นเซลล์เดี่ยวๆ หรือสร้างซูโดไมซีเลียม ภายในแต่ละเซลล์มีนิวเคลียสเพียง 1 อัน คือข้อใด",
+                options: [
+                    "ราดำขนมปัง",
+                    "เห็ดหอม",
+                    "ยีสต์ (Yeast)",
+                    "ราเขียวเพนิซิลเลียม"
+                ],
+                answer: 2,
+                explanation: "ยีสต์เป็นฟังไจเซลล์เดียว สืบพันธุ์แบบไม่อาศัยเพศด้วยการแตกหน่อ ซึ่งอาจต่อกันเป็นสายคล้ายเส้นใยเรียกว่า ซูโดไมซีเลียม"
+            },
+            {
+                id: 10, category: "โพรทิสตา & มอเนอรา",
+                question: "ถ้านักเรียนต้องการเพิ่มสารประเภทไนโตรเจนให้กับต้นข้าวในนา โดยใช้สิ่งมีชีวิตข้างล่าง นักเรียนจะเลือกใช้ข้อใด",
+                options: [
+                    "แหนแดง (ที่มีแอนาบีนา) / ไซยาโนแบคทีเรีย",
+                    "ราดำบนขนมปัง",
+                    "สาหร่ายสีแดง",
+                    "อะมีบา"
+                ],
+                answer: 0,
+                explanation: "แอนาบีนา (Anabaena) ซึ่งเป็นไซยาโนแบคทีเรียที่อาศัยในโพรงใบแหนแดงสามารถตรึงแก๊สไนโตรเจนจากอากาศเปลี่ยนเป็นปุ๋ยให้ข้าวได้"
+            },
+            {
+                id: 11, category: "อาณาจักรพืช",
+                question: "พืชในข้อใดที่จัดอยู่ในกลุ่มเดียวกัน",
+                options: [
+                    "มอส ลิเวอร์เวิร์ต ฮอร์นเวิร์ต",
+                    "มอส สนสองใบ มะม่วง",
+                    "เฟิน ข้าวโพด กุหลาบ",
+                    "สนสามใบ หญ้าถอดปล้อง บัว"
+                ],
+                answer: 0,
+                explanation: "มอส ลิเวอร์เวิร์ต และฮอร์นเวิร์ต ต่างเป็นพืชไม่มีท่อลำเลียง (Bryophytes) เหมือนกัน"
+            },
+            {
+                id: 12, category: "อาณาจักรพืช",
+                question: "ถ้าท่านพบพืชมีลักษณะใบอ่อนม้วนงอ กลุ่มสปอร์อยู่ใต้ใบ มีราก ลำต้น ใบที่แท้จริง ท่านจะจัดพืชนี้ไว้ในไฟลัมใด",
+                options: [
+                    "ไบรโอไฟตา (Bryophyta)",
+                    "เทอโรไฟตา (Pterophyta)",
+                    "โคนิเฟอโรไฟตา (Coniferophyta)",
+                    "แอนโทไฟตา (Anthophyta)"
+                ],
+                answer: 1,
+                explanation: "ใบอ่อนม้วนงอ (Circinate vernation) และมีกลุ่มอับสปอร์ (Sorus) ใต้ใบเป็นลักษณะเด่นของเฟินในไฟลัมเทอโรไฟตา"
+            },
+            {
+                id: 13, category: "อาณาจักรพืช",
+                question: "วงชีวิตของมอสกับเฟินต่างกันอย่างไร",
+                options: [
+                    "มอสมีระยะสปอโรไฟต์เด่น เฟินมีระยะแกมีโทไฟต์เด่น",
+                    "มอสมีระยะแกมีโทไฟต์เด่น เฟินมีระยะสปอโรไฟต์เด่น",
+                    "มอสสร้างเมล็ดได้ แต่เฟินสร้างสปอร์",
+                    "เฟินไม่มีท่อลำเลียง แต่มอสมีท่อลำเลียง"
+                ],
+                answer: 1,
+                explanation: "มอสมีต้นสีเขียวที่เห็นทั่วไปคือแกมีโทไฟต์ (n) ส่วนเฟินมีต้นใหญ่ที่เห็นทั่วไปคือสปอโรไฟต์ (2n)"
+            },
+            {
+                id: 14, category: "อาณาจักรพืช",
+                question: "สนตามภูเขา เช่น สนสองใบ หรือสนสามใบ มีลักษณะที่แตกต่างจากพืชดอกอย่างไร",
+                options: [
+                    "ไม่มีท่อลำเลียงน้ำและอาหาร",
+                    "ไม่มีรังไข่และไม่มีผล เมล็ดเปลือย",
+                    "ไม่มีรากและลำต้นที่แท้จริง",
+                    "มีการปฏิสนธิซ้อนเกิดขึ้น"
+                ],
+                answer: 1,
+                explanation: "สนเป็นพืชกลุ่มจิมโนสเปิร์ม สร้างเมล็ดเปลือยบนแผ่นเกร็ดของโคน (Cone) ไม่มีดอกและไม่มีผลห่อหุ้มเมล็ด"
+            },
+            {
+                id: 15, category: "อาณาจักรพืช",
+                question: "พืชกลุ่มใดต่อไปนี้เป็นพืชดอก (Angiosperm)",
+                options: [
+                    "ข้าว มะม่วง กุหลาบ",
+                    "สนสองใบ ปรง แปะก๊วย",
+                    "มอส เฟิน หวายทะนอย",
+                    "หญ้าถอดปล้อง ตีนตุ๊กแก กระแตไต่ไม้"
+                ],
+                answer: 0,
+                explanation: "พืชดอก (แอนจิโอสเปิร์ม) มีดอกเป็นอวัยวะสืบพันธุ์ รังไข่เจริญเป็นผล และมีเมล็ดอยู่ภายในผล"
+            },
+            {
+                id: 16, category: "อาณาจักรพืช",
+                question: "พืชที่มีระบบท่อลำเลียง ในข้อใดที่มีการสร้างสปอร์รวมกันเป็นอวัยวะที่เรียกว่า สโตรบิลัส",
+                options: [
+                    "มอสและลิเวอร์เวิร์ต",
+                    "หญ้าถอดปล้องและตีนตุ๊กแก",
+                    "ข้าวและข้าวโพด",
+                    "มะม่วงและทุเรียน"
+                ],
+                answer: 1,
+                explanation: "สโตรบิลัส (Strobilus) คือกลุ่มของใบที่สร้างอับสปอร์มารวมตัวกันที่ปลายกิ่ง พบในหญ้าถอดปล้อง สามร้อยยอด และตีนตุ๊กแก"
+            },
+            {
+                id: 17, category: "อาณาจักรพืช",
+                question: "ลักษณะสำคัญของสิ่งมีชีวิตในอาณาจักรพืช คือข้อใด",
+                options: [
+                    "เป็นเซลล์โพรคาริโอต สังเคราะห์ด้วยแสงได้",
+                    "เป็นยูคาริโอตหลายเซลล์ มีผนังเซลล์เป็นเซลลูโลส และมีระยะเอ็มบริโอ",
+                    "เป็นยูคาริโอตหลายเซลล์ ไม่มีผนังเซลล์ เคลื่อนที่ได้",
+                    "เป็นยูคาริโอตเซลล์เดียว สะสมอาหารในรูปไกลโคเจน"
+                ],
+                answer: 1,
+                explanation: "พืชมีผนังเซลล์เป็นเซลลูโลส มีคลอโรฟิลล์ a และ b เก็บอาหารในรูปแป้ง และมีระยะเอ็มบริโอ"
+            },
+            {
+                id: 18, category: "อาณาจักรพืช",
+                question: "ซอรัส (Sorus) ของเฟินพบได้ที่บริเวณใด",
+                options: [
+                    "ปลายราก",
+                    "ด้านบนของแผ่นใบ",
+                    "ด้านล่างของแผ่นใบ (ท้องใบ)",
+                    "ภายในดอก"
+                ],
+                answer: 2,
+                explanation: "ซอรัสคือกลุ่มของอับสปอร์ (Sporangium) ที่เรียงตัวอยู่ด้านใต้ใบของเฟิน"
+            },
+            {
+                id: 19, category: "อาณาจักรพืช",
+                question: "พืชในข้อใดมีการสร้างสปอร์แต่ไม่มีทั้งผลและเมล็ด",
+                options: [
+                    "สนสองใบและปรง",
+                    "มอสและเฟิน",
+                    "มะละกอและแตงโม",
+                    "กล้วยและมะพร้าว"
+                ],
+                answer: 1,
+                explanation: "มอสและเฟินเป็นพืชไร้เมล็ด (Seedless plants) ที่ขยายพันธุ์โดยใช้สปอร์"
+            },
+            {
+                id: 20, category: "อาณาจักรพืช",
+                question: "พืชชนิดใดจัดเป็นเฟิน",
+                options: [
+                    "ปรง",
+                    "แปะก๊วย",
+                    "ผักกูดและข้าหลวงหลังลาย",
+                    "มอสและฮอร์นเวิร์ต"
+                ],
+                answer: 2,
+                explanation: "ผักกูด ข้าหลวงหลังลาย กระแตไต่ไม้ ย่านลิเภา และแหนแดง ล้วนจัดเป็นเฟิน"
+            },
+            {
+                id: 21, category: "อาณาจักรพืช",
+                question: "ข้อใดเป็นลักษณะของพืชที่เหมาะสมในการเจริญบนบก",
+                options: [
+                    "ไม่มีสารเคลือบผิวเพื่อให้ดูดซึมน้ำได้ทั่วตัว",
+                    "มีสารคิวตินเคลือบผิว มีปากใบ และมีระบบท่อลำเลียง",
+                    "มีขนอ่อนปกคลุมทั้งลำต้นแทนราก",
+                    "ไม่มีเนื้อเยื่อลำเลียงเพื่อลดน้ำหนักตัว"
+                ],
+                answer: 1,
+                explanation: "คิวตินช่วยป้องกันการสูญเสียน้ำ ปากใบช่วยแลกเปลี่ยนแก๊ส และท่อลำเลียงช่วยส่งน้ำและแร่ธาตุขึ้นสู่ส่วนยอด"
+            },
+            {
+                id: 22, category: "อาณาจักรพืช",
+                question: "จิมโนสเปิร์มและแอนจิโอสเปิร์มแตกต่างกันในข้อใด",
+                options: [
+                    "จิมโนสเปิร์มมีเมล็ดเปลือย แอนจิโอสเปิร์มมีผลห่อหุ้มเมล็ด",
+                    "จิมโนสเปิร์มไม่มีท่อลำเลียง แอนจิโอสเปิร์มมีท่อลำเลียง",
+                    "จิมโนสเปิร์มมีดอกสวยงาม แอนจิโอสเปิร์มไม่มีดอก",
+                    "จิมโนสเปิร์มสร้างสปอร์เท่านั้น แอนจิโอสเปิร์มสร้างเมล็ด"
+                ],
+                answer: 0,
+                explanation: "จิมโนสเปิร์ม (เมล็ดเปลือย) ไม่มีรังไข่ห่อหุ้ม ส่วนแอนจิโอสเปิร์ม (พืชดอก) มีดอก รังไข่เจริญเป็นผลหุ้มเมล็ด"
+            },
+            {
+                id: 23, category: "อาณาจักรพืช",
+                question: "ข้อใดเรียงลำดับพืชตามสายวิวัฒนาการจากต่ำไปสูงได้ถูกต้อง",
+                options: [
+                    "เฟิน → มอส → สน → พืชดอก",
+                    "มอส → เฟิน → สน → พืชดอก",
+                    "สน → มอส → เฟิน → พืชดอก",
+                    "มอส → สน → เฟิน → พืชดอก"
+                ],
+                answer: 1,
+                explanation: "วิวัฒนาการพืชเรียงจากไม่มีท่อลำเลียง (มอส) → ท่อลำเลียงไร้เมล็ด (เฟิน) → เมล็ดเปลือย (สน) → พืชดอก"
+            },
+            {
+                id: 24, category: "ฟังไจ",
+                question: "ราที่นำมาสกัดยาปฏิชีวนะเพนิซิลลิน (Penicillin) คือข้อใด",
+                options: [
+                    "Rhizopus",
+                    "Aspergillus",
+                    "Penicillium",
+                    "Saccharomyces"
+                ],
+                answer: 2,
+                explanation: "ยาเพนิซิลลินสกัดจากราในสกุล Penicillium (เช่น P. notatum) ค้นพบโดยอเล็กซานเดอร์ เฟลมมิง"
+            },
+            {
+                id: 25, category: "โพรทิสตา & มอเนอรา",
+                question: "แบคทีเรียเป็นเซลล์ชนิดเดียวกับสิ่งมีชีวิตในข้อใด",
+                options: [
+                    "ไซยาโนแบคทีเรีย (สาหร่ายสีเขียวแกมน้ำเงิน)",
+                    "อะมีบา",
+                    "ยีสต์",
+                    "สาหร่ายหางกระรอก"
+                ],
+                answer: 0,
+                explanation: "ทั้งแบคทีเรียและไซยาโนแบคทีเรียจัดอยู่ในอาณาจักรมอเนอรา เป็นเซลล์โพรคาริโอตเหมือนกัน"
+            },
+            {
+                id: 26, category: "โพรทิสตา & มอเนอรา",
+                question: "ลักษณะใดที่แสดงให้เห็นว่าราเมือก (Slime mold) มีส่วนคล้ายพืช",
+                options: [
+                    "มีการเคลื่อนที่แบบอะมีบา",
+                    "มีการสร้างสปอร์เพื่อสืบพันธุ์",
+                    "มีราก ลำต้น และใบที่แท้จริง",
+                    "สังเคราะห์ด้วยแสงได้ตลอดชีวิต"
+                ],
+                answer: 1,
+                explanation: "ในระยะสืบพันธุ์ ราเมือกจะสร้างอับสปอร์และสปอร์ที่มีผนังเซลล์เป็นเซลลูโลสคล้ายพืช"
+            },
+            {
+                id: 27, category: "อาณาจักรพืช",
+                question: "การจำแนกพืชดอกเป็นพืชใบเลี้ยงคู่และพืชใบเลี้ยงเดี่ยวในป่าจะต้องคำนึงถึงลักษณะใดเป็นอันดับแรก",
+                options: [
+                    "สีของกลีบดอก",
+                    "จำนวนใบเลี้ยงในเมล็ด (หรือสังเกตเส้นใบและระบบราก)",
+                    "ความสูงของลำต้น",
+                    "อายุของต้นไม้"
+                ],
+                answer: 1,
+                explanation: "เกณฑ์หลักคือจำนวนใบเลี้ยง โดยสังเกตภายนอกได้ง่ายจากเส้นใบขนาน/ร่างแห รากฝอย/รากแก้ว และจำนวนกลีบดอก"
+            },
+            {
+                id: 28, category: "อาณาจักรพืช",
+                question: "กลุ่มสิ่งมีชีวิตในข้อใดที่มีการปฏิสนธิซ้อน (Double fertilization)",
+                options: [
+                    "มอสและลิเวอร์เวิร์ต",
+                    "เฟินและหวายทะนอย",
+                    "สนและปรง",
+                    "พืชดอก (Angiosperm)"
+                ],
+                answer: 3,
+                explanation: "พืชดอกเท่านั้นที่มีการปฏิสนธิซ้อน สเปิร์มตัวที่ 1 ผสมกับไข่ได้ไซโกต (2n) ตัวที่ 2 ผสมกับโพลาร์นิวคลีไอได้เอนโดสเปิร์ม (3n)"
+            },
+            {
+                id: 29, category: "อาณาจักรสัตว์",
+                question: "ลักษณะอย่างหนึ่งของไฟลัมคอร์ดาตาซึ่งพบตอนเป็นตัวอ่อนแต่อาจไม่พบในระยะตัวแก่ คือข้อใด",
+                options: [
+                    "มีเปลือกแข็งหุ้มตัว",
+                    "โนโตคอร์ด (Notochord) และช่องเหงือกที่คอหอย",
+                    "ระบบเลือดแบบเปิด",
+                    "ทางเดินอาหารแบบไม่สมบูรณ์"
+                ],
+                answer: 1,
+                explanation: "ในสัตว์มีกระดูกสันหลังส่วนใหญ่ โนโตคอร์ดจะถูกแทนที่ด้วยกระดูกสันหลังเมื่อเจริญเป็นตัวเต็มวัย"
+            },
+            {
+                id: 30, category: "อาณาจักรสัตว์",
+                question: "ม้าและลาจัดแยกไว้ต่างสปีชีส์กัน เนื่องจากสาเหตุใด",
+                options: [
+                    "มีขนาดลำตัวและสีขนต่างกัน",
+                    "อาศัยอยู่ในคนละทวีปกัน",
+                    "ลูกผสม (ล่อ) เป็นหมัน ไม่สามารถสืบพันธุ์ต่อได้",
+                    "กินอาหารคนละชนิดกัน"
+                ],
+                answer: 2,
+                explanation: "ตามนิยามสปีชีส์ทางชีววิทยา สิ่งมีชีวิตสปีชีส์เดียวกันต้องผสมพันธุ์กันและให้กำเนิดลูกที่สืบพันธุ์ต่อได้ไม่เป็นหมัน"
+            },
+            {
+                id: 31, category: "อาณาจักรพืช",
+                question: "สิ่งมีชีวิตใดที่มีวงชีวิตแบบสลับ (Alternation of generations)",
+                options: [
+                    "แบคทีเรีย",
+                    "พืชทุกชนิด (เช่น มอส เฟิน) และสาหร่ายบางชนิด",
+                    "พยาธิตัวตืด",
+                    "เห็ดฟาง"
+                ],
+                answer: 1,
+                explanation: "วงชีวิตแบบสลับคือการสลับกันระหว่างระยะแกมีโทไฟต์ (n) และระยะสปอโรไฟต์ (2n)"
+            },
+            {
+                id: 32, category: "อาณาจักรสัตว์",
+                question: "พยาธิตัวกลมและพยาธิตัวแบนมีลักษณะเหมือนกันคือข้อใด",
+                options: [
+                    "มีช่องลำตัวที่แท้จริงเหมือนกัน",
+                    "มีสมมาตรแบบครึ่งซีกและเนื้อเยื่อ 3 ชั้น",
+                    "มีทางเดินอาหารแบบสมบูรณ์เหมือนกัน",
+                    "มีการลอกคราบเหมือนกัน"
+                ],
+                answer: 1,
+                explanation: "ทั้งสองกลุ่มมีเนื้อเยื่อ 3 ชั้นและสมมาตรแบบครึ่งซีกเหมือนกัน แต่ต่างกันที่ลักษณะช่องลำตัวและทางเดินอาหาร"
+            },
+            {
+                id: 34, category: "อาณาจักรสัตว์",
+                question: "ที่ส่วนหัว (Scolex) ของพยาธิตัวตืดประกอบด้วยโครงสร้างใด",
+                options: [
+                    "หนวดและเขี้ยวพิษ",
+                    "ปุ่มดูด (Sucker) และขอเกี่ยว (Hooks)",
+                    "ตาประกอบและปากแบบดูด",
+                    "ครีบและเหงือก"
+                ],
+                answer: 1,
+                explanation: "ปุ่มดูดและขอเกี่ยวที่ส่วนหัวของพยาธิตัวตืดใช้ยึดเกาะผนังลำไส้ของโฮสต์ไม่ให้หลุดออกไปพร้อมอาหาร"
+            },
+            {
+                id: 35, category: "อาณาจักรสัตว์",
+                question: "สารประกอบหลักที่เป็นองค์ประกอบของเปลือกกุ้งคืออะไร",
+                options: [
+                    "เซลลูโลส (Cellulose)",
+                    "ไคทิน (Chitin)",
+                    "เคราติน (Keratin)",
+                    "ซิลิกา (Silica)"
+                ],
+                answer: 1,
+                explanation: "สัตว์กลุ่มอาร์โทรโพดา เช่น กุ้ง ปู แมลง มีโครงร่างแข็งภายนอกที่มีสารไคทินเป็นองค์ประกอบหลัก"
+            },
+            {
+                id: 36, category: "อาณาจักรสัตว์",
+                question: "ข้อใดไม่ใช่ลักษณะของหมึกสาย",
+                options: [
+                    "มีระบบเลือดแบบปิด",
+                    "มีหนวดที่มีปุ่มดูดสำหรับจับเหยื่อ",
+                    "มีเปลือกแข็งหุ้มภายนอกและระบบเลือดแบบเปิด",
+                    "จัดอยู่ในไฟลัมมอลลัสกา"
+                ],
+                answer: 2,
+                explanation: "หมึกมีระบบเลือดแบบปิด มีหัวใจ 3 ดวง และหมึกสายไม่มีเปลือกแข็งหรือแกนแข็งภายในลำตัว"
+            },
+            {
+                id: 37, category: "อาณาจักรสัตว์",
+                question: "ลิ่นทะเล (Chiton) เป็นสัตว์พวกเดียวกับข้อใด",
+                options: [
+                    "ดาวทะเลและเม่นทะเล",
+                    "หอยและหมึก (ไฟลัมมอลลัสกา)",
+                    "กุ้งและปู",
+                    "ปลิงทะเลและปะการัง"
+                ],
+                answer: 1,
+                explanation: "ลิ่นทะเลอยู่ในไฟลัมมอลลัสกา มีแผ่นเปลือกเรียงซ้อนกัน 8 แผ่นบนหลัง"
+            },
+            {
+                id: 38, category: "อาณาจักรสัตว์",
+                question: "ลักษณะใดไม่ใช่ลักษณะของไฟลัมเอไคโนเดอร์มาตา",
+                options: [
+                    "อาศัยอยู่ในทะเลทั้งหมด",
+                    "ตัวเต็มวัยมีสมมาตรแบบรัศมี",
+                    "มีระบบท่อน้ำช่วยในการเคลื่อนที่",
+                    "ตัวเต็มวัยมีสมมาตรแบบครึ่งซีกและอาศัยในน้ำจืด"
+                ],
+                answer: 3,
+                explanation: "เอไคโนเดิร์ม (เช่น ดาวทะเล เม่นทะเล) อยู่ในทะเลทั้งหมด ตัวอ่อนมีสมมาตรครึ่งซีก แต่ตัวเต็มวัยมีสมมาตรแบบรัศมี"
+            },
+            {
+                id: 39, category: "อาณาจักรสัตว์",
+                question: "ข้อใดชี้ให้เห็นว่าสัตว์ปีกน่าจะมีวิวัฒนาการมาจากสัตว์เลื้อยคลาน",
+                options: [
+                    "เป็นสัตว์เลือดอุ่นเหมือนกัน",
+                    "มีเกล็ดที่ขา และออกลูกเป็นไข่ที่มีเปลือกหุ้ม",
+                    "มีหัวใจ 4 ห้องสมบูรณ์เหมือนกันทุกชนิด",
+                    "หายใจด้วยเหงือกในระยะตัวอ่อน"
+                ],
+                answer: 1,
+                explanation: "เกล็ดบนขาของนกและลักษณะไข่ที่มีเปลือกหุ้ม รวมถึงฟอสซิลอาร์คีออปเทอริกซ์ ชี้ถึงความสัมพันธ์กับสัตว์เลื้อยคลาน"
+            },
+            {
+                id: 40, category: "อาณาจักรสัตว์",
+                question: "สัตว์เลี้ยงลูกด้วยน้ำนมที่ใหญ่ที่สุดในโลกคืออะไร",
+                options: [
+                    "ช้างแอฟริกา",
+                    "ฉลามวาฬ",
+                    "วาฬสีน้ำเงิน (Blue whale)",
+                    "ยีราฟ"
+                ],
+                answer: 2,
+                explanation: "วาฬสีน้ำเงินเป็นสัตว์เลี้ยงลูกด้วยน้ำนมและเป็นสัตว์ที่มีขนาดใหญ่ที่สุดเท่าที่เคยมีมาบนโลก"
+            },
+            {
+                id: 41, category: "อาณาจักรสัตว์",
+                question: "ซาลาแมนเดอร์มีความสัมพันธ์ใกล้ชิดกับสัตว์ชนิดใดมากที่สุด",
+                options: [
+                    "จิ้งจกและตุ๊กแก",
+                    "จระเข้และเต่า",
+                    "กบและคางคก (สัตว์สะเทินน้ำสะเทินบก)",
+                    "ปลาไหลและปลาดุก"
+                ],
+                answer: 2,
+                explanation: "ซาลาแมนเดอร์เป็นสัตว์สะเทินน้ำสะเทินบก (Amphibian) กลุ่มเดียวกับกบ เขียด คางคก ไม่ใช่สัตว์เลื้อยคลาน"
+            },
+            {
+                id: 42, category: "อาณาจักรสัตว์",
+                question: "เพรียงหิน (Barnacle) มีความสัมพันธ์ใกล้ชิดกับสิ่งมีชีวิตชนิดใดมากที่สุด",
+                options: [
+                    "หอยนางรมและหอยแมลงภู่",
+                    "กุ้ง ปู และแมลง (อาร์โทรโพดา)",
+                    "ปะการังและดอกไม้ทะเล",
+                    "ดาวทะเลและเม่นทะเล"
+                ],
+                answer: 1,
+                explanation: "เพรียงหินจัดอยู่ในกลุ่มครัสเตเชียน (Crustacean) ชนิดเดียวกับกุ้งและปูในไฟลัมอาร์โทรโพดา"
+            },
+            {
+                id: 43, category: "อาณาจักรสัตว์",
+                question: "สัตว์กลุ่มใดที่อาศัยอยู่ในทะเลทั้งหมด",
+                options: [
+                    "หอยและกุ้ง",
+                    "ปลาและสัตว์สะเทินน้ำสะเทินบก",
+                    "ไฟลัมเอไคโนเดอร์มาตา (เช่น ดาวทะเล เม่นทะเล)",
+                    "พยาธิตัวกลมและไส้เดือนดิน"
+                ],
+                answer: 2,
+                explanation: "สมาชิกไฟลัมเอไคโนเดอร์มาตาทั้งหมดอาศัยอยู่ในน้ำเค็มหรือทะเลเท่านั้น ไม่พบในน้ำจืด"
+            },
+            {
+                id: 44, category: "อาณาจักรสัตว์",
+                question: "กลุ่มของสัตว์ที่ต้องมีการลอกคราบ (Molting) เพื่อการเจริญเติบโตคือ",
+                options: [
+                    "พยาธิตัวกลมและอาร์โทรโพดา",
+                    "พยาธิตัวแบนและฟองน้ำ",
+                    "หอยและหมึก",
+                    "ดาวทะเลและปลิงทะเล"
+                ],
+                answer: 0,
+                explanation: "ทั้งสองกลุ่มอยู่ในเคลด Ecdysozoa ที่มีเปลือกนอกแข็งหรือคิวติเคิล จึงต้องลอกคราบเพื่อขยายขนาดตัว"
+            },
+            {
+                id: 45, category: "อาณาจักรสัตว์",
+                question: "ปลากระดูกอ่อนมีลักษณะที่แตกต่างจากปลากระดูกแข็งคือข้อใด",
+                options: [
+                    "มีกระเพาะลมช่วยในการลอยตัว",
+                    "มีแผ่นปิดเหงือก (Operculum) ปกคลุมช่องเหงือก",
+                    "ไม่มีแผ่นปิดเหงือก และไม่มีกระเพาะลม",
+                    "ปากอยู่ด้านหน้าสุดของลำตัวเสมอ"
+                ],
+                answer: 2,
+                explanation: "ปลากระดูกอ่อน เช่น ฉลามและกระเบน ไม่มีแผ่นปิดเหงือก ไม่มีกระเพาะลม ปากอยู่ด้านท้อง และเกล็ดเป็นแบบ Placoid"
+            },
+            {
+                id: 46, category: "อาณาจักรสัตว์",
+                question: "ระบบใดที่ไม่พบในพยาธิตัวตืด",
+                options: [
+                    "ระบบสืบพันธุ์",
+                    "ระบบประสาท",
+                    "ระบบย่อยอาหาร (ทางเดินอาหาร)",
+                    "ระบบขับถ่าย"
+                ],
+                answer: 2,
+                explanation: "พยาธิตัวตืดไม่มีปากและไม่มีทางเดินอาหาร อาศัยการดูดซึมสารอาหารที่ย่อยแล้วผ่านผิวลำตัวโดยตรง"
+            },
+            {
+                id: 47, category: "อาณาจักรสัตว์",
+                question: "แมลงที่มีการเปลี่ยนแปลงระหว่างการเจริญเติบโต (Metamorphosis) แบบไม่สมบูรณ์คือข้อใด",
+                options: [
+                    "ผีเสื้อและยุง",
+                    "แมลงวันและผึ้ง",
+                    "ตั๊กแตนและแมลงสาบ",
+                    "ด้วงและมด"
+                ],
+                answer: 2,
+                explanation: "แบบไม่สมบูรณ์มี 3 ระยะคือ ไข่ → ตัวอ่อน (Nymph) → ตัวเต็มวัย ไม่มีระยะดักแด้ เช่น ตั๊กแตน แมลงสาบ จิ้งหรีด"
+            },
+            {
+                id: 48, category: "อาณาจักรสัตว์",
+                question: "เพรียงหัวหอมจัดเป็นพวกคอร์เดต (Protochordate) เพราะเหตุใด",
+                options: [
+                    "มีกระดูกสันหลังตลอดชีวิต",
+                    "ในระยะตัวอ่อนมีโนโตคอร์ดและระบบประสาทด้านหลังที่บริเวณหาง",
+                    "มีขากรรไกรและครีบคู่",
+                    "หายใจด้วยปอดในระยะตัวเต็มวัย"
+                ],
+                answer: 1,
+                explanation: "ตัวอ่อนของเพรียงหัวหอมมีโนโตคอร์ดที่หาง เมื่อโตเป็นตัวเต็มวัยจะเกาะอยู่กับที่และสูญเสียโนโตคอร์ดกับหางไป"
+            },
+            {
+                id: 49, category: "อาณาจักรสัตว์",
+                question: "นกแตกต่างจากสัตว์เลื้อยคลานในข้อใด",
+                options: [
+                    "ออกลูกเป็นไข่มีเปลือกหุ้ม",
+                    "มีเกล็ดที่บริเวณขา",
+                    "เป็นสัตว์เลือดอุ่น มีขนแบบขนนก และหัวใจ 4 ห้องสมบูรณ์",
+                    "หายใจด้วยปอด"
+                ],
+                answer: 2,
+                explanation: "นกเป็นสัตว์เลือดอุ่น (Endotherm) มีขนนก (Feather) และหัวใจ 4 ห้องสมบูรณ์ ช่วยให้บินและรักษาอุณหภูมิร่างกายได้"
+            },
+            {
+                id: 50, category: "อาณาจักรสัตว์",
+                question: "หนาม (Spicule) ของฟองน้ำเทียบได้กับโครงสร้างใด",
+                options: [
+                    "ระบบย่อยอาหาร",
+                    "ระบบประสาท",
+                    "โครงร่างแข็งภายใน (Endoskeleton)",
+                    "อวัยวะสืบพันธุ์"
+                ],
+                answer: 2,
+                explanation: "หนามฟองน้ำช่วยค้ำจุนโครงสร้างลำตัวให้คงรูป ประกอบด้วยแคลเซียมคาร์บอเนตหรือซิลิกา"
+            },
+            {
+                id: 51, category: "โพรทิสตา & มอเนอรา",
+                question: "สิ่งมีชีวิตในอาณาจักร Monera มีลักษณะสำคัญอย่างไรที่ทำให้แตกต่างจากอาณาจักรอื่น",
+                options: [
+                    "เป็นเซลล์โพรคาริโอต ไม่มีเยื่อหุ้มนิวเคลียส",
+                    "เป็นเซลล์ยูคาริโอตที่มีคลอโรพลาสต์",
+                    "มีเนื้อเยื่อที่แท้จริงและเคลื่อนที่ได้",
+                    "สร้างสปอร์ได้เหมือนเห็ดรา"
+                ],
+                answer: 0,
+                explanation: "อาณาจักรมอเนอราเป็นเซลล์โพรคาริโอตเพียงอาณาจักรเดียว อาณาจักรอื่นทั้งหมดเป็นเซลล์ยูคาริโอต"
+            },
+            {
+                id: 52, category: "โพรทิสตา & มอเนอรา",
+                question: "โครงสร้างที่เรียกว่า นิวคลีออยด์ (Nucleoid) ในแบคทีเรียหมายถึงอะไร",
+                options: [
+                    "ออร์แกเนลล์ที่ทำหน้าที่สร้างพลังงาน",
+                    "บริเวณที่พบสารพันธุกรรม (DNA) ในไซโทพลาซึมซึ่งไม่มีเยื่อหุ้มนิวเคลียสล้อมรอบ",
+                    "ผนังเซลล์ชั้นนอกสุดของแบคทีเรีย",
+                    "โครงสร้างคล้ายแส้ที่ใช้ในการเคลื่อนที่"
+                ],
+                answer: 1,
+                explanation: "DNA ของแบคทีเรียมีลักษณะเป็นวงแหวน (Circular DNA) กระจุกตัวอยู่ในบริเวณนิวคลีออยด์โดยไม่มีเยื่อหุ้มนิวเคลียส"
+            }
+        ];
+
+        const categories = ["ทั้งหมด", "โพรทิสตา & มอเนอรา", "ฟังไจ", "อาณาจักรพืช", "อาณาจักรสัตว์"];
+        const categoryColors = {
+            "โพรทิสตา & มอเนอรา": "bg-sky-50 text-sky-700 border-sky-200",
+            "ฟังไจ": "bg-amber-50 text-amber-700 border-amber-200",
+            "อาณาจักรพืช": "bg-emerald-50 text-emerald-700 border-emerald-200",
+            "อาณาจักรสัตว์": "bg-teal-50 text-teal-700 border-teal-200"
+        };
+
+        const STORAGE_KEY = "bio_quiz_mcq_2569_v1";
+
+        // App State
+        let questions = [...baseQuestions];
+        let userAnswers = {}; // { [id]: selectedIndex }
+        let currentCategory = "ทั้งหมด";
+        let searchQuery = "";
+        let revealAll = false;
+
+        // Load saved answers
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) userAnswers = JSON.parse(saved);
+        } catch (e) {
+            console.warn("localStorage unavailable", e);
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(userAnswers));
+            } catch (e) {
+                console.warn("localStorage save failed", e);
+            }
+        }
+
+        // DOM Refs
+        const filterTabsEl = document.getElementById("filter-tabs");
+        const quizContainerEl = document.getElementById("quiz-container");
+        const searchInput = document.getElementById("search-input");
+        const clearSearchBtn = document.getElementById("clear-search");
+        const shuffleBtn = document.getElementById("shuffle-btn");
+        const revealAllBtn = document.getElementById("reveal-all-btn");
+        const revealAllText = document.getElementById("reveal-all-text");
+        const resetBtn = document.getElementById("reset-btn");
+        const resetFiltersBtn = document.getElementById("reset-filters-btn");
+        const emptyStateEl = document.getElementById("empty-state");
+        const showingStatusEl = document.getElementById("showing-status");
+        const accuracyBadgeEl = document.getElementById("accuracy-badge");
+        const scoreCorrectEl = document.getElementById("score-correct");
+        const scoreWrongEl = document.getElementById("score-wrong");
+        const scoreAnsweredEl = document.getElementById("score-answered");
+        const scoreTotalEl = document.getElementById("score-total");
+        const barCorrectEl = document.getElementById("bar-correct");
+        const barWrongEl = document.getElementById("bar-wrong");
+        const confirmModal = document.getElementById("confirm-modal");
+        const modalCancel = document.getElementById("modal-cancel");
+        const modalConfirm = document.getElementById("modal-confirm");
+
+        function updateScoreboard() {
+            const total = baseQuestions.length;
+            let correct = 0;
+            let wrong = 0;
+
+            baseQuestions.forEach(q => {
+                if (userAnswers[q.id] !== undefined) {
+                    if (userAnswers[q.id] === q.answer) correct++;
+                    else wrong++;
+                }
+            });
+
+            const answered = correct + wrong;
+            scoreTotalEl.textContent = total;
+            scoreCorrectEl.textContent = correct;
+            scoreWrongEl.textContent = wrong;
+            scoreAnsweredEl.textContent = answered;
+
+            barCorrectEl.style.width = `${(correct / total) * 100}%`;
+            barWrongEl.style.width = `${(wrong / total) * 100}%`;
+
+            if (answered > 0) {
+                const pct = Math.round((correct / answered) * 100);
+                accuracyBadgeEl.textContent = `ความแม่นยำ ${pct}%`;
+                accuracyBadgeEl.classList.remove("hidden");
+            } else {
+                accuracyBadgeEl.classList.add("hidden");
+            }
+        }
+
+        function renderTabs() {
+            filterTabsEl.innerHTML = categories.map(cat => {
+                const count = cat === "ทั้งหมด" ? baseQuestions.length : baseQuestions.filter(q => q.category === cat).length;
+                const active = currentCategory === cat;
+                const cls = active
+                    ? "bg-teal-600 text-white border-teal-600 shadow-md shadow-teal-600/20"
+                    : "bg-white text-slate-600 border-slate-200 hover:bg-teal-50 hover:text-teal-700";
+                return `
+                    <button data-cat="${cat}" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium border transition-all active:scale-95 ${cls}">
+                        <span>${cat}</span>
+                        <span class="text-[11px] px-1.5 py-0.5 rounded-full ${active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}">${count}</span>
+                    </button>
+                `;
+            }).join("");
+
+            document.querySelectorAll(".tab-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    currentCategory = btn.dataset.cat;
+                    renderTabs();
+                    renderQuiz();
+                });
+            });
+        }
+
+        function getFiltered() {
+            const q = searchQuery.trim().toLowerCase();
+            return questions.filter(item => {
+                const matchCat = currentCategory === "ทั้งหมด" || item.category === currentCategory;
+                const matchQ = !q ||
+                    String(item.id).includes(q) ||
+                    item.question.toLowerCase().includes(q) ||
+                    item.options.some(opt => opt.toLowerCase().includes(q)) ||
+                    item.explanation.toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+        }
+
+        function renderQuiz() {
+            const filtered = getFiltered();
+            showingStatusEl.textContent = `กำลังแสดง ${filtered.length} จาก ${baseQuestions.length} ข้อ`;
+
+            if (filtered.length === 0) {
+                quizContainerEl.innerHTML = "";
+                emptyStateEl.classList.remove("hidden");
+                return;
+            }
+            emptyStateEl.classList.add("hidden");
+
+            quizContainerEl.innerHTML = filtered.map(item => {
+                const selected = userAnswers[item.id];
+                const isAnswered = selected !== undefined;
+                const showFeedback = isAnswered || revealAll;
+                const catBadge = categoryColors[item.category] || "bg-slate-50 text-slate-600 border-slate-200";
+
+                const optionsHtml = item.options.map((opt, idx) => {
+                    const isThisSelected = selected === idx;
+                    const isThisCorrect = item.answer === idx;
+
+                    let btnClass = "bg-slate-50/70 hover:bg-teal-50/70 border-slate-200 hover:border-teal-300 text-slate-700";
+                    let badgeClass = "bg-white text-slate-600 border-slate-200";
+                    let iconHtml = "";
+
+                    if (showFeedback) {
+                        if (isThisCorrect) {
+                            btnClass = "bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold ring-1 ring-emerald-200";
+                            badgeClass = "bg-emerald-500 text-white border-emerald-500";
+                            iconHtml = `<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>`;
+                        } else if (isThisSelected && !isThisCorrect) {
+                            btnClass = "bg-rose-50 border-rose-400 text-rose-900 font-medium ring-1 ring-rose-200";
+                            badgeClass = "bg-rose-500 text-white border-rose-500";
+                            iconHtml = `<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 shrink-0"></i>`;
+                        } else {
+                            btnClass = "bg-slate-50/40 border-slate-200/70 text-slate-400";
+                            badgeClass = "bg-slate-100 text-slate-400 border-slate-200";
+                        }
+                    }
+
+                    return `
+                        <button
+                            type="button"
+                            data-qid="${item.id}"
+                            data-idx="${idx}"
+                            class="option-btn w-full text-left flex items-center gap-3 p-3 sm:p-3.5 rounded-xl border transition-all active:scale-[0.99] ${btnClass}"
+                        >
+                            <span class="shrink-0 w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center ${badgeClass}">
+                                ${choiceLabels[idx]}
+                            </span>
+                            <span class="flex-1 text-sm sm:text-[15px] leading-snug">${opt}</span>
+                            ${iconHtml}
+                        </button>
+                    `;
+                }).join("");
+
+                const feedbackHtml = showFeedback ? `
+                    <div class="explanation-box mt-4 rounded-xl p-3.5 sm:p-4 border ${
+                        isAnswered
+                            ? (selected === item.answer ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200')
+                            : 'bg-sky-50/70 border-sky-200'
+                    }">
+                        <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide mb-1 ${
+                            isAnswered
+                                ? (selected === item.answer ? 'text-emerald-700' : 'text-rose-700')
+                                : 'text-sky-700'
+                        }">
+                            <i data-lucide="${isAnswered ? (selected === item.answer ? 'sparkles' : 'info') : 'lightbulb'}" class="w-4 h-4"></i>
+                            <span>${
+                                isAnswered
+                                    ? (selected === item.answer ? 'ตอบถูกต้อง!' : `ตอบผิด — เฉลยคือข้อ ${choiceLabels[item.answer]}`)
+                                    : `เฉลย: ข้อ ${choiceLabels[item.answer]}`
+                            }</span>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">${item.explanation}</p>
+                    </div>
+                ` : "";
+
+                return `
+                    <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5 transition-all hover:border-teal-200">
+                        <div class="flex items-start gap-3 mb-3.5">
+                            <span class="shrink-0 w-8 h-8 rounded-xl bg-teal-50 text-teal-700 font-bold text-sm flex items-center justify-center">
+                                ${item.id}
+                            </span>
+                            <div class="flex-1 min-w-0">
+                                <span class="inline-flex items-center px-2 py-0.5 mb-1.5 rounded-md text-[11px] font-medium border ${catBadge}">
+                                    ${item.category}
+                                </span>
+                                <h2 class="text-sm sm:text-base font-semibold text-slate-800 leading-relaxed">
+                                    ${item.id}.) ${item.question}
+                                </h2>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            ${optionsHtml}
+                        </div>
+                        ${feedbackHtml}
+                    </article>
+                `;
+            }).join("");
+
+            if (window.lucide) lucide.createIcons();
+
+            document.querySelectorAll(".option-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const qid = Number(btn.dataset.qid);
+                    const idx = Number(btn.dataset.idx);
+                    userAnswers[qid] = idx;
+                    saveState();
+                    updateScoreboard();
+                    renderQuiz();
+                });
+            });
+        }
+
+        // Event Listeners
+        searchInput.addEventListener("input", e => {
+            searchQuery = e.target.value;
+            clearSearchBtn.classList.toggle("hidden", !searchQuery);
+            renderQuiz();
+        });
+
+        clearSearchBtn.addEventListener("click", () => {
+            searchQuery = "";
+            searchInput.value = "";
+            clearSearchBtn.classList.add("hidden");
+            searchInput.focus();
+            renderQuiz();
+        });
+
+        shuffleBtn.addEventListener("click", () => {
+            for (let i = questions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [questions[i], questions[j]] = [questions[j], questions[i]];
+            }
+            renderQuiz();
+        });
+
+        revealAllBtn.addEventListener("click", () => {
+            revealAll = !revealAll;
+            revealAllText.textContent = revealAll ? "ซ่อนเฉลยที่ยังไม่ตอบ" : "ดูเฉลยทั้งหมด";
+            renderQuiz();
+        });
+
+        resetBtn.addEventListener("click", () => {
+            confirmModal.classList.remove("hidden");
+        });
+
+        modalCancel.addEventListener("click", () => confirmModal.classList.add("hidden"));
+        confirmModal.addEventListener("click", e => {
+            if (e.target === confirmModal) confirmModal.classList.add("hidden");
+        });
+        modalConfirm.addEventListener("click", () => {
+            userAnswers = {};
+            revealAll = false;
+            revealAllText.textContent = "ดูเฉลยทั้งหมด";
+            questions = [...baseQuestions];
+            saveState();
+            updateScoreboard();
+            renderQuiz();
+            confirmModal.classList.add("hidden");
+        });
+
+        resetFiltersBtn.addEventListener("click", () => {
+            currentCategory = "ทั้งหมด";
+            searchQuery = "";
+            searchInput.value = "";
+            clearSearchBtn.classList.add("hidden");
+            renderTabs();
+            renderQuiz();
+        });
+
+        // Init
+        document.addEventListener("DOMContentLoaded", () => {
+            updateScoreboard();
+            renderTabs();
+            renderQuiz();
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
