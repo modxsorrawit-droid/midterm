@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สรุปและแนวข้อสอบ 60 ข้อ: ศาสนาสากล & กฎหมายเบื้องต้น</title>
+  <!-- Google Fonts: Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Thai"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+    }
+    .tab-active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+    }
+    .dark .tab-active {
+      background-color: #6366f1;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #475569;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 sm:py-4">
+      <div class="flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-indigo-600 text-white font-bold text-sm shrink-0">60</span>
+            <h1 class="text-base sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white truncate">
+              ศาสนาสากล &amp; กฎหมายเบื้องต้น
+            </h1>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+            สรุปเนื้อหาครบจบ + แนวข้อสอบ 60 ข้อ (เป้าหมาย 48/60)
+          </p>
+        </div>
+
+        <!-- Dark Mode Toggle -->
+        <button id="themeToggle" type="button" aria-label="สลับโหมดมืด/สว่าง"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-amber-400 transition shrink-0">
+          <!-- Sun Icon -->
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <!-- Moon Icon -->
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Main Tab Navigation -->
+      <div class="grid grid-cols-2 gap-2 mt-3 sm:mt-4 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-2xl">
+        <button id="tabSummaryBtn" type="button"
+          class="tab-active flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-semibold transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+          <span>สรุปเนื้อหา</span>
+        </button>
+        <button id="tabQuizBtn" type="button"
+          class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60 transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+          </svg>
+          <span>ทำข้อสอบ 60 ข้อ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 py-6 flex-1 w-full">
+
+    <!-- ==================== TAB 1: SUMMARY (CHEAT SHEET) ==================== -->
+    <section id="summarySection" class="space-y-6 fade-in">
+
+      <!-- Quick Jump Links -->
+      <div class="flex flex-wrap gap-2">
+        <a href="#sum-overview" class="text-xs sm:text-sm px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 hover:bg-indigo-100 font-medium transition">ภาพรวม &amp; สถิติ</a>
+        <a href="#sum-islam" class="text-xs sm:text-sm px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 hover:bg-emerald-100 font-medium transition">ศาสนาอิสลาม</a>
+        <a href="#sum-christian" class="text-xs sm:text-sm px-3 py-1.5 rounded-full bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 hover:bg-sky-100 font-medium transition">ศาสนาคริสต์</a>
+        <a href="#sum-hindu" class="text-xs sm:text-sm px-3 py-1.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 hover:bg-amber-100 font-medium transition">พราหมณ์-ฮินดู</a>
+        <a href="#sum-sikh" class="text-xs sm:text-sm px-3 py-1.5 rounded-full bg-orange-50 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300 hover:bg-orange-100 font-medium transition">ศาสนาซิกข์</a>
+        <a href="#sum-law" class="text-xs sm:text-sm px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 hover:bg-rose-100 font-medium transition">กฎหมายเบื้องต้น</a>
+      </div>
+
+      <!-- 1. Overview & Statistics -->
+      <article id="sum-overview" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm scroll-mt-36">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold">1</div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">ภาพรวมศาสนาสากล สถิติ &amp; การแบ่งประเภท</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">ออกสอบบ่อยสุดในพาร์ทความรู้ทั่วไป</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-100 dark:border-slate-700/60">
+            <h3 class="font-semibold text-indigo-700 dark:text-indigo-400 mb-2">สถิติการนับถือ &amp; กลุ่มไม่นับถือศาสนา</h3>
+            <ul class="space-y-1.5 text-sm leading-relaxed">
+              <li>• <strong>ผู้นับถือมากที่สุดในโลก:</strong> ศาสนาคริสต์ (อันดับ 1)</li>
+              <li>• <strong>เติบโตเร็วที่สุดในเชิงสัดส่วนประชากร:</strong> ศาสนาอิสลาม</li>
+              <li>• <strong>Atheist (เอทิสต์ / อเทวนิยมบุคคล):</strong> ผู้ที่ปฏิเสธหรือไม่มีความเชื่อว่าพระเจ้ามีอยู่จริง</li>
+              <li>• <strong>Agnostic:</strong> ผู้ที่เห็นว่ายังไม่สามารถพิสูจน์/แน่ใจได้ว่าพระเจ้ามีจริงหรือไม่</li>
+              <li>• <strong>ลัทธิ vs ศาสนาสากล:</strong> ลัทธิมีขอบเขตเล็กกว่า เฉพาะกลุ่ม หรือเป็นกระแสแตกแขนงที่ยังไม่เป็นสถาบันระดับโลกเท่าศาสนาสากล</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-100 dark:border-slate-700/60">
+            <h3 class="font-semibold text-indigo-700 dark:text-indigo-400 mb-2">การแบ่งประเภทตามความเชื่อเรื่องพระเจ้า</h3>
+            <ul class="space-y-1.5 text-sm leading-relaxed">
+              <li>• <strong>เอกเทวนิยม (Monotheism):</strong> เชื่อในพระเจ้าสูงสุดองค์เดียว เช่น <em>ยิว, คริสต์, อิสลาม, ซิกข์</em></li>
+              <li>• <strong>พหุเทวนิยม (Polytheism):</strong> เชื่อในพระเจ้าหลายองค์ เช่น <em>พราหมณ์-ฮินดู (ในภาคปฏิบัติ), ชินโต</em></li>
+              <li>• <strong>อเทวนิยม (Nontheism/Atheism):</strong> ไม่ยึดถือพระเจ้าผู้สร้างโลก เช่น <em>พุทธ (เถรวาท), เชน</em></li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="font-semibold text-slate-900 dark:text-white mb-2 text-sm sm:text-base">แหล่งกำเนิดศาสนาสากล &amp; ศาสนาในไทย</h3>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              <tr>
+                <th class="px-4 py-2.5 font-semibold">ศาสนา</th>
+                <th class="px-4 py-2.5 font-semibold">แหล่งกำเนิด</th>
+                <th class="px-4 py-2.5 font-semibold">ลักษณะเด่น</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="px-4 py-2.5 font-medium">พุทธ</td><td class="px-4 py-2.5">อินเดีย (ชมพูทวีป)</td><td class="px-4 py-2.5">อเทวนิยม เน้นกรรม-วัฏสงสาร-อริยสัจ 4</td></tr>
+              <tr><td class="px-4 py-2.5 font-medium">คริสต์</td><td class="px-4 py-2.5">อิสราเอล / ปาเลสไตน์</td><td class="px-4 py-2.5">เอกเทวนิยม กลุ่มศาสนาอับราฮัม</td></tr>
+              <tr><td class="px-4 py-2.5 font-medium">อิสลาม</td><td class="px-4 py-2.5">ซาอุดีอาระเบีย (มักกะฮ์)</td><td class="px-4 py-2.5">เอกเทวนิยม กลุ่มศาสนาอับราฮัม</td></tr>
+              <tr><td class="px-4 py-2.5 font-medium">พราหมณ์-ฮินดู</td><td class="px-4 py-2.5">อินเดีย (ลุ่มน้ำสินธุ)</td><td class="px-4 py-2.5">เก่าแก่ที่สุด ไม่มีศาสดาองค์เดียว</td></tr>
+              <tr><td class="px-4 py-2.5 font-medium">ซิกข์</td><td class="px-4 py-2.5">แคว้นปัญจาบ (อินเดีย/ปากีสถาน)</td><td class="px-4 py-2.5">เอกเทวนิยม ปฏิเสธวรรณะและรูปเคารพ</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+          <strong>องค์ประกอบหลักของศาสนา:</strong> ศาสดา, คัมภีร์/คำสอน, พิธีกรรม (เชื่อมความเชื่อนามธรรมสู่ประสบการณ์ร่วม), ศาสนสถาน, องค์กร/ชุมชนผู้ศรัทธา และนักบวช/ผู้สืบทอด<br />
+          <strong>ศาสนาหลักในประเทศไทย (5 ศาสนาที่กรมการศาสนารับรอง):</strong> พุทธ, คริสต์, อิสลาม, พราหมณ์-ฮินดู, ซิกข์
+        </p>
+      </article>
+
+      <!-- 2. Islam -->
+      <article id="sum-islam" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm scroll-mt-36">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">2</div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">ศาสนาอิสลาม (Islam)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">ศาสดา: นบีมุฮัมมัด • เหตุการณ์เปลี่ยนผ่านสำคัญ: การฮิจเราะฮ์ (อพยพไปมะดีนะฮ์)</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 p-4 border border-emerald-100 dark:border-emerald-900/40">
+            <h3 class="font-semibold text-emerald-800 dark:text-emerald-300 mb-2">คัมภีร์ &amp; นิกายสำคัญ</h3>
+            <ul class="space-y-1.5 text-sm">
+              <li>• <strong>อัลกุรอาน (Al-Quran):</strong> วจนะของอัลลอฮ์ที่ประทานผ่านนบีมุฮัมมัด (แหล่งอ้างอิงอันดับ 1)</li>
+              <li>• <strong>หะดีษ (Hadith / อะดิษ):</strong> บันทึกคำพูด การกระทำ และการยอมรับของนบีมุฮัมมัด (อันดับ 2)</li>
+              <li>• <strong>นิกายซุนนี (Sunni):</strong> เสียงส่วนใหญ่ ยึดแนวทางคอลีฟะฮ์ 4 ท่านแรกและซุนนะฮ์</li>
+              <li>• <strong>นิกายชีอะฮ์ (Shia):</strong> เกิดจากประเด็นการสืบทอดผู้นำ เน้นสายตระกูลอะฮ์ลุลบัยต์ (ท่านอะลี)</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-100 dark:border-slate-700/60">
+            <h3 class="font-semibold text-emerald-800 dark:text-emerald-300 mb-2">หลักศรัทธา 6 ประการ (อีมาน)</h3>
+            <ol class="list-decimal list-inside space-y-1 text-sm">
+              <li>ศรัทธาต่อ <strong>อัลลอฮ์</strong></li>
+              <li>ศรัทธาต่อ <strong>มลาอิกะฮ์</strong> (ทูตสวรรค์)</li>
+              <li>ศรัทธาต่อ <strong>คัมภีร์</strong> ที่ประทานลงมา</li>
+              <li>ศรัทธาต่อบรรดา <strong>นบีและเราะซูล</strong></li>
+              <li>ศรัทธาต่อ <strong>วันสิ้นโลก</strong> (วันกิยามะฮ์)</li>
+              <li>ศรัทธาต่อ <strong>กฎสภาวะ/การกำหนด</strong> (กอดอและกอดัร)</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="mt-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-100 dark:border-slate-700/60">
+          <h3 class="font-semibold text-emerald-800 dark:text-emerald-300 mb-2">หลักปฏิบัติ 5 ประการ (รุกุนอิสลาม) &amp; พิธีฮัจญ์</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div>
+              <strong>5 หลักปฏิบัติ:</strong> (1) ปฏิญาณตน (ชะฮาดะฮ์) (2) ละหมาด 5 เวลา (ซอลาต) (3) บริจาคทานช่วยเหลือสังคม (ซะกาต) (4) ถือศีลอดเดือนรอมฎอน (เซาม์) (5) ประกอบพิธีฮัจญ์เมื่อมีความสามารถ
+            </div>
+            <div>
+              <strong>จุดเน้นพิธีฮัจญ์:</strong> หัวใจสำคัญที่สุดคือ <strong>วุกูฟ (การยืนที่ทุ่งอะเราะฟะฮ์)</strong> หากขาดไปถือว่าไม่สมบูรณ์ และการนุ่งผ้า <strong>เอี๊ยะฮ์รอม</strong> เพื่อแสดงความเสมอภาคและสมถะ
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Christianity -->
+      <article id="sum-christian" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm scroll-mt-36">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-900/50 text-sky-600 dark:text-sky-400 flex items-center justify-center font-bold">3</div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">ศาสนาคริสต์ (Christianity)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">ศาสดา: พระเยซูคริสต์ • คัมภีร์: ไบเบิล (พันธสัญญาเดิม + ใหม่)</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="rounded-xl bg-sky-50/60 dark:bg-sky-950/20 p-4 border border-sky-100 dark:border-sky-900/40">
+            <h3 class="font-semibold text-sky-800 dark:text-sky-300 mb-2">นิกายหลัก &amp; Pope</h3>
+            <ul class="space-y-1.5">
+              <li>• <strong>โรมันคาทอลิก:</strong> มี <strong>Pope (สมเด็จพระสันตะปาปา)</strong> เป็นประมุขสูงสุด (เลือกตั้งโดยพระคาร์ดินัลในประชุม <strong>Conclave</strong>) และมีศีลศักดิ์สิทธิ์ครบ 7 ประการ</li>
+              <li>• <strong>ออร์ทอดอกซ์:</strong> แยกตัวใน ค.ศ. 1054 เด่นในยุโรปตะวันออก/รัสเซีย ไม่ขึ้นตรงต่อโป๊ป</li>
+              <li>• <strong>โปรเตสแตนต์:</strong> แยกตัวจากการปฏิรูปศาสนาศตวรรษที่ 16 (มาร์ติน ลูเธอร์) เน้นพระคัมภีร์เป็นหลัก ลดศีลเหลือ 2 ศีลหลัก</li>
+            </ul>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-100 dark:border-slate-700/60">
+            <h3 class="font-semibold text-sky-800 dark:text-sky-300 mb-2">ศีลศักดิ์สิทธิ์ 7 ประการ (คาทอลิก)</h3>
+            <p class="mb-2">1. <strong>ศีลล้างบาป</strong> (รับเข้าเป็นสมาชิก/ชำระล้าง) • 2. ศีลกำลัง • 3. <strong>ศีลมหาสนิท</strong> (ระลึกถึงอาหารมื้อสุดท้ายและการพลีชีพของพระเยซู) • 4. ศีลอภัยบาป • 5. ศีลเจิมคนไข้ • 6. ศีลอนุกรม (บวช) • 7. ศีลสมรส</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400"><em>จำง่ายๆ: โปรเตสแตนต์ยึดหลัก 2 ศีล คือ ศีลล้างบาป และ ศีลมหาสนิท</em></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Hinduism -->
+      <article id="sum-hindu" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm scroll-mt-36">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">4</div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">ศาสนาพราหมณ์-ฮินดู (Hinduism)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">รากฐานกั้งเดิม: ศาสนาพระเวท (ชาวอารยันผสานวัฒนธรรมลุ่มน้ำสินธุ)</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="rounded-xl bg-amber-50/60 dark:bg-amber-950/20 p-4 border border-amber-100 dark:border-amber-900/40">
+            <h3 class="font-semibold text-amber-800 dark:text-amber-300 mb-2">คัมภีร์พระเวท 4 หมวด</h3>
+            <ul class="space-y-1">
+              <li>1. <strong>ฤคเวท</strong> (บทสวดสรรเสริญเทพ)</li>
+              <li>2. <strong>ยชุรเวท</strong> (พิธีกรรม/บวงสรวง)</li>
+              <li>3. <strong>สามเวท</strong> (บทสวดทำนองขับร้อง)</li>
+              <li>4. <strong>อาถรรพเวท</strong> (คาถา/เวทมนตร์/การรักษา)</li>
+            </ul>
+            <p class="mt-2 text-xs text-slate-600 dark:text-slate-400"><strong>อุปนิษัท:</strong> คัมภีร์ปรัชญาเรื่องอาตมัน &amp; พรหมัน</p>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-100 dark:border-slate-700/60">
+            <h3 class="font-semibold text-amber-800 dark:text-amber-300 mb-2">นิกายหลัก &amp; ไตรมูรติ</h3>
+            <ul class="space-y-1">
+              <li>• <strong>ไศวนิกาย:</strong> บูชาพระศิวะ (ผู้ทำลายเพื่อสร้างใหม่)</li>
+              <li>• <strong>ไวษณวนิกาย:</strong> บูชาพระวิษณุ (ผู้คุ้มครอง/รักษา)</li>
+              <li>• <strong>ศากตนิกาย:</strong> บูชาพระแม่ศักติ/ทุรคา/กาลี</li>
+              <li>• <strong>พระพรหม:</strong> ผู้สร้าง (ครบองค์ไตรมูรติ)</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-100 dark:border-slate-700/60">
+            <h3 class="font-semibold text-amber-800 dark:text-amber-300 mb-2">หลักอาศรม 4 (ช่วงวัย)</h3>
+            <ol class="list-decimal list-inside space-y-1">
+              <li><strong>พราหมจารี:</strong> วัยศึกษาเล่าเรียน</li>
+              <li><strong>คฤหัสถ์:</strong> วัยครองเรือน มีครอบครัว</li>
+              <li><strong>วานปรัสถ์:</strong> วัยปลีกวิเวก บำเพ็ญเพียร</li>
+              <li><strong>สันยาสี:</strong> วัยสละโลก ออกบวชสมบูรณ์</li>
+            </ol>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Sikhism -->
+      <article id="sum-sikh" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm scroll-mt-36">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-orange-100 dark:bg-orange-900/50 text-orange-600 dark:text-orange-400 flex items-center justify-center font-bold">5</div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">ศาสนาซิกข์ (Sikhism)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">เกิดที่แคว้นปัญจาบ • เอกเทวนิยม • ปฏิเสธวรรณะและรูปเคารพ</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="rounded-xl bg-orange-50/60 dark:bg-orange-950/20 p-4 border border-orange-100 dark:border-orange-900/40">
+            <h3 class="font-semibold text-orange-800 dark:text-orange-300 mb-1">ศาสดา &amp; คัมภีร์</h3>
+            <p>ก่อตั้งโดย <strong>คุรุนานักเทพ</strong> (คุรุองค์ที่ 1) มีพระศาสดารวม <strong>10 คุรุ</strong> และให้ยกย่องพระคัมภีร์ <strong>คุรุครันถสาหิพ</strong> เป็นศาสดานิรันดร์</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-100 dark:border-slate-700/60">
+            <h3 class="font-semibold text-orange-800 dark:text-orange-300 mb-1">หลัก 5 ก. (Five Ks)</h3>
+            <p>1. <strong>เกศ</strong> (ไว้ผมยาวไม่ตัด) • 2. <strong>กังฆา</strong> (หวี) • 3. <strong>กฉา</strong> (กางเกงชั้นในขายาวเสมอเข่า) • 4. <strong>กระ</strong> (กำไลเหล็ก) • 5. <strong>กิรปาน</strong> (กริช/ดาบสั้น)</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. Basic Law -->
+      <article id="sum-law" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm scroll-mt-36">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-900/50 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold">6</div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">กฎหมายเบื้องต้น (Introduction to Law)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">แนวคิดสำคัญ ลักษณะ และประเภทของกฎหมาย</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm mb-4">
+          <div class="rounded-xl bg-rose-50/60 dark:bg-rose-950/20 p-4 border border-rose-100 dark:border-rose-900/40">
+            <h3 class="font-semibold text-rose-800 dark:text-rose-300 mb-2">คำนิยาม &amp; บิดาแห่งกฎหมาย</h3>
+            <ul class="space-y-1.5">
+              <li>• <strong>"Man is a social animal"</strong> (มนุษย์เป็นสัตว์สังคม): วาทะของ <strong>อริสโตเติล</strong> จึงจำเป็นต้องมีกติกา/กฎหมายมาควบคุมการอยู่ร่วมกัน</li>
+              <li>• <strong>บิดาแห่งกฎหมาย (สายวิเคราะห์/บ้านเมือง):</strong> <strong>จอห์น ออสติน (John Austin)</strong> เจ้าของทฤษฎีกฎหมายคือคำสั่งของรัฏฐาธิปัตย์</li>
+              <li>• <strong>บริบทไทย:</strong> บิดาแห่งกฎหมายไทยคือ <strong>พระเจ้าบรมวงศ์เธอ พระองค์เจ้ารพีพัฒนศักดิ์ กรมหลวงราชบุรีดิเรกฤทธิ์</strong></li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-100 dark:border-slate-700/60">
+            <h3 class="font-semibold text-rose-800 dark:text-rose-300 mb-2">ลักษณะสำคัญของกฎหมาย &amp; เครื่องมือควบคุมมนุษย์</h3>
+            <ul class="space-y-1.5">
+              <li>• <strong>เครื่องมือควบคุมสังคม:</strong> ศีลธรรม, จารีตประเพณี, ศาสนา, กฎหมาย (ต่างกันที่ <em>กฎหมายมีสภาพบังคับที่ชัดเจนจากรัฐ</em>)</li>
+              <li>• <strong>ลักษณะกฎหมาย:</strong> (1) มาจากรัฐ/รัฏฐาธิปัตย์ (2) ใช้บังคับได้ทั่วไป (3) มีสภาพบังคับทั้ง <strong>ทางแพ่ง</strong> (ชดใช้ค่าเสียหาย/โมฆะ) และ <strong>ทางอาญา</strong> (โทษ 5 สถาน) (4) มีผลบังคับใช้ไปข้างหน้า</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-200 dark:border-slate-700">
+            <h3 class="font-bold text-slate-900 dark:text-white mb-1">สารบัญญัติ vs วิธีสบัญญัติ</h3>
+            <p class="mb-1">• <strong>กฎหมายสารบัญญัติ:</strong> กำหนดสิทธิ หน้าที่ ความผิด และโทษ (เช่น ป.พ.พ., ป.อาญา)</p>
+            <p>• <strong>กฎหมายวิธีสบัญญัติ:</strong> กำหนดขั้นตอนวิธีดำเนินคดีในศาล/กระบวนการยุติธรรม (เช่น ป.วิ.พ., ป.วิ.อ.)</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-200 dark:border-slate-700">
+            <h3 class="font-bold text-slate-900 dark:text-white mb-1">กฎหมายเอกชน vs กฎหมายมหาชน</h3>
+            <p class="mb-1">• <strong>กฎหมายเอกชน:</strong> ความสัมพันธ์ระหว่าง <em>เอกชนกับเอกชน</em> เสมอภาคกัน (เช่น แพ่งและพาณิชย์)</p>
+            <p>• <strong>กฎหมายมหาชน:</strong> ความสัมพันธ์ระหว่าง <em>รัฐกับเอกชน</em> หรือ <em>รัฐต่อรัฐ</em> โดยรัฐมีอำนาจเหนือกว่า (เช่น รัฐธรรมนูญ, ปกครอง, อาญา)</p>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ==================== TAB 2: INTERACTIVE QUIZ ==================== -->
+    <section id="quizSection" class="hidden fade-in space-y-5">
+
+      <!-- Live Scoreboard Card -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">ความคืบหน้า &amp; คะแนนสด</span>
+              <span id="goalBadge" class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">เป้า 48/60 (80%)</span>
+            </div>
+            <div class="flex items-baseline gap-3 mt-1">
+              <span class="text-2xl sm:text-3xl font-bold text-indigo-600 dark:text-indigo-400"><span id="scoreCount">0</span><span class="text-base text-slate-400 font-normal"> / 60</span></span>
+              <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">ตอบแล้ว <strong id="answeredCount" class="text-slate-800 dark:text-slate-200">0</strong> ข้อ (<span id="accuracyPct">0%</span> ความแม่นยำ)</span>
+            </div>
+          </div>
+
+          <button id="resetQuizBtn" type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-600 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-rose-950/50 dark:hover:text-rose-400 transition shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            รีเซ็ตเริ่มใหม่
+          </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="mt-3">
+          <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+            <span>0</span>
+            <span class="text-emerald-600 dark:text-emerald-400 font-medium">เป้าหมาย 48 (80%)</span>
+            <span>60</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap gap-2" id="filterGroup">
+        <button data-filter="all" class="filter-btn tab-active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">ทั้งหมด (60)</button>
+        <button data-filter="religion" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 transition">ศาสนาสากล (40)</button>
+        <button data-filter="law" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 transition">กฎหมายเบื้องต้น (20)</button>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questionsContainer" class="space-y-4"></div>
+
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-5 text-center text-xs text-slate-400">
+    เว็บแอปสรุปและแนวข้อสอบ 60 ข้อ • อ่านง่ายบนมือถือและคอมพิวเตอร์ • ขอให้ได้ 48+ คะแนนครับ!
+  </footer>
+
+  <!-- JavaScript Data & Logic -->
+  <script>
+    // ================== QUIZ DATA (60 QUESTIONS) ==================
+    const questionsData = [
+      // --- ศาสนาสากล (ข้อ 1-40) ---
+      {
+        id: 1, category: 'religion', topic: 'สถิติโลก',
+        q: 'ศาสนาใดมีสัดส่วนผู้นับถือมากที่สุดในโลกโดยรวม และศาสนาใดเติบโตเร็วที่สุดในเชิงสัดส่วนประชากรช่วงหลายทศวรรษที่ผ่านมา',
+        options: ['ศาสนาอิสลาม / ศาสนาคริสต์', 'ศาสนาคริสต์ / ศาสนาอิสลาม', 'ศาสนาฮินดู / ศาสนาพุทธ', 'ศาสนาคริสต์ / ศาสนาพุทธ'],
+        answer: 1,
+        exp: 'ศาสนาคริสต์มีผู้นับถือมากที่สุดเป็นอันดับ 1 ของโลก ส่วนศาสนาอิสลามเติบโตเร็วที่สุดในเชิงอัตราการเพิ่มประชากร'
+      },
+      {
+        id: 2, category: 'religion', topic: 'Atheist',
+        q: 'กลุ่ม Atheist (เอทิสต์) ในทางศาสนาเปรียบเทียบหมายถึงกลุ่มใดมากที่สุด',
+        options: ['ผู้ที่ยังไม่แน่ใจว่าพระเจ้ามีจริงหรือไม่', 'ผู้ที่เชื่อว่าพระเจ้ามีหลายองค์', 'ผู้ที่ปฏิเสธหรือไม่มีความเชื่อว่าพระเจ้ามีอยู่จริง', 'ผู้ที่นับถือศาสนาพื้นเมืองผสมกับลัทธิความเชื่อ'],
+        answer: 2,
+        exp: 'Atheist คือผู้ที่ไม่มีความเชื่อหรือปฏิเสธการมีอยู่ของพระเจ้า ส่วนผู้ที่ยังไม่แน่ใจเรียกว่า Agnostic'
+      },
+      {
+        id: 3, category: 'religion', topic: 'แหล่งกำเนิด',
+        q: 'ข้อใดจับคู่ ศาสนาสากล — แหล่งกำเนิด (ประเทศ/ภูมิภาค) ได้ถูกต้องทั้งหมด',
+        options: ['พุทธ–อินเดีย, คริสต์–อิสราเอล/ปาเลสไตน์, อิสลาม–ซาอุดีอาระเบีย, ซิกข์–ปัญจาบ', 'พุทธ–จีน, คริสต์–อิตาลี, อิสลาม–อียิปต์, ฮินดู–เนปาล', 'ฮินดู–อิหร่าน, อิสลาม–จอร์แดน, ซิกข์–ทิเบต, คริสต์–กรีซ', 'พุทธ–ศรีลังกา, อิสลาม–ตุรกี, คริสต์–สเปน, ซิกข์–ปากีสถาน'],
+        answer: 0,
+        exp: 'พุทธกำเนิดที่อินเดีย, คริสต์ที่อิสราเอล/ปาเลสไตน์, อิสลามที่ซาอุดีอาระเบีย (มักกะฮ์) และซิกข์ที่แคว้นปัญจาบ'
+      },
+      {
+        id: 4, category: 'religion', topic: 'การแบ่งประเภท',
+        q: 'หากแบ่งศาสนาตามความเชื่อเรื่องพระเจ้า ข้อใดจัดอยู่ในกลุ่ม อเทวนิยม (Nontheistic) ในระดับหลักการดั้งเดิม',
+        options: ['ศาสนาอิสลาม', 'ศาสนาคริสต์', 'ศาสนาพุทธเถรวาท', 'ศาสนาซิกข์'],
+        answer: 2,
+        exp: 'พุทธเถรวาทเป็นศาสนาอเทวนิยม คือไม่ยึดถือพระเจ้าผู้สร้างโลก แต่เน้นกฎแห่งกรรมและการดับทุกข์ด้วยตนเอง'
+      },
+      {
+        id: 5, category: 'religion', topic: 'องค์ประกอบ',
+        q: 'ข้อใด ไม่ใช่ องค์ประกอบหลักของศาสนาในทางสังคมวิทยา/ศาสนศึกษา',
+        options: ['ศาสดาและคำสอน/คัมภีร์', 'พิธีกรรมและศาสนสถาน', 'องค์กรหรือชุมชนผู้ศรัทธา', 'กฎหมายอาญาและระบบภาษีของรัฐ'],
+        answer: 3,
+        exp: 'กฎหมายอาญาและระบบภาษีเป็นกลไกของรัฐ ไม่ใช่องค์ประกอบหลักทางศาสนา'
+      },
+      {
+        id: 6, category: 'religion', topic: 'เปรียบเทียบศาสนา',
+        q: 'เมื่อเปรียบเทียบศาสนาอับราฮัม (ยิว คริสต์ อิสลาม) กับศาสนาสายอินเดีย (พุทธ ฮินดู ซิกข์) ข้อแตกต่างที่เด่นชัดที่สุดคือข้อใด',
+        options: ['ศาสนาสายอินเดียไม่มีคัมภีร์เลย', 'ศาสนาอับราฮัมเน้นเอกเทวนิยมและประวัติศาสตร์เส้นตรง ส่วนสายอินเดียมักมีแนวคิดเรื่องวัฏสงสาร/กรรม', 'ศาสนาอับราฮัมไม่มีพิธีกรรม', 'ศาสนาสายอินเดียทุกศาสนานับถือพระเจ้าสูงสุดองค์เดียวกัน'],
+        answer: 1,
+        exp: 'ศาสนาสายอับราฮัมเน้นพระเจ้าองค์เดียวและการพิพากษาครั้งสุดท้าย ส่วนสายอินเดียเน้นกฎแห่งกรรมและการเวียนว่ายตายเกิด'
+      },
+      {
+        id: 7, category: 'religion', topic: 'ลัทธิ vs ศาสนา',
+        q: '“ลัทธิ” ต่างจาก “ศาสนาสากล” อย่างไรในแง่การจำแนกเบื้องต้น',
+        options: ['ลัทธิมักมีขอบเขตขนาดเล็กกว่า เฉพาะกลุ่ม หรือเป็นกระแสแตกแขนงที่ยังไม่เป็นสถาบันระดับโลกเท่าศาสนาสากล', 'ลัทธิต้องไม่มีคัมภีร์เสมอ', 'ศาสนาสากลห้ามมีนิกายย่อย', 'ลัทธิหมายถึงศาสนาที่เกิดในยุโรปเท่านั้น'],
+        answer: 0,
+        exp: 'ศาสนาสากลมีการแพร่หลายกว้างขวางและเป็นสถาบันระดับโลก ขณะที่ลัทธิมักมีขอบเขตแคบกว่าหรือเฉพาะกลุ่ม'
+      },
+      {
+        id: 8, category: 'religion', topic: 'ศาสนาในไทย',
+        q: 'ศาสนาสากลที่ได้รับการรับรองในประเทศไทยอย่างเป็นทางการ (5 ศาสนาหลัก) ข้อใดถูกต้อง',
+        options: ['พุทธ คริสต์ อิสลาม พราหมณ์-ฮินดู ซิกข์', 'พุทธ คริสต์ อิสลาม ชินโต เต๋า', 'พุทธ ยิว ซิกข์ บาไฮ ขงจื๊อ', 'คริสต์ อิสลาม ฮินดู โซโรอัสเตอร์ เชน'],
+        answer: 0,
+        exp: 'กรมการศาสนารับรอง 5 ศาสนาหลักในไทย ได้แก่ พุทธ คริสต์ อิสลาม พราหมณ์-ฮินดู และซิกข์'
+      },
+      {
+        id: 9, category: 'religion', topic: 'องค์ประกอบ',
+        q: 'องค์ประกอบใดทำหน้าที่เชื่อมโยง “ความเชื่อนามธรรม” ให้กลายเป็น “ประสบการณ์ร่วม” ของชุมชนศาสนิกชน',
+        options: ['ปรัชญาจริยธรรม', 'พิธีกรรมและสัญลักษณ์', 'ประวัติศาสตร์การอพยพ', 'ภาษาท้องถิ่น'],
+        answer: 1,
+        exp: 'พิธีกรรมและสัญลักษณ์ทำให้ความเชื่อทางจิตใจแสดงออกเป็นรูปธรรมและสร้างความเป็นอันหนึ่งอันเดียวกันในชุมชน'
+      },
+      {
+        id: 10, category: 'religion', topic: 'เปรียบเทียบศาสนา',
+        q: 'ข้อใดเปรียบเทียบ ศาสนาซิกข์ กับ ศาสนาฮินดู ได้ตรงประเด็นที่สุด',
+        options: ['ซิกข์เป็นพหุเทวนิยมเหมือนฮินดูทุกประการ', 'ซิกข์เน้นเอกเทวนิยม ปฏิเสธวรรณะและรูปเคารพ ส่วนฮินดูมีทั้งเอกเทวนิยมเชิงปรัชญาและพหุเทวนิยมในภาคปฏิบัติ', 'ฮินดูปฏิเสธคัมภีร์ ส่วนซิกข์มีคัมภีร์หลายเล่ม', 'ทั้งสองศาสนาเกิดที่ตะวันออกกลาง'],
+        answer: 1,
+        exp: 'ซิกข์เน้นพระเจ้าองค์เดียว ไม่บูชารูปเคารพ และไม่แบ่งชนชั้นวรรณะ'
+      },
+      {
+        id: 11, category: 'religion', topic: 'อิสลาม',
+        q: 'คัมภีร์ อัลกุรอาน (Al-Quran) แตกต่างจาก หะดีษ (Hadith / อะดิษ) อย่างไร',
+        options: ['อัลกุรอานคือวจนะของอัลลอฮ์ ส่วนหะดีษคือบันทึกคำพูด การกระทำ และการยอมรับของนบีมุฮัมมัด', 'อัลกุรอานเขียนขึ้นหลังนบีสิ้นชีวิต 300 ปี', 'หะดีษเป็นคัมภีร์หลักแทนอัลกุรอานในทุกนิกาย', 'ทั้งสองอย่างคือสิ่งเดียวกันต่างกันแค่ภาษา'],
+        answer: 0,
+        exp: 'อัลกุรอานคือวจนะของพระเจ้า (อัลลอฮ์) ส่วนหะดีษคือวจนะและการปฏิบัติของนบีมุฮัมมัด'
+      },
+      {
+        id: 12, category: 'religion', topic: 'อิสลาม',
+        q: 'จุดเริ่มต้นสำคัญของ นิกายชีอะฮ์ (Shia) เกี่ยวข้องกับประเด็นใดเป็นหลัก',
+        options: ['การปฏิเสธการละหมาด 5 เวลา', 'การสืบทอดตำแหน่งผู้นำชุมชนหลังนบีมุฮัมมัด โดยเน้นสายตระกูลอะฮ์ลุลบัยต์ (เช่น ท่านอะลี)', 'การไม่ยอมรับคัมภีร์อัลกุรอาน', 'การย้ายศูนย์กลางไปที่กรุงเยรูซาเล็มถาวร'],
+        answer: 1,
+        exp: 'นิกายชีอะฮ์เชื่อว่าผู้นำชุมชน (อิมาม) ควรสืบสายจากครอบครัวของนบีมุฮัมมัด โดยเฉพาะท่านอะลี'
+      },
+      {
+        id: 13, category: 'religion', topic: 'อิสลาม',
+        q: 'ข้อใด ไม่ใช่ หนึ่งใน หลักศรัทธา 6 ประการ (อีมาน) ของศาสนาอิสลาม',
+        options: ['ศรัทธาต่ออัลลอฮ์', 'ศรัทธาต่อบรรดามลาอิกะฮ์และคัมภีร์', 'ศรัทธาต่อวันสิ้นโลกและกฎแห่งการกำหนด (กอดอและกอดัร)', 'ศรัทธาต่อการถือศีลอดในเดือนรอมฎอน'],
+        answer: 3,
+        exp: 'การถือศีลอดในเดือนรอมฎอนเป็น “หลักปฏิบัติ 5 ประการ” (รุกุนอิสลาม) ไม่ใช่หลักศรัทธา 6 ประการ'
+      },
+      {
+        id: 14, category: 'religion', topic: 'อิสลาม',
+        q: 'หลักปฏิบัติพื้นฐาน 5 ประการ (รุกุนอิสลาม) ข้อใดที่เกี่ยวกับการจัดสรรทรัพย์สินเพื่อช่วยเหลือสังคม',
+        options: ['ซะกาต', 'ซอลาต', 'ชะฮาดะฮ์', 'ฮัจญ์'],
+        answer: 0,
+        exp: 'ซะกาต (Zakat) คือการบริจาคทานภาคบังคับตามเกณฑ์ทรัพย์สินเพื่อช่วยเหลือผู้ยากไร้และสังคม'
+      },
+      {
+        id: 15, category: 'religion', topic: 'อิสลาม',
+        q: 'ในการประกอบ พิธีฮัจญ์ ขั้นตอนใดที่ถือเป็นหัวใจสำคัญที่สุด หากขาดไปฮัจญ์จะไม่สมบูรณ์',
+        options: ['การขว้างเสาหินที่มินา', 'การยืนอยู่ที่ทุ่งอะเราะฟะฮ์ (วุกูฟ)', 'การเดินสะแอระหว่างซอฟาและมัรวะฮ์', 'การตัดผมหรือโกนผม'],
+        answer: 1,
+        exp: 'การวุกูฟ (ยืน/พำนัก) ที่ทุ่งอะเราะฟะฮ์ ถือเป็นแก่นสำคัญที่สุดของพิธีฮัจญ์'
+      },
+      {
+        id: 16, category: 'religion', topic: 'อิสลาม',
+        q: 'การนุ่ง เอี๊ยะฮ์รอม ของผู้ประกอบพิธีฮัจญ์มีนัยสำคัญเชิงสัญลักษณ์อย่างไร',
+        options: ['แสดงฐานะทางสังคมและเผ่าพันธุ์', 'แสดงความเสมอภาค ความสมถะ และการเข้าสู่ภาวะสำรวมศักดิ์สิทธิ์', 'ใช้เฉพาะช่วงละหมาดวันศุกร์', 'เป็นเครื่องแบบของผู้นำศาสนาเท่านั้น'],
+        answer: 1,
+        exp: 'ชุดเอี๊ยะฮ์รอมสีขาวเรียบง่ายไม่มีการตัดเย็บ สื่อถึงความเท่าเทียมกันของมนุษย์ต่อหน้าอัลลอฮ์'
+      },
+      {
+        id: 17, category: 'religion', topic: 'อิสลาม',
+        q: 'การเผยแพร่ศาสนาอิสลามในยุคแรกเริ่มที่นครมักกะฮ์และมะดีนะฮ์ มีจุดเปลี่ยนสำคัญคือเหตุการณ์ใด',
+        options: ['การฮิจเราะฮ์ (การอพยพไปมะดีนะฮ์)', 'สงครามครูเสดครั้งที่ 1', 'การแปลคัมภีร์เป็นภาษาละติน', 'การตั้งสภาวาติกันที่ 1'],
+        answer: 0,
+        exp: 'การฮิจเราะฮ์ (ค.ศ. 622) เป็นจุดเริ่มต้นของศักราชฮิจเราะฮ์ศักราชและการตั้งชุมชนมุสลิมที่แข็งแกร่งในมะดีนะฮ์'
+      },
+      {
+        id: 18, category: 'religion', topic: 'อิสลาม',
+        q: 'ลำดับชั้นอ้างอิงหลักตามหลักนิติศาสตร์อิสลามเริ่มต้นจากสิ่งใด',
+        options: ['อัลกุรอาน → ซุนนะฮ์/หะดีษ', 'หะดีษ → ธรรมเนียมท้องถิ่น', 'มติเอกฉันท์ → กวีนิพนธ์อาหรับ', 'ตำราประวัติศาสตร์ → คำบอกเล่า'],
+        answer: 0,
+        exp: 'มุสลิมยึดอัลกุรอานเป็นแหล่งอ้างอิงสูงสุดอันดับ 1 ตามด้วยซุนนะฮ์/หะดีษของนบีมุฮัมมัด'
+      },
+      {
+        id: 19, category: 'religion', topic: 'คริสต์',
+        q: 'ข้อใดเรียงลำดับความสัมพันธ์ของศาสนาคริสต์กับรากฐานประวัติศาสตร์ได้ถูกต้อง',
+        options: ['กำเนิดจากคำสอนของพระเยซูคริสต์ในบริบทศาสนายูดาย แพร่ขยายสู่จักรวรรดิโรมันและทั่วโลก', 'กำเนิดในกรุงโรมก่อนแล้วจึงเผยแพร่ไปปาเลสไตน์', 'แยกตัวจากศาสนาอิสลามในศตวรรษที่ 1', 'เริ่มต้นจากการตั้งนิกายโปรเตสแตนต์'],
+        answer: 0,
+        exp: 'ศาสนาคริสต์เกิดในดินแดนปาเลสไตน์จากพื้นฐานศาสนายูดาย ก่อนขยายเข้าสู่จักรวรรดิโรมันและทั่วโลก'
+      },
+      {
+        id: 20, category: 'religion', topic: 'คริสต์',
+        q: 'ตำแหน่ง Pope (สมเด็จพระสันตะปาปา) มีบทบาทสูงสุดโดยตรงในนิกายใด',
+        options: ['ออร์ทอดอกซ์', 'โรมันคาทอลิก', 'ลูเธอรัน', 'แบปติสต์'],
+        answer: 1,
+        exp: 'สมเด็จพระสันตะปาปา (Pope) เป็นประมุขสูงสุดของศาสนจักรโรมันคาทอลิก ณ นครรัฐวาติกัน'
+      },
+      {
+        id: 21, category: 'religion', topic: 'คริสต์',
+        q: 'ความแตกต่างหลักระหว่าง โรมันคาทอลิก กับ โปรเตสแตนต์ ในแง่หลักคำสอนและพิธีกรรมคือข้อใด',
+        options: ['โปรเตสแตนต์รับศีลศักดิ์สิทธิ์ครบ 7 ประการเหมือนคาทอลิก', 'คาทอลิกมีศีลศักดิ์สิทธิ์ 7 ประการและเคารพโครงสร้างโป๊ป ส่วนโปรเตสแตนต์เน้นพระคัมภีร์เป็นหลักและลดจำนวนศีลลง', 'คาทอลิกไม่ใช้พระคัมภีร์ไบเบิล', 'โปรเตสแตนต์นับถือพระเจ้า 3 องค์แยกกันคนละศาสนา'],
+        answer: 1,
+        exp: 'คาทอลิกยึดศีล 7 ประการและมีโป๊ปเป็นประมุข ส่วนโปรเตสแตนต์เน้นพระคัมภีร์และเหลือ 2 ศีลหลัก (ล้างบาปและมหาสนิท)'
+      },
+      {
+        id: 22, category: 'religion', topic: 'คริสต์',
+        q: 'ศีลล้างบาป (Baptism) มีความหมายหลักอย่างไรในศาสนาคริสต์',
+        options: ['การแต่งตั้งนักบวชระดับสูง', 'พิธีรับเข้าเป็นสมาชิกของศาสนจักรและสัญลักษณ์ของการชำระล้าง/เริ่มต้นชีวิตใหม่', 'การสารภาพบาปต่อหน้าสาธารณชนทุกสัปดาห์', 'การเจิมน้ำมันผู้ป่วยระยะสุดท้าย'],
+        answer: 1,
+        exp: 'ศีลล้างบาปเป็นศีลแรกเริ่มสำหรับรับผู้ศรัทธาเข้าเป็นคริสตชนและชำระล้างบาปกำเนิด'
+      },
+      {
+        id: 23, category: 'religion', topic: 'คริสต์',
+        q: 'ศีลมหาสนิท (Eucharist / Holy Communion) ระลึกถึงเหตุการณ์ใดเป็นสำคัญ',
+        options: ['การประสูติที่เบธเลเฮม', 'อาหารมื้อสุดท้ายและการพลีชีพของพระเยซูคริสต์', 'การเสด็จขึ้นสู่สวรรค์ของโมเสส', 'การประชุมสภาไนเซีย'],
+        answer: 1,
+        exp: 'ขนมปังและเหล้าองุ่นในศีลมหาสนิทสื่อถึงพระกายและพระโลหิตของพระเยซูในอาหารมื้อสุดท้าย'
+      },
+      {
+        id: 24, category: 'religion', topic: 'คริสต์',
+        q: 'ข้อใด ไม่ใช่ หนึ่งในศีลศักดิ์สิทธิ์ 7 ประการของนิกายโรมันคาทอลิก',
+        options: ['ศีลกำลัง', 'ศีลสมรส', 'ศีลอนุกรม', 'ศีลจาตุรงค์'],
+        answer: 3,
+        exp: 'ศีล 7 ประการ ได้แก่ ล้างบาป กำลัง มหาสนิท อภัยบาป เจิมคนไข้ อนุกรม และสมรส (ไม่มีศีลจาตุรงค์)'
+      },
+      {
+        id: 25, category: 'religion', topic: 'คริสต์',
+        q: 'ในนิกายโรมันคาทอลิก ข้อใดกล่าวถูกต้องเกี่ยวกับการสืบตำแหน่งของ Pope',
+        options: ['สืบทอดทางสายเลือดจากตระกูลเดิม', 'พระคาร์ดินัลเลือกตั้งในการประชุมคอนเคลฟ (Conclave)', 'ประชาชนทั่วโลกโหวตออนไลน์ทุก 4 ปี', 'กษัตริย์แห่งอิตาลีเป็นผู้แต่งตั้ง'],
+        answer: 1,
+        exp: 'การเลือกตั้งโป๊ปทำโดยคณะพระคาร์ดินัลในการประชุมลับที่เรียกว่า Conclave'
+      },
+      {
+        id: 26, category: 'religion', topic: 'คริสต์',
+        q: 'การปฏิรูปศาสนาในศตวรรษที่ 16 นำโดย มาร์ติน ลูเธอร์ ส่งผลสำคัญที่สุดต่อข้อใด',
+        options: ['การรวมนิกายออร์ทอดอกซ์กับคาทอลิก', 'การเกิดกระแสโปรเตสแตนต์และการแปลคัมภีร์สู่ภาษาท้องถิ่น', 'การยกเลิกวันอาทิตย์เป็นวันหยุด', 'การย้ายนครวาติกันไปลอนดอน'],
+        answer: 1,
+        exp: 'มาร์ติน ลูเธอร์ เป็นผู้ริเริ่มการปฏิรูปศาสนาจนนำไปสู่การแยกนิกายโปรเตสแตนต์'
+      },
+      {
+        id: 27, category: 'religion', topic: 'พราหมณ์-ฮินดู',
+        q: 'ศาสนากั้งเดิมที่พัฒนามาสู่ศาสนาพราหมณ์-ฮินดูในยุคแรกเริ่มคือความเชื่อใด',
+        options: ['ศาสนาพระเวท / ความเชื่อของชาวอารยันผสานวัฒนธรรมท้องถิ่นลุ่มน้ำสินธุ', 'ศาสนาโซโรอัสเตอร์', 'ลัทธิขงจื๊อ', 'ศาสนายูดาห์'],
+        answer: 0,
+        exp: 'รากฐานของพราหมณ์-ฮินดูคือศาสนาพระเวทของชาวอารยันที่ผสมผสานกับความเชื่อท้องถิ่นลุ่มน้ำสินธุ'
+      },
+      {
+        id: 28, category: 'religion', topic: 'พราหมณ์-ฮินดู',
+        q: 'คัมภีร์ พระเวท 4 หมวด ข้อใดถูกต้อง',
+        options: ['ฤคเวท ยชุรเวท สามเวท อาถรรพเวท', 'ฤคเวท มหาภารตะ รามายณะ ภควัทคีตา', 'อุปนิษัท อารัญยกะ พราหมณะ ปุราณะ', 'สามเวท มนูสมฤติ สูตร คัมภีร์ตันตระ'],
+        answer: 0,
+        exp: 'พระเวท 4 หมวดประกอบด้วย ฤคเวท ยชุรเวท สามเวท และอาถรรพเวท'
+      },
+      {
+        id: 29, category: 'religion', topic: 'พราหมณ์-ฮินดู',
+        q: 'ข้อใดจับคู่ นิกายใหญ่ในศาสนาฮินดู — เทพเจ้าสูงสุดที่เน้นบูชา ได้ถูกต้อง',
+        options: ['ไศวนิกาย–พระวิษณุ, ไวษณวนิกาย–พระศิวะ', 'ไศวนิกาย–พระศิวะ, ไวษณวนิกาย–พระวิษณุ, ศากตนิกาย–พระแม่ศักติ/ทุรคา', 'ศากตนิกาย–พระพรหม, ไศวนิกาย–พระอินทร์', 'ไวษณวนิกาย–พระคเณศ, ไศวนิกาย–พระลักษมี'],
+        answer: 1,
+        exp: 'ไศวนิกาย=พระศิวะ, ไวษณวนิกาย=พระวิษณุ, ศากตนิกาย=พระแม่ศักติ (ทุรคา/กาลี)'
+      },
+      {
+        id: 30, category: 'religion', topic: 'พราหมณ์-ฮินดู',
+        q: 'ในไตรมูรติ (Trimurti) บทบาทของ พระวิษณุ คือข้อใด',
+        options: ['ผู้สร้าง', 'ผู้คุ้มครอง/รักษา', 'ผู้ทำลายเพื่อสร้างใหม่', 'ผู้บันดาลฝน'],
+        answer: 1,
+        exp: 'ไตรมูรติ: พระพรหม (ผู้สร้าง), พระวิษณุ/พระนารายณ์ (ผู้คุ้มครองรักษา), พระศิวะ/พระอิศวร (ผู้ทำลายเพื่อสร้างใหม่)'
+      },
+      {
+        id: 31, category: 'religion', topic: 'พราหมณ์-ฮินดู',
+        q: 'อาศรม 4 ในศาสนาพราหมณ์-ฮินดู ข้อใดเรียงลำดับช่วงวัยได้ถูกต้อง',
+        options: ['พราหมจารี → คฤหัสถ์ → วานปรัสถ์ → สันยาสี', 'คฤหัสถ์ → พราหมจารี → สันยาสี → วานปรัสถ์', 'วานปรัสถ์ → พราหมจารี → คฤหัสถ์ → สันยาสี', 'สันยาสี → วานปรัสถ์ → คฤหัสถ์ → พราหมจารี'],
+        answer: 0,
+        exp: 'ลำดับช่วงชีวิต 4 วัย: พราหมจารี (เรียน) → คฤหัสถ์ (ครองเรือน) → วานปรัสถ์ (ออกป่าบำเพ็ญเพียร) → สันยาสี (ออกบวชสละโลก)'
+      },
+      {
+        id: 32, category: 'religion', topic: 'พราหมณ์-ฮินดู',
+        q: 'อาศรมใดเป็นระยะที่บุคคลแต่งงาน มีครอบครัว และประกอบอาชีพเลี้ยงดูสังคม',
+        options: ['พราหมจารี', 'คฤหัสถ์', 'วานปรัสถ์', 'สันยาสี'],
+        answer: 1,
+        exp: 'คฤหัสถ์ คือวัยทำงาน แต่งงาน สร้างครอบครัว และทำหน้าที่ทางสังคม'
+      },
+      {
+        id: 33, category: 'religion', topic: 'พราหมณ์-ฮินดู',
+        q: 'คัมภีร์หมวดใดที่สะท้อนปรัชญาเจาะลึกเรื่องอาตมันและพรหมัน จนเป็นรากฐานสำคัญของฮินดูยุคหลัง',
+        options: ['อุปนิษัท', 'กามสูตร', 'นาฏยศาสตร์', 'อรรถศาสตร์'],
+        answer: 0,
+        exp: 'อุปนิษัท เป็นหมวดปรัชญาที่อธิบายความสัมพันธ์ระหว่างวิญญาณส่วนบุคคล (อาตมัน) และวิญญาณสากล (พรหมัน)'
+      },
+      {
+        id: 34, category: 'religion', topic: 'พราหมณ์-ฮินดู',
+        q: 'คัมภีร์พระเวทหมวดใดที่เน้นเรื่องบทสวดสรรเสริญเทพเจ้าและถือว่าเก่าแก่ที่สุด',
+        options: ['ฤคเวท', 'ยชุรเวท', 'สามเวท', 'อาถรรพเวท'],
+        answer: 0,
+        exp: 'ฤคเวทเป็นคัมภีร์ที่เก่าแก่ที่สุดในบรรดาพระเวททั้ง 4 หมวด เน้นบทสวดสรรเสริญเทพเจ้า'
+      },
+      {
+        id: 35, category: 'religion', topic: 'ศาสนาซิกข์',
+        q: 'ผู้ก่อตั้งศาสนาซิกข์ (คุรุองค์ที่ 1) คือท่านใด',
+        options: ['คุรุนานักเทพ', 'คุรุโควินทสิงห์', 'มหาวีระ', 'รามกฤษณะ'],
+        answer: 0,
+        exp: 'คุรุนานักเทพเป็นพระศาสดาผู้ก่อตั้งศาสนาซิกข์องค์แรก จากทั้งหมด 10 คุรุ'
+      },
+      {
+        id: 36, category: 'religion', topic: 'ศาสนาซิกข์',
+        q: 'ศาสนาซิกข์ถือกำเนิดขึ้นที่แคว้นใด',
+        options: ['แคว้นปัญจาบ', 'แคว้นเบงกอล', 'แคว้นทมิฬนาฑู', 'แคว้นราชสถาน'],
+        answer: 0,
+        exp: 'ศาสนาซิกข์ถือกำเนิดที่แคว้นปัญจาบ (ปัจจุบันครอบคลุมพรมแดนอินเดียและปากีสถาน)'
+      },
+      {
+        id: 37, category: 'religion', topic: 'ศาสนาซิกข์',
+        q: 'ข้อใดคือสัญลักษณ์ประจำกาย “หลัก 5 ก.” ของชาวซิกข์ที่ถูกต้องทั้งหมด',
+        options: ['เกศ กังฆา กฉา กระ กิรปาน', 'เกศ กุมภี กิริยา กำไล กริช', 'กฐิน กังฆา กฉา กระ กลอง', 'เกศ กงจักร กฉา กระ กุญแจ'],
+        answer: 0,
+        exp: '5 ก. ได้แก่ เกศ (ผมยาว), กังฆา (หวี), กฉา (กางเกงชั้นในขายาวเสมอเข่า), กระ (กำไลเหล็ก), กิรปาน (กริช)'
+      },
+      {
+        id: 38, category: 'religion', topic: 'ศาสนาซิกข์',
+        q: 'ในหลัก 5 ก. ของซิกข์ “กระ” (Kara) หมายถึงสิ่งใด',
+        options: ['หวีไม้', 'กำไลเหล็กสวมข้อมือ', 'กริชสั้น', 'กางเกงชั้นใน'],
+        answer: 1,
+        exp: 'กระ (Kara) คือกำไลเหล็กสวมข้อมือ เตือนใจให้ยึดมั่นในความถูกต้องและพระเจ้า'
+      },
+      {
+        id: 39, category: 'religion', topic: 'ศาสนาซิกข์',
+        q: 'หลังจากคุรุองค์ที่ 10 สิ้นพระชนม์ ชาวซิกข์ยกย่องสิ่งใดให้เป็นพระศาสดานิรันดร์แทนบุคคล',
+        options: ['คัมภีร์คุรุครันถสาหิพ', 'คัมภีร์พระเวท', 'คัมภีร์ไบเบิล', 'คัมภีร์อัลกุรอาน'],
+        answer: 0,
+        exp: 'คุรุโควินทสิงห์ทรงประกาศให้คัมภีร์คุรุครันถสาหิพ (Guru Granth Sahib) เป็นคุรุองค์นิรันดร์'
+      },
+      {
+        id: 40, category: 'religion', topic: 'ภาพรวมศาสนา',
+        q: 'ข้อใดจับคู่ “ศาสนา — ศาสดา/ผู้ก่อตั้ง” ได้ถูกต้อง',
+        options: ['คริสต์–นบีมุฮัมมัด', 'อิสลาม–พระเยซู', 'ซิกข์–คุรุนานักเทพ', 'ฮินดู–พระพุทธเจ้า'],
+        answer: 2,
+        exp: 'ซิกข์ก่อตั้งโดยคุรุนานักเทพ ส่วนฮินดูไม่มีศาสดาองค์เดียว'
+      },
+
+      // --- กฎหมายเบื้องต้น (ข้อ 41-60) ---
+      {
+        id: 41, category: 'law', topic: 'Man is social animal',
+        q: 'วาทะ “Man is a social animal” (มนุษย์เป็นสัตว์สังคม) เป็นแนวคิดของนักปรัชญาคนใด',
+        options: ['เพลโต', 'อริสโตเติล', 'โสกราตีส', 'จอห์น ล็อก'],
+        answer: 1,
+        exp: 'อริสโตเติล (Aristotle) กล่าวว่ามนุษย์เป็นสัตว์สังคม จึงจำเป็นต้องอยู่ร่วมกันและมีกฎกติกาควบคุม'
+      },
+      {
+        id: 42, category: 'law', topic: 'Man is social animal',
+        q: 'เหตุใดแนวคิด “มนุษย์เป็นสัตว์สังคม” จึงเชื่อมโยงโดยตรงกับการเกิดขึ้นของกฎหมาย',
+        options: ['เพราะมนุษย์ต้องอยู่ร่วมกัน จึงอาจเกิดความขัดแย้งและต้องมีกติกาสร้างความสงบเรียบร้อย', 'เพราะมนุษย์ไม่สามารถสื่อสารกันได้', 'เพราะกฎหมายเกิดมาเพื่อยกเลิกศีลธรรม', 'เพราะมนุษย์อยู่คนเดียวได้โดยไม่พึ่งพาใคร'],
+        answer: 0,
+        exp: 'เมื่อคนอยู่รวมกันย่อมมีการกระทบกระทั่งผลประโยชน์ จึงต้องมีกฎหมายมาจัดระเบียบสังคม'
+      },
+      {
+        id: 43, category: 'law', topic: 'บิดาแห่งกฎหมาย',
+        q: 'นักนิติศาสตร์ชาวอังกฤษที่ได้รับการยกย่องเป็นบิดาแห่งกฎหมาย (สำนักบ้านเมือง) จากแนวคิด “กฎหมายคือคำสั่งของรัฏฐาธิปัตย์” คือใคร',
+        options: ['จอห์น ออสติน', 'มงเตสกิเออ', 'รุสโซ', 'อดัม สมิธ'],
+        answer: 0,
+        exp: 'จอห์น ออสติน (John Austin) เสนอทฤษฎีว่ากฎหมายคือคำสั่งของรัฏฐาธิปัตย์ที่มีสภาพบังคับ'
+      },
+      {
+        id: 44, category: 'law', topic: 'บิดาแห่งกฎหมายไทย',
+        q: 'ในบริบทประเทศไทย บุคคลใดได้รับการยกย่องให้เป็น “พระบิดาแห่งกฎหมายไทย”',
+        options: ['กรมหลวงราชบุรีดิเรกฤทธิ์', 'สุนทรภู่', 'สมเด็จพระเจ้าบรมวงศ์เธอ กรมพระยาดำรงราชานุภาพ', 'นายปรีดี พนมยงค์'],
+        answer: 0,
+        exp: 'พระเจ้าบรมวงศ์เธอ พระองค์เจ้ารพีพัฒนศักดิ์ กรมหลวงราชบุรีดิเรกฤทธิ์ ทรงวางรากฐานการศาลและการศึกษากฎหมายไทยสมัยใหม่'
+      },
+      {
+        id: 45, category: 'law', topic: 'ลักษณะกฎหมาย',
+        q: 'ข้อใด ไม่ใช่ ลักษณะสำคัญของกฎหมาย',
+        options: ['ต้องมาจากรัฐหรือรัฏฐาธิปัตย์', 'ต้องมีสภาพบังคับ', 'ใช้บังคับได้เป็นการทั่วไป', 'บังคับใช้เฉพาะคนที่ยินยอมเท่านั้น'],
+        answer: 3,
+        exp: 'กฎหมายมีลักษณะใช้บังคับได้เป็นการทั่วไป ไม่เลือกปฏิบัติ และไม่ต้องรอความยินยอมจากผู้ฝ่าฝืน'
+      },
+      {
+        id: 46, category: 'law', topic: 'สภาพบังคับทางแพ่ง',
+        q: 'ข้อใดคือตัวอย่างของ “สภาพบังคับทางแพ่ง”',
+        options: ['ประหารชีวิต', 'จำคุก 5 ปี', 'ชดใช้ค่าสินไหมทดแทน หรือนิติกรรมตกเป็นโมฆะ', 'กักขัง'],
+        answer: 2,
+        exp: 'สภาพบังคับทางแพ่งเน้นการเยียวยาความเสียหาย เช่น ชดใช้ค่าสินไหมทดแทน ปรับให้ชำระหนี้ หรือตกเป็นโมฆะ'
+      },
+      {
+        id: 47, category: 'law', topic: 'สภาพบังคับทางอาญา',
+        q: 'ข้อใดเป็นโทษทางอาญาทั้งหมดตามประมวลกฎหมายอาญาไทย',
+        options: ['ประหารชีวิต จำคุก กักขัง ปรับ ริบทรัพย์สิน', 'ตักเตือน ปรับ ริบทรัพย์ โมฆะ', 'จำคุก ชดใช้ค่าเสียหาย ไล่ออก', 'กักขัง ตัดสิทธิ์เลือกตั้ง คว่ำบาตร'],
+        answer: 0,
+        exp: 'โทษทางอาญามี 5 สถาน คือ ประหารชีวิต, จำคุก, กักขัง, ปรับ และริบทรัพย์สิน'
+      },
+      {
+        id: 48, category: 'law', topic: 'เครื่องมือควบคุมมนุษย์',
+        q: 'ข้อใดเป็นเครื่องมือควบคุมพฤติกรรมมนุษย์ในสังคมที่มี “สภาพบังคับที่แน่นอนและบังคับใช้โดยอำนาจรัฐ”',
+        options: ['ศีลธรรม', 'จารีตประเพณี', 'กฎหมาย', 'ค่านิยม'],
+        answer: 2,
+        exp: 'ศีลธรรมและประเพณีใช้ความละอายหรือการตำหนิของสังคม ส่วนกฎหมายมีอำนาจรัฐบังคับอย่างเป็นทางการ'
+      },
+      {
+        id: 49, category: 'law', topic: 'เครื่องมือควบคุมมนุษย์',
+        q: 'การตำหนิติเตียนหรือรังเกียจจากคนรอบข้างเมื่อไม่ปฏิบัติตามมารยาทสังคม เป็นสภาพบังคับของเครื่องมือใด',
+        options: ['จารีตประเพณี/ศีลธรรม', 'กฎหมายรัฐธรรมนูญ', 'กฎหมายอาญา', 'กฎหมายวิธีพิจารณาความแพ่ง'],
+        answer: 0,
+        exp: 'การละเมิดจารีตประเพณีหรือศีลธรรมมักส่งผลให้ถูกสังคมตำหนิหรือคว่ำบาตรทางสังคม'
+      },
+      {
+        id: 50, category: 'law', topic: 'สารบัญญัติ vs วิธีสบัญญัติ',
+        q: 'กฎหมายที่กำหนด “สิทธิ หน้าที่ ความผิด และโทษ” โดยตรง เรียกว่ากฎหมายประเภทใด',
+        options: ['กฎหมายสารบัญญัติ', 'กฎหมายวิธีสบัญญัติ', 'กฎหมายจารีต', 'กฎกระทรวง'],
+        answer: 0,
+        exp: 'กฎหมายสารบัญญัติ (Substantive Law) กำหนดเนื้อหาของสิทธิ หน้าที่ และความผิด เช่น ป.พ.พ. และ ป.อาญา'
+      },
+      {
+        id: 51, category: 'law', topic: 'สารบัญญัติ vs วิธีสบัญญัติ',
+        q: 'ประมวลกฎหมายวิธีพิจารณาความอาญา (ป.วิ.อ.) จัดเป็นกฎหมายประเภทใด',
+        options: ['กฎหมายสารบัญญัติ', 'กฎหมายวิธีสบัญญัติ', 'กฎหมายเอกชน', 'กฎหมายระหว่างประเทศแผนกคดีบุคคล'],
+        answer: 1,
+        exp: 'ป.วิ.อ. กำหนดขั้นตอนการสืบสวน สอบสวน ฟ้องร้อง และพิจารณาคดี จึงเป็นกฎหมายวิธีสบัญญัติ'
+      },
+      {
+        id: 52, category: 'law', topic: 'สารบัญญัติ vs วิธีสบัญญัติ',
+        q: 'ข้อใดเป็น “กฎหมายสารบัญญัติ” ทั้งหมด',
+        options: ['ป.พ.พ. และ ป.อาญา', 'ป.วิ.พ. และ ป.วิ.อ.', 'พ.ร.บ. จัดตั้งศาล และ ป.วิ.อ.', 'ป.วิ.พ. และ ระเบียบศาล'],
+        answer: 0,
+        exp: 'ประมวลกฎหมายแพ่งและพาณิชย์ (ป.พ.พ.) และประมวลกฎหมายอาญา (ป.อาญา) เป็นกฎหมายสารบัญญัติ'
+      },
+      {
+        id: 53, category: 'law', topic: 'เอกชน vs มหาชน',
+        q: 'กฎหมายที่วางระเบียบความสัมพันธ์ระหว่าง “เอกชนกับเอกชน” บนฐานความเสมอภาค เรียกว่าอะไร',
+        options: ['กฎหมายเอกชน', 'กฎหมายมหาชน', 'กฎหมายอาญา', 'กฎหมายปกครอง'],
+        answer: 0,
+        exp: 'กฎหมายเอกชน (Private Law) คุ้มครองความสัมพันธ์ระหว่างเอกชนต่อเอกชนในฐานะเท่าเทียมกัน'
+      },
+      {
+        id: 54, category: 'law', topic: 'เอกชน vs มหาชน',
+        q: 'ข้อใดคือตัวอย่างของ “กฎหมายเอกชน”',
+        options: ['ประมวลกฎหมายแพ่งและพาณิชย์ (เรื่องซื้อขาย/กู้ยืม)', 'รัฐธรรมนูญ', 'กฎหมายปกครอง', 'กฎหมายภาษีอากร'],
+        answer: 0,
+        exp: 'การซื้อขาย กู้ยืม เช่าทรัพย์ สมรส มรดก เป็นเรื่องระหว่างเอกชนด้วยกันภายใต้ ป.พ.พ.'
+      },
+      {
+        id: 55, category: 'law', topic: 'เอกชน vs มหาชน',
+        q: 'กฎหมายที่กำหนดความสัมพันธ์ระหว่าง “รัฐกับเอกชน” หรือ “หน่วยงานของรัฐด้วยกัน” โดยรัฐมีอำนาจเหนือกว่า เรียกว่าอะไร',
+        options: ['กฎหมายเอกชน', 'กฎหมายมหาชน', 'กฎหมายพาณิชย์', 'กฎหมายครอบครัว'],
+        answer: 1,
+        exp: 'กฎหมายมหาชน (Public Law) ให้รัฐใช้อำนาจปกครองเพื่อประโยชน์สาธารณะ'
+      },
+      {
+        id: 56, category: 'law', topic: 'เอกชน vs มหาชน',
+        q: 'ข้อใดจัดอยู่ในกลุ่ม “กฎหมายมหาชน” ทั้งหมด',
+        options: ['รัฐธรรมนูญ กฎหมายปกครอง กฎหมายอาญา', 'ป.พ.พ. และสัญญาเช่าบ้าน', 'กฎหมายมรดกและกฎหมายครอบครัว', 'สัญญาซื้อขายและสัญญาค้ำประกัน'],
+        answer: 0,
+        exp: 'รัฐธรรมนูญ กฎหมายปกครอง และกฎหมายอาญา ล้วนเป็นกฎหมายมหาชน'
+      },
+      {
+        id: 57, category: 'law', topic: 'ลักษณะกฎหมาย',
+        q: 'หลักที่ว่า “กฎหมายไม่มีผลย้อนหลังเป็นโทษแก่ผู้กระทำ” สอดคล้องกับลักษณะใดของกฎหมาย',
+        options: ['กฎหมายมีผลบังคับใช้ไปข้างหน้า', 'กฎหมายต้องมีลักษณะเป็นนามธรรม', 'กฎหมายเป็นคำแนะนำ', 'กฎหมายใช้เฉพาะข้าราชการ'],
+        answer: 0,
+        exp: 'โดยหลักกฎหมายใช้บังคับตั้งแต่วันประกาศใช้ไปข้างหน้า เพื่อความเป็นธรรมและไม่ลงโทษย้อนหลัง'
+      },
+      {
+        id: 58, category: 'law', topic: 'เครื่องมือควบคุมมนุษย์',
+        q: 'หากบุคคลทำผิดศีลธรรม (เช่น พูดจาไม่สุภาพ) แต่ไม่เข้าข่ายผิดกฎหมาย ผลที่เกิดขึ้นมักเป็นอย่างไร',
+        options: ['ถูกจำคุกตามกฎหมายอาญา', 'ถูกสังคมตำหนิหรือรู้สึกผิดในใจ แต่รัฐไม่ลงโทษตามกฎหมาย', 'ถูกริบทรัพย์สินทันที', 'ตกเป็นโมฆะทางแพ่ง'],
+        answer: 1,
+        exp: 'การกระทำที่ผิดศีลธรรมแต่ไม่ผิดกฎหมายจะได้รับผลทางสังคมหรือจิตใจ ไม่ใช่โทษจากศาล'
+      },
+      {
+        id: 59, category: 'law', topic: 'สภาพบังคับทางแพ่ง',
+        q: 'นาย ก. ยืมเงินนาย ข. แล้วไม่คืนตามกำหนด นาย ข. ฟ้องร้องให้ศาลบังคับนาย ก. คืนเงินพร้อมดอกเบี้ย จัดเป็นเรื่องใด',
+        options: ['กฎหมายอาญา (โทษปรับ)', 'กฎหมายแพ่ง (สภาพบังคับทางแพ่ง)', 'กฎหมายรัฐธรรมนูญ', 'กฎหมายระหว่างประเทศ'],
+        answer: 1,
+        exp: 'การผิดสัญญากู้ยืมเป็นข้อพิพาทระหว่างเอกชนด้วยกัน ต้องใช้สภาพบังคับทางแพ่ง'
+      },
+      {
+        id: 60, category: 'law', topic: 'ลักษณะกฎหมาย',
+        q: 'ในทางกฎหมาย ข้อใดกล่าวถูกต้องที่สุดเกี่ยวกับ “ความไม่รู้กฎหมาย”',
+        options: ['บุคคลสามารถอ้างว่าไม่รู้กฎหมายเพื่อให้พ้นความรับผิดได้เสมอ', 'บุคคลจะแก้ตัวว่าไม่รู้กฎหมายเพื่อให้พ้นความรับผิดไม่ได้', 'บังคับใช้เฉพาะผู้ที่จบนิติศาสตร์', 'ต้องรอให้ตำรวจแจ้งก่อนจึงจะมีความผิด'],
+        answer: 1,
+        exp: 'ตามหลักสากลและกฎหมายไทย บุคคลจะอ้างความไม่รู้กฎหมายเพื่อให้พ้นความรับผิดทางกฎหมายไม่ได้'
+      }
+    ];
+
+    // ================== APP STATE ==================
+    let userAnswers = {}; // { questionId: selectedOptionIndex }
+    let currentFilter = 'all';
+
+    // ================== DOM ELEMENTS ==================
+    const tabSummaryBtn = document.getElementById('tabSummaryBtn');
+    const tabQuizBtn = document.getElementById('tabQuizBtn');
+    const summarySection = document.getElementById('summarySection');
+    const quizSection = document.getElementById('quizSection');
+    const themeToggle = document.getElementById('themeToggle');
+    const questionsContainer = document.getElementById('questionsContainer');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const resetQuizBtn = document.getElementById('resetQuizBtn');
+
+    const scoreCountEl = document.getElementById('scoreCount');
+    const answeredCountEl = document.getElementById('answeredCount');
+    const accuracyPctEl = document.getElementById('accuracyPct');
+    const progressBarEl = document.getElementById('progressBar');
+    const goalBadgeEl = document.getElementById('goalBadge');
+
+    // ================== THEME TOGGLE ==================
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // ================== TAB SWITCHING ==================
+    function switchTab(tab) {
+      if (tab === 'summary') {
+        summarySection.classList.remove('hidden');
+        quizSection.classList.add('hidden');
+        tabSummaryBtn.classList.add('tab-active');
+        tabSummaryBtn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        tabQuizBtn.classList.remove('tab-active');
+        tabQuizBtn.classList.add('text-slate-600', 'dark:text-slate-300');
+      } else {
+        summarySection.classList.add('hidden');
+        quizSection.classList.remove('hidden');
+        tabQuizBtn.classList.add('tab-active');
+        tabQuizBtn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        tabSummaryBtn.classList.remove('tab-active');
+        tabSummaryBtn.classList.add('text-slate-600', 'dark:text-slate-300');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    tabSummaryBtn.addEventListener('click', () => switchTab('summary'));
+    tabQuizBtn.addEventListener('click', () => switchTab('quiz'));
+
+    // ================== FILTERING ==================
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        filterButtons.forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-700', 'text-slate-600', 'dark:text-slate-300');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-700', 'text-slate-600', 'dark:text-slate-300');
+        renderQuestions();
+      });
+    });
+
+    // ================== SCORE UPDATE ==================
+    function updateScoreboard() {
+      const answeredIds = Object.keys(userAnswers);
+      const answered = answeredIds.length;
+      let score = 0;
+
+      answeredIds.forEach(id => {
+        const q = questionsData.find(item => item.id === Number(id));
+        if (q && userAnswers[id] === q.answer) {
+          score++;
+        }
+      });
+
+      const pct = answered > 0 ? Math.round((score / answered) * 100) : 0;
+      const totalPct = Math.round((score / 60) * 100);
+
+      scoreCountEl.textContent = score;
+      answeredCountEl.textContent = answered;
+      accuracyPctEl.textContent = pct + '%';
+      progressBarEl.style.width = totalPct + '%';
+
+      if (score >= 48) {
+        goalBadgeEl.textContent = '🎉 ถึงเป้า 48/60 แล้ว!';
+        goalBadgeEl.className = 'text-xs px-2.5 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300';
+      } else {
+        goalBadgeEl.textContent = 'เป้า 48/60 (80%)';
+        goalBadgeEl.className = 'text-xs px-2.5 py-0.5 rounded-full font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300';
+      }
+    }
+
+    // ================== RENDER QUESTIONS ==================
+    const thaiLetters = ['ก', 'ข', 'ค', 'ง'];
+
+    function renderQuestions() {
+      const filtered = questionsData.filter(q => currentFilter === 'all' || q.category === currentFilter);
+      questionsContainer.innerHTML = '';
+
+      filtered.forEach(q => {
+        const selected = userAnswers[q.id];
+        const isAnswered = selected !== undefined;
+        const isCorrect = isAnswered && selected === q.answer;
+
+        const card = document.createElement('div');
+        card.className = 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm transition';
+
+        // Badge color
+        const catBadge = q.category === 'religion'
+          ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">ศาสนาสากล</span>'
+          : '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300">กฎหมายเบื้องต้น</span>';
+
+        let optionsHtml = '';
+        q.options.forEach((opt, idx) => {
+          let btnClass = 'w-full text-left px-3.5 py-2.5 rounded-xl border text-sm transition flex items-start gap-2.5 ';
+          if (!isAnswered) {
+            btnClass += 'border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/30 text-slate-700 dark:text-slate-200';
+          } else if (idx === q.answer) {
+            btnClass += 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 font-medium';
+          } else if (idx === selected && idx !== q.answer) {
+            btnClass += 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 font-medium';
+          } else {
+            btnClass += 'border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-500';
+          }
+
+          optionsHtml += `
+            <button type="button" data-qid="${q.id}" data-idx="${idx}" class="opt-btn ${btnClass}">
+              <span class="font-bold shrink-0 w-5">${thaiLetters[idx]}.</span>
+              <span class="leading-relaxed">${opt}</span>
+            </button>
+          `;
+        });
+
+        const expId = `exp-${q.id}`;
+        const statusText = isAnswered
+          ? (isCorrect
+              ? '<span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">✓ ตอบถูก</span>'
+              : `<span class="text-xs font-semibold text-rose-600 dark:text-rose-400">✗ ตอบผิด (เฉลย: ${thaiLetters[q.answer]})</span>`)
+          : '';
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400">ข้อ ${q.id}</span>
+              ${catBadge}
+              <span class="text-[11px] text-slate-400">• ${q.topic}</span>
+            </div>
+            ${statusText}
+          </div>
+          <p class="text-sm sm:text-base font-medium text-slate-900 dark:text-white leading-relaxed mb-3.5">${q.q}</p>
+          <div class="space-y-2">${optionsHtml}</div>
+          <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+            <button type="button" data-target="${expId}" class="toggle-exp-btn text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+              ${isAnswered ? 'ซ่อนคำอธิบายเฉลย' : 'ดูคำอธิบายเฉลย'}
+            </button>
+          </div>
+          <div id="${expId}" class="${isAnswered ? '' : 'hidden'} mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <strong class="text-emerald-700 dark:text-emerald-400">เฉลยข้อ ${thaiLetters[q.answer]}:</strong> ${q.exp}
+          </div>
+        `;
+
+        questionsContainer.appendChild(card);
+      });
+
+      // Attach option click listeners
+      document.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = Number(btn.dataset.qid);
+          const idx = Number(btn.dataset.idx);
+          userAnswers[qid] = idx;
+          updateScoreboard();
+          renderQuestions();
+        });
+      });
+
+      // Attach explanation toggle listeners
+      document.querySelectorAll('.toggle-exp-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.target);
+          if (target) {
+            const isHidden = target.classList.toggle('hidden');
+            btn.textContent = isHidden ? 'ดูคำอธิบายเฉลย' : 'ซ่อนคำอธิบายเฉลย';
+          }
+        });
+      });
+    }
+
+    // ================== RESET QUIZ ==================
+    resetQuizBtn.addEventListener('click', () => {
+      userAnswers = {};
+      updateScoreboard();
+      renderQuestions();
+    });
+
+    // Initial render
+    updateScoreboard();
+    renderQuestions();
+  </script>
+</body>
+</html>
