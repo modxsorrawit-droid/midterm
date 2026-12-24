@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คลังความรู้คำราชาศัพท์ - สรุปฉบับสมบูรณ์</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Sarabun & Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                        heading: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        royal: {
+                            cream: '#FDFBF7',
+                            gold: '#C59B27',
+                            goldLight: '#E6C667',
+                            goldDark: '#9A7616',
+                            indigo: '#1E2952',
+                            indigoLight: '#2E3D75',
+                            indigoDark: '#121933',
+                        }
+                    },
+                    boxShadow: {
+                        'royal': '0 10px 30px -10px rgba(30, 41, 82, 0.12)',
+                        'gold': '0 4px 20px -2px rgba(197, 155, 39, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom 3D Flip Card Styles */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        /* Thai Pattern Subtle Background */
+        .bg-thai-pattern {
+            background-image: radial-gradient(rgba(197, 155, 39, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .dark .bg-thai-pattern {
+            background-image: radial-gradient(rgba(230, 198, 103, 0.08) 1px, transparent 1px);
+        }
+        /* Smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(197, 155, 39, 0.4);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(197, 155, 39, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-royal-cream dark:bg-slate-950 text-slate-800 dark:text-slate-100 bg-thai-pattern min-h-screen transition-colors duration-300 flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-royal-indigo/95 dark:bg-slate-900/95 backdrop-blur-md text-white shadow-lg border-b-2 border-royal-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Title -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchSection('summary')">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-royal-goldLight to-royal-goldDark flex items-center justify-center shadow-gold text-royal-indigoDark">
+                        <i class="fa-solid fa-crown text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-heading font-bold text-lg sm:text-xl leading-tight text-royal-goldLight">คำราชาศัพท์</h1>
+                        <p class="text-[11px] text-slate-300 hidden sm:block">สรุปเนื้อหาครบถ้วน ๗๒ หน้า</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <button onclick="switchSection('summary')" id="nav-summary" class="nav-btn px-4 py-2 rounded-lg font-heading text-sm font-medium transition-all flex items-center space-x-2">
+                        <i class="fa-solid fa-book-open"></i><span>สรุปหลักการใช้</span>
+                    </button>
+                    <button onclick="switchSection('dictionary')" id="nav-dictionary" class="nav-btn px-4 py-2 rounded-lg font-heading text-sm font-medium transition-all flex items-center space-x-2">
+                        <i class="fa-solid fa-magnifying-glass"></i><span>คลังคำศัพท์</span>
+                    </button>
+                    <button onclick="switchSection('flashcards')" id="nav-flashcards" class="nav-btn px-4 py-2 rounded-lg font-heading text-sm font-medium transition-all flex items-center space-x-2">
+                        <i class="fa-solid fa-layer-group"></i><span>บัตรคำท่องจำ</span>
+                    </button>
+                    <button onclick="switchSection('quiz')" id="nav-quiz" class="nav-btn px-4 py-2 rounded-lg font-heading text-sm font-medium transition-all flex items-center space-x-2">
+                        <i class="fa-solid fa-pen-to-square"></i><span>แบบทดสอบ</span>
+                    </button>
+                </nav>
+
+                <!-- Right Controls: Dark Mode & Stats -->
+                <div class="flex items-center space-x-2">
+                    <button onclick="toggleDarkMode()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors text-royal-goldLight" title="สลับโหมดมืด/สว่าง">
+                        <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Navigation Bar -->
+        <div class="md:hidden flex border-t border-white/10 overflow-x-auto no-scrollbar">
+            <button onclick="switchSection('summary')" id="mnav-summary" class="mnav-btn flex-1 min-w-[85px] py-2.5 text-xs font-heading flex flex-col items-center space-y-1 transition-colors">
+                <i class="fa-solid fa-book-open text-sm"></i><span>หลักการใช้</span>
+            </button>
+            <button onclick="switchSection('dictionary')" id="mnav-dictionary" class="mnav-btn flex-1 min-w-[85px] py-2.5 text-xs font-heading flex flex-col items-center space-y-1 transition-colors">
+                <i class="fa-solid fa-magnifying-glass text-sm"></i><span>คลังคำศัพท์</span>
+            </button>
+            <button onclick="switchSection('flashcards')" id="mnav-flashcards" class="mnav-btn flex-1 min-w-[85px] py-2.5 text-xs font-heading flex flex-col items-center space-y-1 transition-colors">
+                <i class="fa-solid fa-layer-group text-sm"></i><span>บัตรคำ</span>
+            </button>
+            <button onclick="switchSection('quiz')" id="mnav-quiz" class="mnav-btn flex-1 min-w-[85px] py-2.5 text-xs font-heading flex flex-col items-center space-y-1 transition-colors">
+                <i class="fa-solid fa-pen-to-square text-sm"></i><span>แบบทดสอบ</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ========================================== -->
+        <!-- SECTION 1: OVERVIEW & SUMMARY              -->
+        <!-- ========================================== -->
+        <section id="section-summary" class="space-y-8 animate-fade-in">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-royal-indigo via-royal-indigoLight to-royal-indigo dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 text-white p-6 sm:p-10 shadow-royal border border-royal-gold/40">
+                <div class="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-royal-gold/10 blur-2xl"></div>
+                <div class="absolute right-6 bottom-4 text-royal-gold/15 text-7xl sm:text-9xl pointer-events-none">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <div class="relative z-10 max-w-3xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-royal-gold/20 border border-royal-gold/40 text-royal-goldLight text-xs font-heading mb-3">
+                        <i class="fa-solid fa-sparkles mr-1"></i> สรุปเนื้อหาภาษาไทย
+                    </span>
+                    <h2 class="font-heading text-2xl sm:text-4xl font-bold mb-3 leading-snug">
+                        คู่มือเรียนรู้ <span class="text-royal-goldLight">คำราชาศัพท์</span>
+                    </h2>
+                    <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-6">
+                        รวบรวมความหมาย หลักการใช้คำกริยาราชาศัพท์ทั้ง ๔ ชนิด สรรพนาม และคลังคำศัพท์ทั้ง ๔ หมวด รวม <strong class="text-royal-goldLight">๑๐๐ คำ</strong> พร้อมระบบค้นหา บัตรคำท่องจำ และแบบทดสอบ
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="switchSection('dictionary')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-royal-gold to-royal-goldDark hover:from-royal-goldLight hover:to-royal-gold text-royal-indigoDark font-heading font-semibold text-sm shadow-gold transition-all transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-search mr-1.5"></i>เปิดคลังคำศัพท์
+                        </button>
+                        <button onclick="switchSection('flashcards')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-heading font-medium text-sm transition-all">
+                            <i class="fa-solid fa-layer-group mr-1.5"></i>เริ่มท่องบัตรคำ
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meaning & 5 Person Categories -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Meaning Card -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-royal border border-royal-gold/20">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-royal-gold/15 text-royal-goldDark dark:text-royal-goldLight flex items-center justify-center">
+                            <i class="fa-solid fa-scroll text-lg"></i>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-royal-indigo dark:text-royal-goldLight">ความหมายของคำราชาศัพท์</h3>
+                    </div>
+                    <div class="space-y-4 text-sm sm:text-base">
+                        <div class="p-4 rounded-xl bg-royal-cream dark:bg-slate-800/70 border-l-4 border-royal-indigo">
+                            <h4 class="font-heading font-semibold text-royal-indigo dark:text-indigo-300 mb-1">แต่เดิม</h4>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                หมายถึง คำศัพท์สำหรับพระราชา เป็นภาษาที่สุภาพและเหมาะสมเพื่อใช้พูดกับพระมหากษัตริย์และพระบรมวงศานุวงศ์
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-slate-800/70 border-l-4 border-royal-gold">
+                            <h4 class="font-heading font-semibold text-royal-goldDark dark:text-royal-goldLight mb-1">ในปัจจุบัน</h4>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                หมายถึง ถ้อยคำสุภาพ ไพเราะ ที่ใช้ให้เหมาะกับฐานะของบุคคลในสภาพสังคมไทย เป็นวัฒนธรรมอย่างหนึ่งที่แสดงออกทางด้านภาษา
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 Types of People -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-royal border border-royal-gold/20">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-royal-indigo/10 dark:bg-indigo-500/20 text-royal-indigo dark:text-indigo-300 flex items-center justify-center">
+                            <i class="fa-solid fa-users text-lg"></i>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-royal-indigo dark:text-royal-goldLight">การใช้กับบุคคล ๕ ประเภท</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4">ตามที่ราชบัณฑิตยสภากำหนด เราจะต้องใช้คำราชาศัพท์กับบุคคลดังต่อไปนี้</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="flex items-center space-x-3 p-3 rounded-xl bg-royal-cream dark:bg-slate-800 border border-royal-gold/20">
+                            <span class="w-7 h-7 rounded-full bg-royal-gold text-white font-heading font-bold text-xs flex items-center justify-center">๑</span>
+                            <span class="font-heading font-medium text-sm">พระมหากษัตริย์</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 rounded-xl bg-royal-cream dark:bg-slate-800 border border-royal-gold/20">
+                            <span class="w-7 h-7 rounded-full bg-royal-gold text-white font-heading font-bold text-xs flex items-center justify-center">๒</span>
+                            <span class="font-heading font-medium text-sm">พระบรมวงศานุวงศ์</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 rounded-xl bg-royal-cream dark:bg-slate-800 border border-royal-gold/20">
+                            <span class="w-7 h-7 rounded-full bg-royal-gold text-white font-heading font-bold text-xs flex items-center justify-center">๓</span>
+                            <span class="font-heading font-medium text-sm">พระภิกษุ</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 rounded-xl bg-royal-cream dark:bg-slate-800 border border-royal-gold/20">
+                            <span class="w-7 h-7 rounded-full bg-royal-gold text-white font-heading font-bold text-xs flex items-center justify-center">๔</span>
+                            <span class="font-heading font-medium text-sm">ขุนนางข้าราชการ</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 rounded-xl bg-royal-cream dark:bg-slate-800 border border-royal-gold/20 sm:col-span-2">
+                            <span class="w-7 h-7 rounded-full bg-royal-gold text-white font-heading font-bold text-xs flex items-center justify-center">๕</span>
+                            <span class="font-heading font-medium text-sm">สุภาพชน</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Types of Royal Verbs (Tabs) -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-royal border border-royal-gold/20 overflow-hidden">
+                <div class="p-6 border-b border-slate-100 dark:border-slate-800">
+                    <h3 class="font-heading text-xl font-bold text-royal-indigo dark:text-royal-goldLight flex items-center">
+                        <i class="fa-solid fa-feather-pointed text-royal-gold mr-2.5"></i>
+                        การใช้คำกริยาราชาศัพท์ ๔ ชนิด
+                    </h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">เลือกแท็บด้านล่างเพื่อศึกษาหลักเกณฑ์และตัวอย่างคำแต่ละประเภท</p>
+                </div>
+
+                <!-- Tab Buttons -->
+                <div class="flex overflow-x-auto border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 px-4 pt-3 gap-2">
+                    <button onclick="switchVerbTab(1)" id="vtab-1" class="vtab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl font-heading text-sm font-medium transition-all border-b-2">
+                        ๑. กริยาในตัว
+                    </button>
+                    <button onclick="switchVerbTab(2)" id="vtab-2" class="vtab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl font-heading text-sm font-medium transition-all border-b-2">
+                        ๒. ตามประเภทบุคคล
+                    </button>
+                    <button onclick="switchVerbTab(3)" id="vtab-3" class="vtab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl font-heading text-sm font-medium transition-all border-b-2">
+                        ๓. ใช้ "เสด็จ" นำหน้า
+                    </button>
+                    <button onclick="switchVerbTab(4)" id="vtab-4" class="vtab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl font-heading text-sm font-medium transition-all border-b-2">
+                        ๔. ใช้ "ทรง" นำหน้า
+                    </button>
+                </div>
+
+                <!-- Tab Contents -->
+                <div class="p-6">
+                    <!-- Tab 1: Built-in Royal Verbs -->
+                    <div id="vcontent-1" class="vcontent space-y-4">
+                        <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-royal-gold/30 text-sm">
+                            <strong class="text-royal-goldDark dark:text-royal-goldLight"><i class="fa-solid fa-circle-info mr-1"></i>ข้อควรจำ:</strong>
+                            คำกริยาประเภทนี้ <span class="underline decoration-royal-gold font-semibold">ไม่ต้องเติมคำว่า "ทรง" ข้างหน้า</span> เพราะเป็นกริยาราชาศัพท์อยู่ในตัวของมันเองแล้ว
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                            <!-- Populated by JS -->
+                            <div id="builtin-verbs-grid" class="contents"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: By Person Rank (Searchable Table) -->
+                    <div id="vcontent-2" class="vcontent hidden space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <p class="text-sm text-slate-600 dark:text-slate-300">ตารางเปรียบเทียบคำกริยาและคำนามราชาศัพท์ตามระดับชั้นบุคคล</p>
+                            <div class="relative w-full sm:w-64">
+                                <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                <input type="text" id="rank-table-search" oninput="filterRankTable()" placeholder="ค้นหาคำหรือชั้นบุคคล..." class="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:border-royal-gold">
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-royal-indigo text-white font-heading">
+                                    <tr>
+                                        <th class="px-4 py-3 whitespace-nowrap">คำสามัญ / หมวด</th>
+                                        <th class="px-4 py-3 whitespace-nowrap">คำราชาศัพท์</th>
+                                        <th class="px-4 py-3">ชั้นบุคคลที่ใช้</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rank-table-body" class="divide-y divide-slate-200 dark:divide-slate-700">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: "เสด็จ" Prefix -->
+                    <div id="vcontent-3" class="vcontent hidden space-y-4">
+                        <div class="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 text-sm">
+                            <strong class="text-royal-indigo dark:text-indigo-300"><i class="fa-solid fa-circle-info mr-1"></i>หลักการใช้:</strong>
+                            คำกริยาที่มีคำว่า <strong>"เสด็จ"</strong> นำหน้า คำกริยาที่ตามหลังจะใช้คำสามัญ หรือคำที่เป็นราชาศัพท์อยู่แล้วก็ได้
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3" id="sadet-grid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Tab 4: "ทรง" Prefix -->
+                    <div id="vcontent-4" class="vcontent hidden space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="p-5 rounded-xl bg-royal-cream dark:bg-slate-800 border border-royal-gold/30">
+                                <div class="text-royal-goldDark dark:text-royal-goldLight font-heading font-bold text-base mb-2">
+                                    ๔.๑ ทรง + กริยาสามัญ
+                                </div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">เปลี่ยนคำกริยาสามัญ ให้เป็นคำกริยาราชาศัพท์</p>
+                                <div class="flex flex-wrap gap-1.5" id="song-verb-list"></div>
+                            </div>
+                            <div class="p-5 rounded-xl bg-royal-cream dark:bg-slate-800 border border-royal-gold/30">
+                                <div class="text-royal-goldDark dark:text-royal-goldLight font-heading font-bold text-base mb-2">
+                                    ๔.๒ ทรง + นามสามัญ
+                                </div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">เปลี่ยนคำนามสามัญ ให้เป็นกริยาราชาศัพท์</p>
+                                <div class="flex flex-wrap gap-1.5" id="song-noun-list"></div>
+                            </div>
+                            <div class="p-5 rounded-xl bg-royal-cream dark:bg-slate-800 border border-royal-gold/30">
+                                <div class="text-royal-goldDark dark:text-royal-goldLight font-heading font-bold text-base mb-2">
+                                    ๔.๓ ทรง + นามราชาศัพท์
+                                </div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">เปลี่ยนคำนามราชาศัพท์ ให้เป็นคำกริยาราชาศัพท์</p>
+                                <div class="space-y-2 text-sm">
+                                    <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                                        <span class="font-semibold text-royal-indigo dark:text-royal-goldLight">ทรงพระผนวช</span> = บวช
+                                    </div>
+                                    <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                                        <span class="font-semibold text-royal-indigo dark:text-royal-goldLight">ทรงพระดำเนิน</span> = เดิน
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Royal Pronouns Table -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-royal border border-royal-gold/20">
+                <h3 class="font-heading text-xl font-bold text-royal-indigo dark:text-royal-goldLight mb-4 flex items-center">
+                    <i class="fa-solid fa-comments text-royal-gold mr-2.5"></i>
+                    การใช้คำสรรพนามราชาศัพท์
+                </h3>
+                <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-royal-indigo text-white font-heading">
+                            <tr>
+                                <th class="px-4 py-3 whitespace-nowrap">คำที่ใช้แทน</th>
+                                <th class="px-4 py-3 whitespace-nowrap">คำราชาศัพท์</th>
+                                <th class="px-4 py-3">ใช้กับ</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-700" id="pronoun-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 2: DICTIONARY & SEARCH             -->
+        <!-- ========================================== -->
+        <section id="section-dictionary" class="hidden space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold text-royal-indigo dark:text-royal-goldLight">คลังคำศัพท์ราชาศัพท์</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">ค้นหาได้ทั้งคำราชาศัพท์และคำสามัญ พร้อมกดดาว ⭐ เพื่อบันทึกคำที่ต้องการท่องจำ</p>
+                </div>
+                <div class="text-sm font-heading text-royal-goldDark dark:text-royal-goldLight">
+                    แสดงผล <span id="dict-count" class="font-bold">0</span> คำ
+                </div>
+            </div>
+
+            <!-- Search & Filters -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-royal border border-royal-gold/20 space-y-4">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input type="text" id="dict-search" oninput="renderDictionary()" placeholder="พิมพ์คำราชาศัพท์ หรือคำสามัญ เช่น พระอัยกา, ดวงตา, หมอน, นอน..." class="w-full pl-11 pr-10 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-royal-cream dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-royal-gold/50 focus:border-royal-gold text-sm sm:text-base">
+                    <button onclick="clearSearch()" id="btn-clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="flex flex-wrap gap-2" id="dict-filter-pills">
+                    <!-- Filter pills populated by JS -->
+                </div>
+            </div>
+
+            <!-- Vocabulary Grid -->
+            <div id="dict-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <!-- Cards populated by JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="dict-empty" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+                <i class="fa-solid fa-book-open-reader text-4xl text-slate-300 dark:text-slate-600 mb-3"></i>
+                <p class="font-heading text-slate-500 dark:text-slate-400">ไม่พบคำศัพท์ที่ค้นหา</p>
+                <button onclick="resetDictFilters()" class="mt-3 px-4 py-2 text-sm rounded-lg bg-royal-gold/15 text-royal-goldDark dark:text-royal-goldLight font-heading hover:bg-royal-gold/25">
+                    แสดงคำศัพท์ทั้งหมด
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 3: FLASHCARDS (3D FLIP)            -->
+        <!-- ========================================== -->
+        <section id="section-flashcards" class="hidden space-y-6 max-w-3xl mx-auto">
+            <div class="text-center">
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-royal-indigo dark:text-royal-goldLight">บัตรคำท่องจำ (Flashcards)</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">คลิกที่บัตรคำเพื่อพลิกดูคำสามัญและความหมาย</p>
+            </div>
+
+            <!-- Controls: Category Filter & Progress -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-royal border border-royal-gold/20 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center space-x-2">
+                        <label class="text-sm font-heading font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap">หมวดหมู่:</label>
+                        <select id="fc-category" onchange="initFlashcards()" class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-royal-cream dark:bg-slate-800 text-sm focus:outline-none focus:border-royal-gold">
+                            <option value="all">ทั้งหมด (๑๐๐ คำ)</option>
+                            <option value="ราชตระกูล">หมวดราชตระกูล</option>
+                            <option value="ร่างกาย">หมวดร่างกาย</option>
+                            <option value="เครื่องใช้">หมวดเครื่องใช้</option>
+                            <option value="คำกริยา">หมวดคำกริยา</option>
+                            <option value="favorites">⭐ เฉพาะคำที่บุ๊กมาร์กไว้</option>
+                        </select>
+                    </div>
+                    <button onclick="shuffleFlashcards()" class="px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-royal-gold/20 text-sm font-heading transition-colors flex items-center justify-center space-x-1.5">
+                        <i class="fa-solid fa-shuffle text-royal-goldDark dark:text-royal-goldLight"></i><span>สุ่มการ์ด</span>
+                    </button>
+                </div>
+                <!-- Progress Bar -->
+                <div>
+                    <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
+                        <span>ความคืบหน้า: <strong id="fc-counter">0 / 0</strong></span>
+                        <span>จำได้แล้ว: <strong id="fc-mastered-count" class="text-emerald-600 dark:text-emerald-400">0</strong> คำ</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="fc-progress-bar" class="h-full bg-gradient-to-r from-royal-gold to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flashcard 3D Container -->
+            <div id="fc-empty-msg" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+                <i class="fa-regular fa-star text-4xl text-slate-300 mb-3"></i>
+                <p class="font-heading text-slate-500">ยังไม่มีคำศัพท์ในรายการโปรด กดดาว ⭐ ที่หน้าคลังคำศัพท์ก่อนนะครับ</p>
+            </div>
+
+            <div id="fc-stage" class="perspective-1000 w-full h-72 sm:h-80 cursor-pointer select-none" onclick="flipCard()">
+                <div id="fc-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d">
+                    <!-- Front Face (Royal Word) -->
+                    <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-royal-indigo to-royal-indigoDark dark:from-slate-800 dark:to-slate-900 text-white rounded-3xl shadow-royal border-2 border-royal-gold p-8 flex flex-col items-center justify-center text-center">
+                        <span id="fc-badge-front" class="px-3 py-1 rounded-full bg-royal-gold/20 border border-royal-gold/40 text-royal-goldLight text-xs font-heading mb-4">หมวดหมู่</span>
+                        <p class="text-xs text-slate-300 mb-1">คำราชาศัพท์</p>
+                        <h3 id="fc-word-front" class="font-heading text-3xl sm:text-5xl font-bold text-royal-goldLight leading-snug">...</h3>
+                        <p class="mt-8 text-xs text-slate-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-hand-pointer"></i> คลิกเพื่อดูความหมาย
+                        </p>
+                    </div>
+                    <!-- Back Face (Common Word) -->
+                    <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-3xl shadow-royal border-2 border-royal-gold p-8 flex flex-col items-center justify-center text-center">
+                        <span id="fc-badge-back" class="px-3 py-1 rounded-full bg-royal-indigo/10 dark:bg-indigo-500/20 text-royal-indigo dark:text-indigo-300 text-xs font-heading mb-4">หมวดหมู่</span>
+                        <p class="text-xs text-slate-400 mb-1">คำสามัญ / ความหมาย</p>
+                        <h3 id="fc-word-back" class="font-heading text-3xl sm:text-4xl font-bold text-royal-indigo dark:text-royal-goldLight leading-snug">...</h3>
+                        <p id="fc-royal-small" class="mt-3 text-sm text-slate-500 dark:text-slate-400"></p>
+                        <p class="mt-6 text-xs text-slate-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate-left"></i> คลิกเพื่อกลับด้าน
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flashcard Controls -->
+            <div id="fc-controls" class="flex items-center justify-between gap-3">
+                <button onclick="prevCard()" class="px-5 py-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 font-heading text-sm font-medium shadow-sm transition-all flex items-center space-x-2">
+                    <i class="fa-solid fa-chevron-left"></i><span>ก่อนหน้า</span>
+                </button>
+                <button onclick="toggleMastered()" id="btn-mastered" class="px-6 py-3 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 font-heading text-sm font-semibold transition-all flex items-center space-x-2">
+                    <i class="fa-regular fa-circle-check text-lg"></i><span>จำได้แล้ว</span>
+                </button>
+                <button onclick="nextCard()" class="px-5 py-3 rounded-xl bg-royal-indigo hover:bg-royal-indigoLight text-white font-heading text-sm font-medium shadow-sm transition-all flex items-center space-x-2">
+                    <span>ถัดไป</span><i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 4: INTERACTIVE QUIZ                -->
+        <!-- ========================================== -->
+        <section id="section-quiz" class="hidden max-w-2xl mx-auto space-y-6">
+            <div class="text-center">
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-royal-indigo dark:text-royal-goldLight">แบบทดสอบวัดความรู้</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">เลือกหมวดหมู่และจำนวนข้อเพื่อเริ่มทำแบบทดสอบ</p>
+            </div>
+
+            <!-- Quiz Setup Panel -->
+            <div id="quiz-setup" class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 shadow-royal border border-royal-gold/20 space-y-5">
+                <div>
+                    <label class="block text-sm font-heading font-semibold text-royal-indigo dark:text-royal-goldLight mb-2">หมวดหมู่คำศัพท์</label>
+                    <select id="quiz-category" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-royal-cream dark:bg-slate-800 text-sm focus:outline-none focus:border-royal-gold">
+                        <option value="all">รวมทุกหมวดหมู่ (๑๐๐ คำ)</option>
+                        <option value="ราชตระกูล">หมวดราชตระกูล (๒๔ คำ)</option>
+                        <option value="ร่างกาย">หมวดร่างกาย (๓๔ คำ)</option>
+                        <option value="เครื่องใช้">หมวดเครื่องใช้ (๒๒ คำ)</option>
+                        <option value="คำกริยา">หมวดคำกริยา (๒๐ คำ)</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-heading font-semibold text-royal-indigo dark:text-royal-goldLight mb-2">จำนวนข้อ</label>
+                        <select id="quiz-amount" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-royal-cream dark:bg-slate-800 text-sm focus:outline-none focus:border-royal-gold">
+                            <option value="5">5 ข้อ</option>
+                            <option value="10" selected>10 ข้อ</option>
+                            <option value="20">20 ข้อ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-heading font-semibold text-royal-indigo dark:text-royal-goldLight mb-2">รูปแบบคำถาม</label>
+                        <select id="quiz-mode" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-royal-cream dark:bg-slate-800 text-sm focus:outline-none focus:border-royal-gold">
+                            <option value="royal-to-common">คำราชาศัพท์ → คำสามัญ</option>
+                            <option value="common-to-royal">คำสามัญ → คำราชาศัพท์</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="startQuiz()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-royal-indigo to-royal-indigoLight hover:from-royal-indigoLight hover:to-royal-indigo text-white font-heading font-semibold text-base shadow-royal transition-all transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-play mr-2"></i>เริ่มทำแบบทดสอบ
+                </button>
+            </div>
+
+            <!-- Active Quiz Panel -->
+            <div id="quiz-active" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 shadow-royal border border-royal-gold/20 space-y-6">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="font-heading font-semibold text-royal-indigo dark:text-royal-goldLight">
+                        ข้อที่ <span id="quiz-current-num">1</span> / <span id="quiz-total-num">10</span>
+                    </span>
+                    <span class="px-3 py-1 rounded-full bg-royal-gold/15 text-royal-goldDark dark:text-royal-goldLight font-heading text-xs font-semibold">
+                        คะแนน: <span id="quiz-score-live">0</span>
+                    </span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full bg-royal-gold transition-all duration-300" style="width: 10%"></div>
+                </div>
+                <div class="text-center py-4">
+                    <p id="quiz-question-label" class="text-xs text-slate-400 mb-1">คำราชาศัพท์นี้หมายถึงอะไร?</p>
+                    <h3 id="quiz-question-word" class="font-heading text-3xl sm:text-4xl font-bold text-royal-indigo dark:text-royal-goldLight">...</h3>
+                    <span id="quiz-question-cat" class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-xs text-slate-500">หมวด</span>
+                </div>
+                <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Option buttons populated by JS -->
+                </div>
+                <div id="quiz-feedback" class="hidden p-4 rounded-xl text-sm text-center font-medium"></div>
+                <div class="flex justify-end">
+                    <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-royal-indigo text-white font-heading text-sm font-medium hover:bg-royal-indigoLight transition-colors">
+                        ข้อถัดไป <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Result Panel -->
+            <div id="quiz-result" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-8 shadow-royal border border-royal-gold/20 text-center space-y-5">
+                <div class="w-20 h-20 mx-auto rounded-full bg-royal-gold/15 text-royal-gold flex items-center justify-center text-4xl">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <div>
+                    <h3 class="font-heading text-2xl font-bold text-royal-indigo dark:text-royal-goldLight">สรุปผลคะแนน</h3>
+                    <p id="quiz-result-message" class="text-sm text-slate-500 dark:text-slate-400 mt-1">ยอดเยี่ยมมากครับ!</p>
+                </div>
+                <div class="text-5xl font-heading font-bold text-royal-goldDark dark:text-royal-goldLight">
+                    <span id="quiz-final-score">0</span> <span class="text-2xl text-slate-400">/ <span id="quiz-final-total">10</span></span>
+                </div>
+                <div class="flex flex-wrap justify-center gap-3 pt-2">
+                    <button onclick="resetQuiz()" class="px-6 py-3 rounded-xl bg-royal-indigo hover:bg-royal-indigoLight text-white font-heading font-medium text-sm transition-colors">
+                        <i class="fa-solid fa-rotate-right mr-1.5"></i>ทำแบบทดสอบใหม่
+                    </button>
+                    <button onclick="switchSection('dictionary')" class="px-6 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-royal-gold/20 text-slate-700 dark:text-slate-200 font-heading font-medium text-sm transition-colors">
+                        กลับไปทบทวนคำศัพท์
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-royal-gold/20 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p class="font-heading">คลังความรู้คำราชาศัพท์ฉบับสมบูรณ์ • สรุปจากเอกสาร ๗๒ หน้า</p>
+            <p class="mt-1 opacity-75">ออกแบบเพื่อการเรียนรู้ภาษาไทยอย่างถูกต้องและทันสมัย</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-royal-indigo dark:bg-royal-gold text-white dark:text-royal-indigoDark font-heading text-sm shadow-xl flex items-center space-x-2 opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        <i id="toast-icon" class="fa-solid fa-check-circle"></i>
+        <span id="toast-msg">คัดลอกเรียบร้อยแล้ว</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // DATA STORE
+        // ==========================================
+        const vocabData = [
+            // หมวดราชตระกูล (24 คำ)
+            { id: 1, category: 'ราชตระกูล', royal: 'พระอัยกา', common: 'ปู่/ตา' },
+            { id: 2, category: 'ราชตระกูล', royal: 'พระอัยยิกา', common: 'ย่า/ยาย' },
+            { id: 3, category: 'ราชตระกูล', royal: 'พระปัยกา', common: 'ปู่ทวด/ตาทวด' },
+            { id: 4, category: 'ราชตระกูล', royal: 'พระปัยยิกา', common: 'ย่าทวด/ยายทวด' },
+            { id: 5, category: 'ราชตระกูล', royal: 'พระชนก / พระราชบิดา', common: 'พ่อ' },
+            { id: 6, category: 'ราชตระกูล', royal: 'พระชนนี / พระราชมารดา', common: 'แม่' },
+            { id: 7, category: 'ราชตระกูล', royal: 'พระสสุระ', common: 'พ่อสามี' },
+            { id: 8, category: 'ราชตระกูล', royal: 'พระสัสสุ', common: 'แม่สามี' },
+            { id: 9, category: 'ราชตระกูล', royal: 'พระปิตุลา', common: 'ลุง/อาชาย' },
+            { id: 10, category: 'ราชตระกูล', royal: 'พระปิตุจฉา', common: 'ป้า/อาหญิง' },
+            { id: 11, category: 'ราชตระกูล', royal: 'พระมาตุลา', common: 'ลุง/น้าชาย' },
+            { id: 12, category: 'ราชตระกูล', royal: 'พระมาตุจฉา', common: 'ป้า/น้าหญิง' },
+            { id: 13, category: 'ราชตระกูล', royal: 'พระสวามี / พระภัสดา', common: 'สามี' },
+            { id: 14, category: 'ราชตระกูล', royal: 'พระมเหสี / พระชายา', common: 'ภรรยา' },
+            { id: 15, category: 'ราชตระกูล', royal: 'พระเชษฐา', common: 'พี่ชาย' },
+            { id: 16, category: 'ราชตระกูล', royal: 'พระเชษฐภคินี', common: 'พี่สาว' },
+            { id: 17, category: 'ราชตระกูล', royal: 'พระราชโอรส', common: 'ลูกชาย' },
+            { id: 18, category: 'ราชตระกูล', royal: 'พระราชธิดา', common: 'ลูกสาว' },
+            { id: 19, category: 'ราชตระกูล', royal: 'พระชามาดา', common: 'ลูกเขย' },
+            { id: 20, category: 'ราชตระกูล', royal: 'พระสุณิสา', common: 'ลูกสะใภ้' },
+            { id: 21, category: 'ราชตระกูล', royal: 'พระราชนัดดา', common: 'หลานชาย/หลานสาว' },
+            { id: 22, category: 'ราชตระกูล', royal: 'พระภาคิไนย', common: 'หลานลูกของพี่/น้องสาว' },
+            { id: 23, category: 'ราชตระกูล', royal: 'พระภาติยะ', common: 'หลานลูกของพี่/น้องชาย' },
+            { id: 24, category: 'ราชตระกูล', royal: 'พระราชปนัดดา', common: 'เหลน' },
+
+            // หมวดร่างกาย (34 คำ)
+            { id: 25, category: 'ร่างกาย', royal: 'พระอุระ', common: 'หน้าอก' },
+            { id: 26, category: 'ร่างกาย', royal: 'พระหทัย / พระกมล', common: 'หัวใจ' },
+            { id: 27, category: 'ร่างกาย', royal: 'พระอุทร', common: 'ท้อง' },
+            { id: 28, category: 'ร่างกาย', royal: 'พระนาภี', common: 'สะดือ' },
+            { id: 29, category: 'ร่างกาย', royal: 'พระกฤษฎี / บั้นพระองค์', common: 'สะเอว' },
+            { id: 30, category: 'ร่างกาย', royal: 'พระปรัศว์', common: 'สีข้าง' },
+            { id: 31, category: 'ร่างกาย', royal: 'พระผาสุกะ', common: 'ซี่โครง' },
+            { id: 32, category: 'ร่างกาย', royal: 'พระเศียร', common: 'ศีรษะ' },
+            { id: 33, category: 'ร่างกาย', royal: 'พระนลาฏ', common: 'หน้าผาก' },
+            { id: 34, category: 'ร่างกาย', royal: 'พระขนง / พระภมู', common: 'คิ้ว' },
+            { id: 35, category: 'ร่างกาย', royal: 'พระเนตร / พระจักษุ', common: 'ดวงตา' },
+            { id: 36, category: 'ร่างกาย', royal: 'พระนาสิก / พระนาสา', common: 'จมูก' },
+            { id: 37, category: 'ร่างกาย', royal: 'พระปราง', common: 'แก้ม' },
+            { id: 38, category: 'ร่างกาย', royal: 'พระโอษฐ์', common: 'ปาก' },
+            { id: 39, category: 'ร่างกาย', royal: 'พระเกศา', common: 'ผม' },
+            { id: 40, category: 'ร่างกาย', royal: 'พระกรรณ', common: 'หู' },
+            { id: 41, category: 'ร่างกาย', royal: 'พระพักตร์', common: 'ใบหน้า' },
+            { id: 42, category: 'ร่างกาย', royal: 'พระศอ', common: 'คอ' },
+            { id: 43, category: 'ร่างกาย', royal: 'พระรากขวัญ', common: 'ไหปลาร้า' },
+            { id: 44, category: 'ร่างกาย', royal: 'พระกร', common: 'แขน' },
+            { id: 45, category: 'ร่างกาย', royal: 'พระกัประ', common: 'ข้อศอก' },
+            { id: 46, category: 'ร่างกาย', royal: 'พระกัจฉะ', common: 'รักแร้' },
+            { id: 47, category: 'ร่างกาย', royal: 'พระหัตถ์', common: 'มือ' },
+            { id: 48, category: 'ร่างกาย', royal: 'พระปฤษฎางค์', common: 'หลัง' },
+            { id: 49, category: 'ร่างกาย', royal: 'พระโสณี', common: 'สะโพก' },
+            { id: 50, category: 'ร่างกาย', royal: 'พระที่นั่ง', common: 'ก้น' },
+            { id: 51, category: 'ร่างกาย', royal: 'พระเพลา', common: 'ขา/ตัก' },
+            { id: 52, category: 'ร่างกาย', royal: 'พระชานุ', common: 'เข่า' },
+            { id: 53, category: 'ร่างกาย', royal: 'พระชงฆ์', common: 'แข้ง' },
+            { id: 54, category: 'ร่างกาย', royal: 'พระบาท', common: 'เท้า' },
+            { id: 55, category: 'ร่างกาย', royal: 'พระฉวี', common: 'ผิวหนัง' },
+            { id: 56, category: 'ร่างกาย', royal: 'พระโลมา', common: 'ขน' },
+            { id: 57, category: 'ร่างกาย', royal: 'พระมังสา', common: 'เนื้อ' },
+            { id: 58, category: 'ร่างกาย', royal: 'พระอูรุ', common: 'ต้นขา' },
+
+            // หมวดเครื่องใช้ (22 คำ)
+            { id: 59, category: 'เครื่องใช้', royal: 'พระวิสูตร', common: 'ม่าน/มุ้ง' },
+            { id: 60, category: 'เครื่องใช้', royal: 'พระเขนย', common: 'หมอน' },
+            { id: 61, category: 'เครื่องใช้', royal: 'พระทวาร', common: 'ประตู' },
+            { id: 62, category: 'เครื่องใช้', royal: 'พระบัญชร', common: 'หน้าต่าง' },
+            { id: 63, category: 'เครื่องใช้', royal: 'ฉลองพระหัตถ์ช้อน', common: 'ช้อน' },
+            { id: 64, category: 'เครื่องใช้', royal: 'ฉลองพระหัตถ์ส้อม', common: 'ส้อม' },
+            { id: 65, category: 'เครื่องใช้', royal: 'ฉลองพระหัตถ์ตะเกียบ', common: 'ตะเกียบ' },
+            { id: 66, category: 'เครื่องใช้', royal: 'แก้วน้ำเสวย', common: 'แก้วน้ำ' },
+            { id: 67, category: 'เครื่องใช้', royal: 'พระสาง', common: 'หวี' },
+            { id: 68, category: 'เครื่องใช้', royal: 'พระแสงกรรบิด', common: 'มีดโกน' },
+            { id: 69, category: 'เครื่องใช้', royal: 'ซับพระองค์', common: 'ผ้าเช็ดตัว' },
+            { id: 70, category: 'เครื่องใช้', royal: 'ซับพระพักตร์', common: 'ผ้าเช็ดหน้า' },
+            { id: 71, category: 'เครื่องใช้', royal: 'พระภูษา', common: 'ผ้านุ่ง' },
+            { id: 72, category: 'เครื่องใช้', royal: 'นาฬิกาข้อพระหัตถ์', common: 'นาฬิกาข้อมือ' },
+            { id: 73, category: 'เครื่องใช้', royal: 'พระฉาย', common: 'กระจกส่อง' },
+            { id: 74, category: 'เครื่องใช้', royal: 'พระแสงปนาค', common: 'กรรไกร' },
+            { id: 75, category: 'เครื่องใช้', royal: 'พระแท่นบรรทม', common: 'เตียงนอน' },
+            { id: 76, category: 'เครื่องใช้', royal: 'พระราชอาสน์', common: 'ที่นั่ง' },
+            { id: 77, category: 'เครื่องใช้', royal: 'พระราชหัตถเลขา', common: 'จดหมาย' },
+            { id: 78, category: 'เครื่องใช้', royal: 'ฉลองพระเนตร', common: 'แว่นตา' },
+            { id: 79, category: 'เครื่องใช้', royal: 'เครื่องพระสุคนธ์', common: 'เครื่องหอม' },
+            { id: 80, category: 'เครื่องใช้', royal: 'อ่างสรง', common: 'อ่างอาบน้ำ' },
+
+            // หมวดคำกริยา (20 คำ)
+            { id: 81, category: 'คำกริยา', royal: 'พระราชดำรัส', common: 'คำพูด' },
+            { id: 82, category: 'คำกริยา', royal: 'ตรัส', common: 'พูด' },
+            { id: 83, category: 'คำกริยา', royal: 'เสด็จพระราชดำเนิน', common: 'เดินทางไปไกลๆ' },
+            { id: 84, category: 'คำกริยา', royal: 'เสด็จลง', common: 'เดินทางไปใกล้ๆ' },
+            { id: 85, category: 'คำกริยา', royal: 'ทรงพระราชนิพนธ์', common: 'แต่งหนังสือ' },
+            { id: 86, category: 'คำกริยา', royal: 'ทรงพระกาสะ', common: 'ไอ' },
+            { id: 87, category: 'คำกริยา', royal: 'ทรงพระสรวล', common: 'หัวเราะ' },
+            { id: 88, category: 'คำกริยา', royal: 'ทรงพระปรมาภิไธย', common: 'ลงชื่อ' },
+            { id: 89, category: 'คำกริยา', royal: 'ทรงพระเกษมสำราญ', common: 'สุขสบาย' },
+            { id: 90, category: 'คำกริยา', royal: 'พระราชโองการ', common: 'คำสั่ง' },
+            { id: 91, category: 'คำกริยา', royal: 'พระราโชวาท', common: 'คำสั่งสอน' },
+            { id: 92, category: 'คำกริยา', royal: 'พระราชปฏิสันถาร', common: 'ทักทาย' },
+            { id: 93, category: 'คำกริยา', royal: 'เสด็จประพาส', common: 'ไปเที่ยว' },
+            { id: 94, category: 'คำกริยา', royal: 'พระราชปุจฉา', common: 'ถาม' },
+            { id: 95, category: 'คำกริยา', royal: 'ถวายบังคม', common: 'ไหว้' },
+            { id: 96, category: 'คำกริยา', royal: 'ทอดพระเนตร', common: 'มองดู' },
+            { id: 97, category: 'คำกริยา', royal: 'พระราชทาน', common: 'ให้' },
+            { id: 98, category: 'คำกริยา', royal: 'ทรงเครื่อง', common: 'แต่งตัว' },
+            { id: 99, category: 'คำกริยา', royal: 'ประทับ', common: 'นั่ง' },
+            { id: 100, category: 'คำกริยา', royal: 'บรรทม', common: 'นอน' }
+        ];
+
+        const builtInVerbs = [
+            { r: 'กริ้ว', c: 'โกรธ' }, { r: 'ตรัส', c: 'พูด' }, { r: 'บรรทม', c: 'นอน' },
+            { r: 'สรง', c: 'อาบน้ำ' }, { r: 'เสด็จ', c: 'ไป' }, { r: 'ประชวร', c: 'เจ็บป่วย' },
+            { r: 'พระราชทาน', c: 'ให้' }, { r: 'เสวย', c: 'กิน' }, { r: 'โปรด', c: 'ชอบ/รัก/เอ็นดู' },
+            { r: 'ประทับ', c: 'อยู่/นั่ง' }, { r: 'ทอดพระเนตร', c: 'มองดู' }
+        ];
+
+        const rankTableData = [
+            { common: 'คำสั่ง', royal: 'พระบรมราชโองการ', rank: 'พระเจ้าแผ่นดิน' },
+            { common: 'คำสั่ง', royal: 'พระราชเสาวนีย์ / พระเสาวนีย์', rank: 'สมเด็จพระบรมราชินีนาถ / พระบรมราชินี / พระบรมราชชนนี' },
+            { common: 'คำสั่ง', royal: 'พระราชบัณฑูร / พระราชดำรัสสั่ง', rank: 'สมเด็จพระบรมโอรสาธิราช' },
+            { common: 'คำสั่ง', royal: 'พระราชบัญชา / พระราชดำรัสสั่ง', rank: 'สมเด็จพระบรมราชกุมารี' },
+            { common: 'คำสั่ง', royal: 'พระดำรัสสั่ง', rank: 'พระราชวงศ์' },
+            { common: 'คำสั่ง', royal: 'พระประศาสน์', rank: 'สมเด็จเจ้าพระยา' },
+            { common: 'คำพูด', royal: 'พระราชดำรัส / พระราชกระแส', rank: 'พระเจ้าแผ่นดิน / พระราชวงศ์ชั้นสูง' },
+            { common: 'คำพูด', royal: 'พระดำรัสสั่ง', rank: 'พระราชวงศ์ทั่วไป' },
+            { common: 'คำทักทาย (ทางการ)', royal: '(ทรง/มี) พระราชปฏิสันถาร', rank: 'พระเจ้าแผ่นดินใช้กับแขกเมือง / พระราชอาคันตุกะ' },
+            { common: 'คำทักทาย (ไม่เป็นทางการ)', royal: '(ทรง/ตรัส) ทักทาย', rank: 'พระเจ้าแผ่นดินใช้กับบุคคลทั่วไป' },
+            { common: 'จดหมาย', royal: 'พระราชหัตถเลขา', rank: 'พระเจ้าแผ่นดิน / สมเด็จพระบรมราชินีนาถ' },
+            { common: 'จดหมาย', royal: 'ลายพระหัตถ์', rank: 'พระราชวงศ์ / สมเด็จพระสังฆราช' },
+            { common: 'จดหมาย', royal: 'พระมหาสมณสาสน์', rank: 'สมเด็จพระมหาสมณเจ้า' },
+            { common: 'จดหมาย', royal: 'พระสมณสาสน์', rank: 'สมเด็จพระสังฆราชเจ้า' },
+            { common: 'จดหมาย', royal: 'พระราชสาสน์', rank: 'สาสน์ของประมุข' },
+            { common: 'อุปถัมภ์', royal: 'พระบรมราชูปถัมภ์', rank: 'พระเจ้าแผ่นดิน' },
+            { common: 'อุปถัมภ์', royal: 'พระบรมราชินูปถัมภ์', rank: 'สมเด็จพระบรมราชินีนาถ' },
+            { common: 'อุปถัมภ์', royal: 'พระราชูปถัมภ์', rank: 'สมเด็จพระบรมราชินี / ชนนี / โอรสาธิราช / กุมารี' },
+            { common: 'อุปถัมภ์', royal: 'พระอุปถัมภ์', rank: 'ราชวงศ์ทั่วไป' },
+            { common: 'ความอนุเคราะห์', royal: 'พระบรมราชานุเคราะห์', rank: 'พระเจ้าแผ่นดิน' },
+            { common: 'ความอนุเคราะห์', royal: 'พระราชานุเคราะห์', rank: 'พระราชวงศ์ชั้นสูง' },
+            { common: 'วันเกิด', royal: 'วันพระบรมราชสมภพ', rank: 'พระเจ้าแผ่นดิน' },
+            { common: 'วันเกิด', royal: 'วันพระราชสมภพ', rank: 'พระราชวงศ์ชั้นสูง' },
+            { common: 'วันเกิด', royal: 'วันประสูติ', rank: 'ราชวงศ์ทั่วไป' },
+            { common: 'วันทำบุญวันเกิด', royal: 'วันเฉลิมพระชนมพรรษา', rank: 'พระเจ้าแผ่นดิน / สมเด็จพระบรมราชินีนาถ' },
+            { common: 'วันทำบุญวันเกิด', royal: 'วันบำเพ็ญพระราชกุศลฉลองพระชนมายุ', rank: 'พระราชวงศ์ชั้นสูง' },
+            { common: 'วันทำบุญวันเกิด', royal: 'วันบำเพ็ญพระกุศลวันประสูติ', rank: 'ราชวงศ์ทั่วไป' },
+            { common: 'เสียชีวิต', royal: 'สวรรคต / เสด็จสวรรคต', rank: 'พระเจ้าแผ่นดิน / สมเด็จพระบรมราชินี / พระบรมราชชนนี / พระยุพราช' },
+            { common: 'เสียชีวิต', royal: 'ทิวงคต', rank: 'กรมพระราชวังบวรฯ / เจ้านายที่ทรงฐานันดรศักดิ์สูงเป็นพิเศษ' },
+            { common: 'เสียชีวิต', royal: 'สิ้นพระชนม์', rank: 'พระราชวงศ์ตั้งแต่สมเด็จเจ้าฟ้าถึงพระองค์เจ้า / สมเด็จพระสังฆราชขึ้นไป' },
+            { common: 'เสียชีวิต', royal: 'ถึงชีพิตักษัย / สิ้นชีพิตักษัย', rank: 'หม่อมเจ้า' },
+            { common: 'เสียชีวิต', royal: 'ถึงแก่พิราลัย', rank: 'เจ้าประเทศราช / สมเด็จเจ้าพระยา' },
+            { common: 'เสียชีวิต', royal: 'ถึงแก่อสัญกรรม', rank: 'ผู้ได้รับเครื่องราชฯ ชั้นปฐมจุลจอมเกล้า, นายกรัฐมนตรี, องคมนตรี, รัฐมนตรี ฯลฯ' },
+            { common: 'เสียชีวิต', royal: 'ถึงแก่อนิจกรรม', rank: 'ผู้ได้รับเครื่องราชฯ ชั้นประถมาภรณ์มงกุฎไทย, ทุติยจุลจอมเกล้า ฯลฯ' },
+            { common: 'เสียชีวิต', royal: 'ถึงแก่กรรม', rank: 'สุภาพชนทั่วไป' },
+            { common: 'ให้', royal: 'ทรงพระกรุณาโปรดเกล้าฯ พระราชทาน', rank: 'พระเจ้าแผ่นดิน' },
+            { common: 'ให้', royal: 'พระราชทาน', rank: 'พระราชวงศ์ชั้นสูง' },
+            { common: 'ให้', royal: 'ประทาน', rank: 'พระราชวงศ์ทั่วไป' },
+            { common: 'ลงชื่อ', royal: 'ลงพระปรมาภิไธย', rank: 'พระเจ้าแผ่นดิน' },
+            { common: 'ลงชื่อ', royal: 'ลงพระนามาภิไธย', rank: 'พระราชวงศ์ชั้นสูง' },
+            { common: 'ลงชื่อ', royal: 'ลงพระนาม', rank: 'พระราชวงศ์ทั่วไป' },
+            { common: 'อ่าน/เขียนหนังสือ', royal: 'ทรงพระอักษร', rank: 'พระเจ้าแผ่นดิน / พระราชวงศ์' },
+            { common: 'แต่งหนังสือ', royal: 'ทรงพระราชนิพนธ์', rank: 'พระเจ้าแผ่นดิน / พระราชวงศ์ชั้นสูง' },
+            { common: 'แต่งหนังสือ', royal: 'ทรงพระนิพนธ์ / ทรงนิพนธ์ / ทรงแต่ง', rank: 'พระราชวงศ์ทั่วไป' },
+            { common: 'ชอบ', royal: 'ต้องพระราชประสงค์', rank: 'พระเจ้าแผ่นดิน / พระราชวงศ์ชั้นสูง' },
+            { common: 'ชอบ', royal: 'ต้องพระประสงค์', rank: 'พระราชวงศ์ทั่วไป' }
+        ];
+
+        const sadetWords = ['เสด็จเข้า', 'เสด็จออก', 'เสด็จกลับ', 'เสด็จประพาส', 'เสด็จประทับ', 'เสด็จพระราชดำเนิน'];
+        const songVerbs = ['ทรงสดับ', 'ทรงฟัง', 'ทรงดำริ', 'ทรงรำพึง', 'ทรงยินดี', 'ทรงขอบใจ', 'ทรงสั่งสอน', 'ทรงชุบเลี้ยง', 'ทรงปกครอง', 'ทรงดูแล', 'ทรงช่วยเหลือ'];
+        const songNouns = ['ทรงเมตตา', 'ทรงกรุณา', 'ทรงอุตสาหะ', 'ทรงฟุตบอล', 'ทรงสกี', 'ทรงรถ', 'ทรงแบดมินตัน'];
+
+        const pronounData = [
+            { person: 'แทนชื่อผู้พูด (บุรุษที่ ๑)', royal: 'ข้าพระพุทธเจ้า', usedFor: 'พระมหากษัตริย์' },
+            { person: 'แทนชื่อผู้พูด (บุรุษที่ ๑)', royal: 'กระผม, ดิฉัน', usedFor: 'ผู้ใหญ่, พระสงฆ์' },
+            { person: 'แทนชื่อผู้ที่พูดด้วย (บุรุษที่ ๒)', royal: 'ใต้ฝ่าละอองธุลีพระบาท', usedFor: 'พระมหากษัตริย์' },
+            { person: 'แทนชื่อผู้ที่พูดด้วย (บุรุษที่ ๒)', royal: 'ใต้ฝ่าละอองพระบาท', usedFor: 'พระบรมราชินี / พระบรมราชชนนี / พระบรมโอรสาธิราช / พระบรมราชกุมารี' },
+            { person: 'แทนชื่อผู้ที่พูดด้วย (บุรุษที่ ๒)', royal: 'ฝ่าพระบาท', usedFor: 'เจ้านายชั้นสูง' },
+            { person: 'แทนชื่อผู้ที่พูดด้วย (บุรุษที่ ๒)', royal: 'พระคุณเจ้า', usedFor: 'พระสงฆ์ผู้ทรงสมณศักดิ์' },
+            { person: 'แทนชื่อผู้ที่พูดด้วย (บุรุษที่ ๒)', royal: 'พระคุณท่าน', usedFor: 'พระภิกษุสงฆ์ทั่วไป' },
+            { person: 'แทนชื่อผู้ที่พูดด้วย (บุรุษที่ ๒)', royal: 'พระเดชพระคุณ', usedFor: 'เจ้านาย หรือพระภิกษุที่นับถือ' },
+            { person: 'แทนผู้ที่พูดถึง (บุรุษที่ ๓)', royal: 'พระองค์', usedFor: 'พระพุทธเจ้า, พระราชา, เทพผู้เป็นใหญ่' },
+            { person: 'แทนผู้ที่พูดถึง (บุรุษที่ ๓)', royal: 'ท่าน', usedFor: 'เจ้านาย, ขุนนางผู้ใหญ่, พระภิกษุ, ผู้ใหญ่ที่นับถือ' }
+        ];
+
+        // State
+        let favorites = JSON.parse(localStorage.getItem('royal_favs') || '[]');
+        let mastered = JSON.parse(localStorage.getItem('royal_mastered') || '[]');
+        let activeDictCategory = 'all';
+
+        // Flashcards state
+        let fcList = [];
+        let fcIndex = 0;
+
+        // Quiz state
+        let quizQuestions = [];
+        let quizIndex = 0;
+        let quizScore = 0;
+        let quizMode = 'royal-to-common';
+        let quizAnswered = false;
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+        window.onload = function() {
+            // Load Dark Mode Preference
+            if (localStorage.getItem('royal_theme') === 'dark' || (!('royal_theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').className = 'fa-solid fa-sun text-lg';
+            }
+
+            // Populate Static/Summary Sections
+            renderSummaryContent();
+            switchSection('summary');
+            switchVerbTab(1);
+            renderFilterPills();
+            renderDictionary();
+        };
+
+        // ==========================================
+        // THEME & NAVIGATION
+        // ==========================================
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('royal_theme', isDark ? 'dark' : 'light');
+            document.getElementById('theme-icon').className = isDark ? 'fa-solid fa-sun text-lg' : 'fa-solid fa-moon text-lg';
+        }
+
+        function switchSection(sectionId) {
+            const sections = ['summary', 'dictionary', 'flashcards', 'quiz'];
+            sections.forEach(id => {
+                document.getElementById('section-' + id).classList.toggle('hidden', id !== sectionId);
+                
+                // Desktop Nav styling
+                const btn = document.getElementById('nav-' + id);
+                if (id === sectionId) {
+                    btn.className = 'nav-btn px-4 py-2 rounded-lg font-heading text-sm font-semibold transition-all flex items-center space-x-2 bg-royal-gold text-royal-indigoDark shadow-gold';
+                } else {
+                    btn.className = 'nav-btn px-4 py-2 rounded-lg font-heading text-sm font-medium transition-all flex items-center space-x-2 text-slate-200 hover:bg-white/10';
+                }
+
+                // Mobile Nav styling
+                const mbtn = document.getElementById('mnav-' + id);
+                if (id === sectionId) {
+                    mbtn.className = 'mnav-btn flex-1 min-w-[85px] py-2.5 text-xs font-heading font-semibold flex flex-col items-center space-y-1 text-royal-goldLight border-b-2 border-royal-gold bg-white/5';
+                } else {
+                    mbtn.className = 'mnav-btn flex-1 min-w-[85px] py-2.5 text-xs font-heading flex flex-col items-center space-y-1 text-slate-300 border-b-2 border-transparent';
+                }
+            });
+
+            if (sectionId === 'flashcards') {
+                initFlashcards();
+            } else if (sectionId === 'dictionary') {
+                renderFilterPills();
+                renderDictionary();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchVerbTab(num) {
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById('vcontent-' + i).classList.toggle('hidden', i !== num);
+                const btn = document.getElementById('vtab-' + i);
+                if (i === num) {
+                    btn.className = 'vtab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl font-heading text-sm font-semibold transition-all border-b-2 border-royal-gold text-royal-indigo dark:text-royal-goldLight bg-white dark:bg-slate-900';
+                } else {
+                    btn.className = 'vtab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl font-heading text-sm font-medium transition-all border-b-2 border-transparent text-slate-500 hover:text-royal-indigo dark:hover:text-slate-200';
+                }
+            }
+        }
+
+        // ==========================================
+        // SUMMARY RENDERERS
+        // ==========================================
+        function renderSummaryContent() {
+            // Built-in Verbs
+            const biGrid = document.getElementById('builtin-verbs-grid');
+            biGrid.innerHTML = builtInVerbs.map(v => `
+                <div class="p-3.5 rounded-xl bg-royal-cream dark:bg-slate-800 border border-royal-gold/25 flex flex-col items-center text-center hover:border-royal-gold transition-colors">
+                    <span class="font-heading font-bold text-royal-indigo dark:text-royal-goldLight text-base">${v.r}</span>
+                    <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">= ${v.c}</span>
+                </div>
+            `).join('');
+
+            // Rank Table
+            filterRankTable();
+
+            // Sadet Grid
+            document.getElementById('sadet-grid').innerHTML = sadetWords.map(w => `
+                <div class="p-3.5 rounded-xl bg-indigo-50/60 dark:bg-slate-800 border border-indigo-200/60 dark:border-slate-700 font-heading font-medium text-royal-indigo dark:text-indigo-200 text-center">
+                    ${w}
+                </div>
+            `).join('');
+
+            // Song Lists
+            document.getElementById('song-verb-list').innerHTML = songVerbs.map(w => `
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium">${w}</span>
+            `).join('');
+            document.getElementById('song-noun-list').innerHTML = songNouns.map(w => `
+                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium">${w}</span>
+            `).join('');
+
+            // Pronouns Table
+            document.getElementById('pronoun-table-body').innerHTML = pronounData.map(p => `
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
+                    <td class="px-4 py-3 text-slate-600 dark:text-slate-300 font-medium">${p.person}</td>
+                    <td class="px-4 py-3 font-heading font-semibold text-royal-indigo dark:text-royal-goldLight">${p.royal}</td>
+                    <td class="px-4 py-3 text-slate-600 dark:text-slate-300">${p.usedFor}</td>
+                </tr>
+            `).join('');
+        }
+
+        function filterRankTable() {
+            const q = document.getElementById('rank-table-search').value.trim().toLowerCase();
+            const filtered = rankTableData.filter(row => 
+                row.common.toLowerCase().includes(q) || 
+                row.royal.toLowerCase().includes(q) || 
+                row.rank.toLowerCase().includes(q)
+            );
+            document.getElementById('rank-table-body').innerHTML = filtered.length ? filtered.map(row => `
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
+                    <td class="px-4 py-3 font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap">${row.common}</td>
+                    <td class="px-4 py-3 font-heading font-semibold text-royal-indigo dark:text-royal-goldLight">${row.royal}</td>
+                    <td class="px-4 py-3 text-slate-600 dark:text-slate-300 text-xs sm:text-sm">${row.rank}</td>
+                </tr>
+            `).join('') : `<tr><td colspan="3" class="px-4 py-6 text-center text-slate-400">ไม่พบข้อมูลที่ค้นหา</td></tr>`;
+        }
+
+        // ==========================================
+        // DICTIONARY & SEARCH
+        // ==========================================
+        function renderFilterPills() {
+            const cats = [
+                { id: 'all', label: 'ทั้งหมด' },
+                { id: 'ราชตระกูล', label: 'หมวดราชตระกูล' },
+                { id: 'ร่างกาย', label: 'หมวดร่างกาย' },
+                { id: 'เครื่องใช้', label: 'หมวดเครื่องใช้' },
+                { id: 'คำกริยา', label: 'หมวดคำกริยา' },
+                { id: 'favorites', label: `⭐ รายการโปรด (${favorites.length})` }
+            ];
+            document.getElementById('dict-filter-pills').innerHTML = cats.map(c => {
+                const active = activeDictCategory === c.id;
+                return `<button onclick="setDictCategory('${c.id}')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-heading transition-all ${active ? 'bg-royal-indigo text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-royal-gold/20'}">${c.label}</button>`;
+            }).join('');
+        }
+
+        function setDictCategory(cat) {
+            activeDictCategory = cat;
+            renderFilterPills();
+            renderDictionary();
+        }
+
+        function clearSearch() {
+            document.getElementById('dict-search').value = '';
+            renderDictionary();
+        }
+
+        function resetDictFilters() {
+            document.getElementById('dict-search').value = '';
+            activeDictCategory = 'all';
+            renderFilterPills();
+            renderDictionary();
+        }
+
+        function renderDictionary() {
+            const query = document.getElementById('dict-search').value.trim().toLowerCase();
+            document.getElementById('btn-clear-search').classList.toggle('hidden', !query);
+
+            const filtered = vocabData.filter(item => {
+                const matchCat = activeDictCategory === 'all' || 
+                    (activeDictCategory === 'favorites' ? favorites.includes(item.id) : item.category === activeDictCategory);
+                const matchQuery = !query || item.royal.toLowerCase().includes(query) || item.common.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            document.getElementById('dict-count').textContent = filtered.length;
+            const grid = document.getElementById('dict-grid');
+            const empty = document.getElementById('dict-empty');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            const badgeColors = {
+                'ราชตระกูล': 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300',
+                'ร่างกาย': 'bg-rose-100 text-rose-800 dark:bg-rose-900/30 dark:text-rose-300',
+                'เครื่องใช้': 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300',
+                'คำกริยา': 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-300'
+            };
+
+            grid.innerHTML = filtered.map(item => {
+                const isFav = favorites.includes(item.id);
+                return `
+                <div class="group bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm hover:shadow-royal border border-slate-200/80 dark:border-slate-800 hover:border-royal-gold/50 transition-all flex flex-col justify-between">
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-heading font-medium ${badgeColors[item.category]}">${item.category}</span>
+                        <div class="flex items-center space-x-1">
+                            <button onclick="copyText('${item.royal.replace(/'/g, "\\'")}', '${item.common.replace(/'/g, "\\'")}')" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-royal-indigo dark:hover:text-royal-goldLight transition-colors flex items-center justify-center" title="คัดลอกคำศัพท์">
+                                <i class="fa-regular fa-copy text-sm"></i>
+                            </button>
+                            <button onclick="toggleFavorite(${item.id})" class="w-8 h-8 rounded-full hover:bg-amber-50 dark:hover:bg-amber-900/20 transition-colors flex items-center justify-center ${isFav ? 'text-amber-400' : 'text-slate-300 dark:text-slate-600 hover:text-amber-400'}" title="บุ๊กมาร์ก">
+                                <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-star text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-heading text-lg font-bold text-royal-indigo dark:text-royal-goldLight leading-snug">${item.royal}</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 flex items-center">
+                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-royal-gold mr-2"></span>
+                            ${item.common}
+                        </p>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function toggleFavorite(id) {
+            if (favorites.includes(id)) {
+                favorites = favorites.filter(f => f !== id);
+                showToast('ลบออกจากรายการโปรดแล้ว', 'fa-regular fa-star');
+            } else {
+                favorites.push(id);
+                showToast('บันทึกในรายการโปรดแล้ว', 'fa-solid fa-star');
+            }
+            localStorage.setItem('royal_favs', JSON.stringify(favorites));
+            renderFilterPills();
+            renderDictionary();
+        }
+
+        function copyText(royal, common) {
+            const text = `${royal} (${common})`;
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast(`คัดลอก "${royal}" แล้ว`, 'fa-solid fa-check-circle');
+            } catch (e) {
+                showToast('ไม่สามารถคัดลอกได้', 'fa-solid fa-triangle-exclamation');
+            }
+            document.body.removeChild(temp);
+        }
+
+        function showToast(msg, icon = 'fa-solid fa-check-circle') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast-icon').className = icon;
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 2200);
+        }
+
+        // ==========================================
+        // FLASHCARDS (3D FLIP)
+        // ==========================================
+        function initFlashcards() {
+            const cat = document.getElementById('fc-category').value;
+            if (cat === 'all') {
+                fcList = [...vocabData];
+            } else if (cat === 'favorites') {
+                fcList = vocabData.filter(v => favorites.includes(v.id));
+            } else {
+                fcList = vocabData.filter(v => v.category === cat);
+            }
+            fcIndex = 0;
+
+            const isEmpty = fcList.length === 0;
+            document.getElementById('fc-empty-msg').classList.toggle('hidden', !isEmpty);
+            document.getElementById('fc-stage').classList.toggle('hidden', isEmpty);
+            document.getElementById('fc-controls').classList.toggle('hidden', isEmpty);
+
+            updateFlashcardUI();
+        }
+
+        function shuffleFlashcards() {
+            for (let i = fcList.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [fcList[i], fcList[j]] = [fcList[j], fcList[i]];
+            }
+            fcIndex = 0;
+            updateFlashcardUI();
+            showToast('สุ่มลำดับบัตรคำเรียบร้อยแล้ว', 'fa-solid fa-shuffle');
+        }
+
+        function flipCard() {
+            document.getElementById('fc-inner').classList.toggle('rotate-y-180');
+        }
+
+        function updateFlashcardUI() {
+            if (fcList.length === 0) {
+                document.getElementById('fc-counter').textContent = '0 / 0';
+                document.getElementById('fc-mastered-count').textContent = '0';
+                document.getElementById('fc-progress-bar').style.width = '0%';
+                return;
+            }
+            // Unflip first
+            document.getElementById('fc-inner').classList.remove('rotate-y-180');
+
+            const card = fcList[fcIndex];
+            document.getElementById('fc-badge-front').textContent = card.category;
+            document.getElementById('fc-badge-back').textContent = card.category;
+            document.getElementById('fc-word-front').textContent = card.royal;
+            document.getElementById('fc-word-back').textContent = card.common;
+            document.getElementById('fc-royal-small').textContent = `คำราชาศัพท์: ${card.royal}`;
+
+            document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${fcList.length}`;
+            const masteredInList = fcList.filter(c => mastered.includes(c.id)).length;
+            document.getElementById('fc-mastered-count').textContent = masteredInList;
+            const pct = ((fcIndex + 1) / fcList.length) * 100;
+            document.getElementById('fc-progress-bar').style.width = `${pct}%`;
+
+            // Mastered Button state
+            const isM = mastered.includes(card.id);
+            const btn = document.getElementById('btn-mastered');
+            if (isM) {
+                btn.className = 'px-6 py-3 rounded-xl bg-emerald-600 text-white border border-emerald-600 font-heading text-sm font-semibold transition-all flex items-center space-x-2 shadow-sm';
+                btn.innerHTML = '<i class="fa-solid fa-circle-check text-lg"></i><span>จำได้แล้ว</span>';
+            } else {
+                btn.className = 'px-6 py-3 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 font-heading text-sm font-semibold transition-all flex items-center space-x-2';
+                btn.innerHTML = '<i class="fa-regular fa-circle-check text-lg"></i><span>จำได้แล้ว</span>';
+            }
+        }
+
+        function prevCard() {
+            if (fcList.length === 0) return;
+            fcIndex = (fcIndex - 1 + fcList.length) % fcList.length;
+            updateFlashcardUI();
+        }
+
+        function nextCard() {
+            if (fcList.length === 0) return;
+            fcIndex = (fcIndex + 1) % fcList.length;
+            updateFlashcardUI();
+        }
+
+        function toggleMastered() {
+            if (fcList.length === 0) return;
+            const id = fcList[fcIndex].id;
+            if (mastered.includes(id)) {
+                mastered = mastered.filter(m => m !== id);
+            } else {
+                mastered.push(id);
+            }
+            localStorage.setItem('royal_mastered', JSON.stringify(mastered));
+            updateFlashcardUI();
+        }
+
+        // ==========================================
+        // QUIZ MODE
+        // ==========================================
+        function startQuiz() {
+            const cat = document.getElementById('quiz-category').value;
+            const amount = parseInt(document.getElementById('quiz-amount').value, 10);
+            quizMode = document.getElementById('quiz-mode').value;
+
+            let pool = cat === 'all' ? [...vocabData] : vocabData.filter(v => v.category === cat);
+            // Shuffle pool
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            quizQuestions = pool.slice(0, Math.min(amount, pool.length));
+            quizIndex = 0;
+            quizScore = 0;
+
+            document.getElementById('quiz-setup').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+            document.getElementById('quiz-total-num').textContent = quizQuestions.length;
+
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            quizAnswered = false;
+            const q = quizQuestions[quizIndex];
+            document.getElementById('quiz-current-num').textContent = quizIndex + 1;
+            document.getElementById('quiz-score-live').textContent = quizScore;
+            document.getElementById('quiz-progress-bar').style.width = `${((quizIndex + 1) / quizQuestions.length) * 100}%`;
+
+            document.getElementById('quiz-question-cat').textContent = `หมวด${q.category}`;
+            if (quizMode === 'royal-to-common') {
+                document.getElementById('quiz-question-label').textContent = 'คำราชาศัพท์นี้ตรงกับคำสามัญใด?';
+                document.getElementById('quiz-question-word').textContent = q.royal;
+            } else {
+                document.getElementById('quiz-question-label').textContent = 'คำสามัญนี้ตรงกับคำราชาศัพท์ใด?';
+                document.getElementById('quiz-question-word').textContent = q.common;
+            }
+
+            // Generate 3 distractors
+            const distractors = vocabData
+                .filter(v => v.id !== q.id)
+                .sort(() => 0.5 - Math.random())
+                .slice(0, 3);
+            const options = [q, ...distractors].sort(() => 0.5 - Math.random());
+
+            const optContainer = document.getElementById('quiz-options');
+            optContainer.innerHTML = options.map(opt => {
+                const label = quizMode === 'royal-to-common' ? opt.common : opt.royal;
+                return `<button onclick="selectQuizOption(${opt.id}, this)" class="quiz-opt-btn p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-royal-cream dark:bg-slate-800 hover:border-royal-gold font-heading text-sm sm:text-base font-medium text-left transition-all">${label}</button>`;
+            }).join('');
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+        }
+
+        function selectQuizOption(selectedId, btnEl) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            const q = quizQuestions[quizIndex];
+            const isCorrect = selectedId === q.id;
+            const allBtns = document.querySelectorAll('.quiz-opt-btn');
+
+            allBtns.forEach(b => b.disabled = true);
+
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-700', 'bg-rose-50', 'text-rose-700');
+
+            if (isCorrect) {
+                quizScore++;
+                document.getElementById('quiz-score-live').textContent = quizScore;
+                btnEl.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-900/30', 'text-emerald-700', 'dark:text-emerald-300');
+                feedback.classList.add('bg-emerald-50', 'dark:bg-emerald-900/20', 'text-emerald-700', 'dark:text-emerald-300');
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i>ถูกต้อง! <strong>${q.royal}</strong> = ${q.common}`;
+            } else {
+                btnEl.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-900/30', 'text-rose-700', 'dark:text-rose-300');
+                // Highlight correct answer
+                allBtns.forEach(b => {
+                    const correctLabel = quizMode === 'royal-to-common' ? q.common : q.royal;
+                    if (b.textContent === correctLabel) {
+                        b.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-900/30', 'text-emerald-700', 'dark:text-emerald-300');
+                    }
+                });
+                feedback.classList.add('bg-rose-50', 'dark:bg-rose-900/20', 'text-rose-700', 'dark:text-rose-300');
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i>ยังไม่ถูกต้อง คำตอบที่ถูกคือ <strong>${q.royal} = ${q.common}</strong>`;
+            }
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.innerHTML = quizIndex + 1 === quizQuestions.length ? 'ดูผลคะแนน <i class="fa-solid fa-flag-checkered ml-1"></i>' : 'ข้อถัดไป <i class="fa-solid fa-arrow-right ml-1"></i>';
+        }
+
+        function nextQuizQuestion() {
+            if (quizIndex + 1 < quizQuestions.length) {
+                quizIndex++;
+                renderQuizQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('quiz-final-score').textContent = quizScore;
+            document.getElementById('quiz-final-total').textContent = quizQuestions.length;
+
+            const pct = (quizScore / quizQuestions.length) * 100;
+            let msg = 'ลองทบทวนคำศัพท์อีกครั้งนะครับ สู้ๆ!';
+            if (pct === 100) msg = 'เก่งมาก! คุณตอบถูกครบทุกข้อเลย ยอดเยี่ยมที่สุด!';
+            else if (pct >= 80) msg = 'ดีมากเลยครับ แม่นยำคำราชาศัพท์มาก!';
+            else if (pct >= 50) msg = 'ทำได้ดีครับ ลองฝึกฝนอีกนิดจะจำได้แม่นขึ้น!';
+            document.getElementById('quiz-result-message').textContent = msg;
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-setup').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
