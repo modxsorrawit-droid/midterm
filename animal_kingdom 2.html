@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>อาณาจักรสัตว์ (Animal Kingdom) - เว็บช่วยจำชีววิทยา</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Kanit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Kanit', 'Inter', sans-serif;
+            background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 50%, #f0fdf4 100%);
+            min-height: 100vh;
+        }
+
+        /* 3D Flashcard Flip Animation */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        /* Matching Game Animations */
+        @keyframes popSuccess {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        .animate-pop {
+            animation: popSuccess 0.35s ease-out;
+        }
+        .animate-shake {
+            animation: shakeError 0.35s ease-in-out;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        /* Tree connector lines */
+        .tree-line {
+            position: relative;
+        }
+        .tree-line::before {
+            content: '';
+            position: absolute;
+            left: -1rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #cbd5e1;
+        }
+        .tree-item {
+            position: relative;
+        }
+        .tree-item::before {
+            content: '';
+            position: absolute;
+            left: -1rem;
+            top: 1.5rem;
+            width: 1rem;
+            height: 2px;
+            background-color: #cbd5e1;
+        }
+    </style>
+</head>
+<body class="text-slate-700 antialiased pb-12">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-emerald-100">
+        <div class="max-w-5xl mx-auto px-4 py-3 sm:py-4">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-sky-400 flex items-center justify-center text-white text-xl shadow-md">
+                        <i class="fa-solid fa-dna"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-emerald-600 to-sky-600 bg-clip-text text-transparent">
+                            อาณาจักรสัตว์ (Animal Kingdom)
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-500">สรุปครบ 9 ไฟลัม พร้อมเกมช่วยจำให้แม่นเป๊ะ!</p>
+                    </div>
+                </div>
+                
+                <!-- Quick Stats Badge -->
+                <div class="hidden md:flex items-center gap-2 text-xs font-medium">
+                    <span class="px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <i class="fa-solid fa-layer-group mr-1"></i> 9 Phylum
+                    </span>
+                    <span class="px-3 py-1.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
+                        <i class="fa-solid fa-diagram-project mr-1"></i> 7 Subphylum
+                    </span>
+                    <span class="px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                        <i class="fa-solid fa-paw mr-1"></i> 6 Class
+                    </span>
+                </div>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <nav class="flex gap-2 mt-4 overflow-x-auto pb-1 no-scrollbar" id="nav-tabs">
+                <button onclick="switchTab('summary')" data-tab="summary" class="tab-btn flex-1 min-w-[110px] py-2.5 px-3 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2 bg-emerald-500 text-white shadow-md shadow-emerald-200">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>สรุปเนื้อหา</span>
+                </button>
+                <button onclick="switchTab('flashcards')" data-tab="flashcards" class="tab-btn flex-1 min-w-[110px] py-2.5 px-3 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2 bg-white text-slate-600 hover:bg-emerald-50 border border-slate-200">
+                    <i class="fa-solid fa-clone"></i>
+                    <span>แฟลชการ์ด</span>
+                </button>
+                <button onclick="switchTab('matching')" data-tab="matching" class="tab-btn flex-1 min-w-[110px] py-2.5 px-3 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2 bg-white text-slate-600 hover:bg-emerald-50 border border-slate-200">
+                    <i class="fa-solid fa-puzzle-piece"></i>
+                    <span>เกมจับคู่</span>
+                </button>
+                <button onclick="switchTab('typing')" data-tab="typing" class="tab-btn flex-1 min-w-[110px] py-2.5 px-3 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2 bg-white text-slate-600 hover:bg-emerald-50 border border-slate-200">
+                    <i class="fa-solid fa-keyboard"></i>
+                    <span>ฝึกเขียนชื่อ</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 mt-6">
+
+        <!-- ================= TAB 1: SUMMARY ================= -->
+        <section id="tab-summary" class="tab-content space-y-5">
+            <!-- Search & Filter Bar -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100 flex flex-col sm:flex-row gap-3 items-center justify-between">
+                <div class="relative w-full sm:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input type="text" id="summary-search" placeholder="ค้นหาชื่อไฟลัม หรือชื่อสัตว์..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 text-sm transition">
+                </div>
+                <div class="flex flex-wrap gap-2 w-full sm:w-auto justify-center sm:justify-end">
+                    <button onclick="setSummaryFilter('all')" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500 text-white transition">ทั้งหมด</button>
+                    <button onclick="setSummaryFilter('Phylum')" data-filter="Phylum" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-emerald-100 transition">เฉพาะ Phylum</button>
+                    <button onclick="setSummaryFilter('Subphylum')" data-filter="Subphylum" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-sky-100 transition">เฉพาะ Subphylum</button>
+                    <button onclick="setSummaryFilter('Class')" data-filter="Class" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-indigo-100 transition">เฉพาะ Class</button>
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="flex flex-wrap gap-4 text-xs text-slate-500 px-1">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span> Phylum (ไฟลัม)</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block"></span> Subphylum (ซับไฟลัม)</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-indigo-400 inline-block"></span> Class (คลาส)</span>
+            </div>
+
+            <!-- Summary Container -->
+            <div id="summary-container" class="space-y-4">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: FLASHCARDS ================= -->
+        <section id="tab-flashcards" class="tab-content hidden space-y-6">
+            <!-- Controls Top -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-sm font-medium text-slate-600">โหมดทบทวน:</span>
+                    <button onclick="setFlashcardMode('phylum')" id="fc-mode-phylum" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-500 text-white transition">เฉพาะ 9 Phylum</button>
+                    <button onclick="setFlashcardMode('all')" id="fc-mode-all" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-emerald-50 transition">ทั้งหมด (รวม Subphylum & Class)</button>
+                </div>
+                <button onclick="shuffleFlashcards()" class="px-4 py-1.5 rounded-xl text-xs font-medium bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-shuffle"></i> สลับการ์ด
+                </button>
+            </div>
+
+            <!-- Progress -->
+            <div class="max-w-lg mx-auto">
+                <div class="flex justify-between text-xs text-slate-500 mb-1.5 px-1">
+                    <span id="fc-counter">การ์ดที่ 1 / 9</span>
+                    <span>คลิกที่การ์ดเพื่อพลิกดูคำตอบ</span>
+                </div>
+                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div id="fc-progress" class="h-full bg-gradient-to-r from-emerald-400 to-sky-400 transition-all duration-300" style="width: 11%"></div>
+                </div>
+            </div>
+
+            <!-- 3D Card Area -->
+            <div class="max-w-lg mx-auto perspective-1000">
+                <div id="flashcard-inner" onclick="flipCard()" class="relative w-full h-72 sm:h-80 transform-style-3d cursor-pointer select-none">
+                    <!-- Front -->
+                    <div id="fc-front" class="absolute inset-0 backface-hidden bg-white rounded-3xl shadow-lg border-2 border-emerald-200 p-6 flex flex-col items-center justify-center text-center">
+                        <span id="fc-front-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 mb-4">Phylum</span>
+                        <div id="fc-front-emoji" class="text-5xl mb-3">🧽</div>
+                        <h2 id="fc-front-title" class="text-2xl sm:text-3xl font-bold text-slate-800">Porifera</h2>
+                        <p id="fc-front-sub" class="text-xs text-slate-400 mt-4"><i class="fa-regular fa-hand-pointer mr-1"></i>แตะเพื่อดูตัวอย่างสัตว์และทริคจำ</p>
+                    </div>
+                    <!-- Back -->
+                    <div id="fc-back" class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-emerald-500 to-sky-500 text-white rounded-3xl shadow-lg p-6 flex flex-col items-center justify-center text-center">
+                        <span id="fc-back-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/20 text-white mb-3">ตัวอย่างสิ่งมีชีวิต</span>
+                        <h2 id="fc-back-example" class="text-3xl sm:text-4xl font-bold mb-2">ฟองน้ำแก้ว</h2>
+                        <p id="fc-back-sci" class="text-sm text-emerald-100 font-medium mb-4">Phylum Porifera</p>
+                        <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3 text-xs sm:text-sm max-w-xs border border-white/20">
+                            <i class="fa-solid fa-lightbulb text-amber-300 mr-1"></i>
+                            <span id="fc-back-tip">Pori = รูพรุน ฟองน้ำมีรูเต็มตัว</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex items-center justify-center gap-4">
+                <button onclick="prevCard()" class="px-6 py-3 rounded-2xl bg-white border border-slate-200 shadow-sm hover:bg-slate-50 font-medium text-slate-700 transition flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> ก่อนหน้า
+                </button>
+                <button onclick="nextCard()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-sky-500 text-white shadow-md hover:opacity-95 font-medium transition flex items-center gap-2">
+                    ถัดไป <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: MATCHING GAME ================= -->
+        <section id="tab-matching" class="tab-content hidden space-y-5">
+            <!-- Game Header Stats -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-1.5 text-sm font-medium text-sky-700 bg-sky-50 px-3 py-1.5 rounded-xl border border-sky-200">
+                        <i class="fa-regular fa-clock"></i>
+                        <span id="match-timer">00:00</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-sm font-medium text-rose-600 bg-rose-50 px-3 py-1.5 rounded-xl border border-rose-200">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                        ผิด: <span id="match-mistakes">0</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-sm font-medium text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200">
+                        <i class="fa-solid fa-check-double"></i>
+                        คู่: <span id="match-progress">0/6</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="match-round" class="text-xs font-semibold text-slate-500 mr-2">รอบที่ 1</span>
+                    <button onclick="initMatchingGame()" class="px-4 py-1.5 rounded-xl text-xs font-medium bg-emerald-500 text-white hover:bg-emerald-600 transition flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-rotate-right"></i> เริ่มรอบใหม่
+                    </button>
+                </div>
+            </div>
+
+            <p class="text-center text-sm text-slate-500">เลือกจับคู่ <strong>ชื่อทางวิทยาศาสตร์ (ซ้าย)</strong> กับ <strong>ตัวอย่างสิ่งมีชีวิต (ขวา)</strong> ให้ถูกต้อง</p>
+
+            <!-- Matching Board -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                <!-- Left Column: Scientific Names -->
+                <div class="space-y-2.5" id="match-col-left">
+                    <!-- Rendered by JS -->
+                </div>
+                <!-- Right Column: Examples -->
+                <div class="space-y-2.5" id="match-col-right">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Round Complete Banner -->
+            <div id="match-win-banner" class="hidden bg-gradient-to-r from-emerald-500 to-sky-500 text-white rounded-3xl p-6 text-center shadow-lg animate-pop">
+                <div class="text-4xl mb-2">🎉✨</div>
+                <h3 class="text-2xl font-bold mb-1">ยอดเยี่ยมมาก! จับคู่ครบแล้ว</h3>
+                <p id="match-win-stats" class="text-emerald-100 text-sm mb-4">ใช้เวลา 00:00 | ผิด 0 ครั้ง</p>
+                <button onclick="initMatchingGame()" class="px-6 py-2.5 rounded-2xl bg-white text-emerald-600 font-semibold shadow hover:bg-emerald-50 transition">
+                    เล่นรอบถัดไป (สุ่มชุดใหม่) <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: TYPING QUIZ ================= -->
+        <section id="tab-typing" class="tab-content hidden space-y-6">
+            <!-- Mode Selector -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-sm font-medium text-slate-600">ขอบเขตคำถาม:</span>
+                    <button onclick="setTypingMode('phylum')" id="tp-mode-phylum" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-500 text-white transition">เฉพาะ 9 Phylum หลัก</button>
+                    <button onclick="setTypingMode('all')" id="tp-mode-all" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-emerald-50 transition">ทั้งหมด (รวม Subphylum & Class)</button>
+                </div>
+                <button onclick="startTypingQuiz()" class="px-4 py-1.5 rounded-xl text-xs font-medium bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-rotate-right"></i> เริ่มใหม่
+                </button>
+            </div>
+
+            <!-- Quiz Card -->
+            <div id="typing-quiz-box" class="max-w-xl mx-auto bg-white rounded-3xl shadow-md border border-emerald-100 p-6 sm:p-8 text-center">
+                <!-- Progress & Score -->
+                <div class="flex justify-between items-center text-xs font-medium text-slate-500 mb-4">
+                    <span id="tp-counter">ข้อที่ 1 / 9</span>
+                    <span class="text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">คะแนน: <span id="tp-score">0</span></span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-6">
+                    <div id="tp-progress" class="h-full bg-gradient-to-r from-emerald-400 to-sky-400 transition-all duration-300" style="width: 11%"></div>
+                </div>
+
+                <!-- Question -->
+                <div id="tp-emoji" class="text-5xl mb-2">🧽</div>
+                <h2 id="tp-example" class="text-3xl font-bold text-slate-800 mb-2">ฟองน้ำแก้ว</h2>
+                <p id="tp-question-label" class="text-sm font-medium text-sky-600 bg-sky-50 inline-block px-4 py-1.5 rounded-full mb-6">
+                    สัตว์นี้คือ <strong class="underline">Phylum</strong> อะไร? (พิมพ์เฉพาะชื่อ)
+                </p>
+
+                <!-- Hint Area -->
+                <div id="tp-hint-box" class="hidden mb-4 text-sm font-mono tracking-widest text-amber-700 bg-amber-50 border border-amber-200 rounded-xl py-2 px-4 inline-block">
+                    คำใบ้: P _ _ _ _ _ _ _ (8 ตัวอักษร)
+                </div>
+
+                <!-- Input Form -->
+                <form onsubmit="checkTypingAnswer(event)" class="space-y-4">
+                    <input type="text" id="tp-input" autocomplete="off" spellcheck="false" placeholder="พิมพ์คำตอบภาษาอังกฤษที่นี่..." class="w-full text-center text-lg py-3 px-4 rounded-2xl border-2 border-slate-200 focus:outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 transition">
+                    
+                    <div class="flex flex-wrap gap-2 justify-center">
+                        <button type="button" onclick="showTypingHint()" id="tp-hint-btn" class="px-4 py-2.5 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 font-medium text-sm transition flex items-center gap-1.5">
+                            <i class="fa-regular fa-lightbulb"></i> ขอคำใบ้
+                        </button>
+                        <button type="submit" id="tp-submit-btn" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 text-white font-medium text-sm shadow-md hover:opacity-95 transition">
+                            ตรวจคำตอบ
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Feedback Area -->
+                <div id="tp-feedback" class="hidden mt-5 p-4 rounded-2xl text-sm font-medium">
+                    <!-- JS injects feedback -->
+                </div>
+                
+                <button type="button" onclick="nextTypingQuestion()" id="tp-next-btn" class="hidden mt-4 w-full py-3 rounded-2xl bg-slate-800 text-white font-medium hover:bg-slate-700 transition">
+                    ข้อถัดไป <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+            </div>
+
+            <!-- Summary Result Box -->
+            <div id="typing-result-box" class="hidden max-w-xl mx-auto bg-white rounded-3xl shadow-lg border border-emerald-200 p-8 text-center">
+                <div class="text-5xl mb-3" id="tp-res-emoji">🏆</div>
+                <h2 class="text-2xl font-bold text-slate-800 mb-1">จบแบบฝึกหัดแล้ว!</h2>
+                <p id="tp-res-score" class="text-lg font-semibold text-emerald-600 mb-4">คุณได้ 9 / 9 คะแนน (100%)</p>
+                <div id="tp-res-review" class="text-left max-h-60 overflow-y-auto space-y-2 mb-6 pr-1">
+                    <!-- Review wrong/all items -->
+                </div>
+                <button onclick="startTypingQuiz()" class="px-8 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-sky-500 text-white font-semibold shadow-md hover:opacity-95 transition">
+                    <i class="fa-solid fa-rotate-right mr-1"></i> ทำแบบทดสอบอีกครั้ง
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl mx-auto px-4 mt-12 text-center text-xs text-slate-400">
+        <p>สร้างขึ้นเพื่อช่วยจำบทเรียนชีววิทยาเรื่องอาณาจักรสัตว์ • แสดงชื่อทางวิทยาศาสตร์ที่ถูกต้องพร้อมหมายเหตุจากโน้ต</p>
+    </footer>
+
+    <!-- Application Script -->
+    <script>
+        // ================= DATA =================
+        const animalData = [
+            {
+                id: 1, level: 'Phylum', name: 'Porifera', fullTitle: 'Phylum Porifera',
+                example: 'ฟองน้ำแก้ว', emoji: '🧽',
+                tip: 'Pori = รูพรุน ฟองน้ำมีรูพรุนเต็มตัวเพื่อกรองอาหาร',
+                note: ''
+            },
+            {
+                id: 2, level: 'Phylum', name: 'Cnidaria', fullTitle: 'Phylum Cnidaria',
+                example: 'Hydra', emoji: '🪼',
+                tip: 'Cnida = เข็มพิษ ใช้จับเหยื่อ เช่น ไฮดรา แมงกะพรุน',
+                note: 'ในโน้ตเขียน Cnidania ชื่อที่ถูกต้องคือ Cnidaria'
+            },
+            {
+                id: 3, level: 'Phylum', name: 'Platyhelminthes', fullTitle: 'Phylum Platyhelminthes',
+                example: 'Planaria', emoji: '〰️',
+                tip: 'Platy = แบน (Plate) เช่น หนอนตัวแบน พลานาเรีย',
+                note: ''
+            },
+            {
+                id: 4, level: 'Phylum', name: 'Mollusca', fullTitle: 'Phylum Mollusca',
+                example: 'หมึก', emoji: '🦑',
+                tip: 'Mollus = นุ่ม ลำตัวอ่อนนุ่ม เช่น หมึก หอย',
+                note: ''
+            },
+            {
+                id: 5, level: 'Phylum', name: 'Annelida', fullTitle: 'Phylum Annelida',
+                example: 'ไส้เดือน', emoji: '🪱',
+                tip: 'Annelus = วงแหวน ลำตัวแบ่งเป็นปล้องแท้จริง',
+                note: ''
+            },
+            {
+                id: 6, level: 'Phylum', name: 'Nematoda', fullTitle: 'Phylum Nematoda',
+                example: 'ไส้เดือนฝอย', emoji: '🧵',
+                tip: 'Nema = เส้นด้าย หนอนตัวกลม ลำตัวเรียวหัวท้าย',
+                note: ''
+            },
+            {
+                id: 7, level: 'Phylum', name: 'Arthropoda', fullTitle: 'Phylum Arthropoda',
+                example: 'สัตว์ขาปล้อง (แมงมุม, ตะขาบ, กุ้ง, แมลง)', emoji: '🦀',
+                tip: 'Arthro = ข้อต่อ, Poda = ขา สัตว์ที่มีขาเป็นข้อปล้อง',
+                note: '',
+                children: [
+                    {
+                        id: 71, level: 'Subphylum', parent: 'Arthropoda', name: 'Chelicerata', fullTitle: 'Subphylum Chelicerata',
+                        example: 'Spider', emoji: '🕷️',
+                        tip: 'Cheli = ก้ามหนีบ มีรยางค์คู่แรกเป็นเขี้ยวพิษ เช่น แมงมุม',
+                        note: ''
+                    },
+                    {
+                        id: 72, level: 'Subphylum', parent: 'Arthropoda', name: 'Myriapoda', fullTitle: 'Subphylum Myriapoda',
+                        example: 'ตะขาบ', emoji: '🐛',
+                        tip: 'Myria = หมื่น/มากมาย ขาเยอะมาก เช่น ตะขาบ กิ้งกือ',
+                        note: ''
+                    },
+                    {
+                        id: 73, level: 'Subphylum', parent: 'Arthropoda', name: 'Crustacea', fullTitle: 'Subphylum Crustacea',
+                        example: 'Shrimp', emoji: '🦐',
+                        tip: 'Crusta = เปลือกแข็ง ส่วนใหญ่อยู่ในน้ำ เช่น กุ้ง ปู',
+                        note: 'ในโน้ตเขียน Shimp ที่ถูกต้องคือ Shrimp'
+                    },
+                    {
+                        id: 74, level: 'Subphylum', parent: 'Arthropoda', name: 'Hexapoda', fullTitle: 'Subphylum Hexapoda',
+                        example: 'แมลง', emoji: '🐝',
+                        tip: 'Hexa = หก (6) สัตว์ที่มี 6 ขา ก็คือพวกแมลงนั่นเอง',
+                        note: ''
+                    }
+                ]
+            },
+            {
+                id: 8, level: 'Phylum', name: 'Echinodermata', fullTitle: 'Phylum Echinodermata',
+                example: 'ดาวทะเล', emoji: '⭐',
+                tip: 'Echino = หนาม, Derma = ผิว ผิวหนังมีหนามขรุขระ',
+                note: ''
+            },
+            {
+                id: 9, level: 'Phylum', name: 'Chordata', fullTitle: 'Phylum Chordata',
+                example: 'สัตว์มีกระดูกสันหลังและโนโตคอร์ด', emoji: '🐬',
+                tip: 'Chorda = เส้น/แกน มีโนโตคอร์ดพยุงร่างกาย',
+                note: '',
+                children: [
+                    {
+                        id: 91, level: 'Subphylum', parent: 'Chordata', name: 'Urochordata', fullTitle: 'Subphylum Urochordata',
+                        example: 'Tunicate', emoji: '🫧',
+                        tip: 'Uro = หาง มีโนโตคอร์ดเฉพาะที่หางตอนเป็นตัวอ่อน (เพรียงหัวหอม)',
+                        note: ''
+                    },
+                    {
+                        id: 92, level: 'Subphylum', parent: 'Chordata', name: 'Cephalochordata', fullTitle: 'Subphylum Cephalochordata',
+                        example: 'Amphioxus', emoji: '🐟',
+                        tip: 'Cephalo = หัว มีโนโตคอร์ดยาวตลอดตัวจรดหัวตลอดชีวิต',
+                        note: ''
+                    },
+                    {
+                        id: 93, level: 'Subphylum', parent: 'Chordata', name: 'Vertebrata', fullTitle: 'Subphylum Vertebrata',
+                        example: 'Hagfish', emoji: '🐍',
+                        tip: 'Vertebra = กระดูกสันหลัง สัตว์มีแกนสันหลัง (รวมปลา 6 คลาส)',
+                        note: '',
+                        children: [
+                            {
+                                id: 931, level: 'Class', parent: 'Vertebrata', name: 'Chondrichthyes', fullTitle: 'Class Chondrichthyes',
+                                example: 'Shark', emoji: '🦈',
+                                tip: 'Chondro = กระดูกอ่อน ปลากระดูกอ่อน เช่น ฉลาม กระเบน',
+                                note: ''
+                            },
+                            {
+                                id: 932, level: 'Class', parent: 'Vertebrata', name: 'Osteichthyes', fullTitle: 'Class Osteichthyes',
+                                example: 'ปลาทอง', emoji: '🐠',
+                                tip: 'Osteo = กระดูกแข็ง ปลากระดูกแข็ง เช่น ปลาทอง',
+                                note: ''
+                            },
+                            {
+                                id: 933, level: 'Class', parent: 'Vertebrata', name: 'Amphibia', fullTitle: 'Class Amphibia',
+                                example: 'กบ', emoji: '🐸',
+                                tip: 'Amphi = สอง ใช้ชีวิตสองแบบทั้งในน้ำและบนบก',
+                                note: ''
+                            },
+                            {
+                                id: 934, level: 'Class', parent: 'Vertebrata', name: 'Aves', fullTitle: 'Class Aves',
+                                example: 'Penguin', emoji: '🐧',
+                                tip: 'Aves = นก (นึกถึงคำว่า Aviation ที่แปลว่าการบิน)',
+                                note: ''
+                            },
+                            {
+                                id: 935, level: 'Class', parent: 'Vertebrata', name: 'Reptilia', fullTitle: 'Class Reptilia',
+                                example: 'จระเข้', emoji: '🐊',
+                                tip: 'Reptile = สัตว์เลื้อยคลาน มีเกล็ดแห้งปกคลุมลำตัว',
+                                note: 'ในโน้ตเขียน Reptile ชื่อคลาสที่เป็นทางการคือ Reptilia'
+                            },
+                            {
+                                id: 936, level: 'Class', parent: 'Vertebrata', name: 'Mammalia', fullTitle: 'Class Mammalia',
+                                example: 'Cat', emoji: '🐱',
+                                tip: 'Mamma = เต้านม สัตว์เลี้ยงลูกด้วยน้ำนม มีขนแบบเส้น',
+                                note: ''
+                            }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // Helper: Flatten data for Flashcards, Matching, Typing
+        function getFlatData(includeAll = true) {
+            const list = [];
+            animalData.forEach(p => {
+                // For Phylum 7 and 9 when doing "all", still include them for summary/study,
+                // or provide concise example for quiz
+                list.push({
+                    id: p.id, level: p.level, name: p.name, fullTitle: p.fullTitle,
+                    example: p.example, emoji: p.emoji, tip: p.tip, note: p.note
+                });
+                if (includeAll && p.children) {
+                    p.children.forEach(sub => {
+                        list.push({
+                            id: sub.id, level: sub.level, name: sub.name, fullTitle: sub.fullTitle,
+                            example: sub.example, emoji: sub.emoji, tip: sub.tip, note: sub.note
+                        });
+                        if (sub.children) {
+                            sub.children.forEach(cls => {
+                                list.push({
+                                    id: cls.id, level: cls.level, name: cls.name, fullTitle: cls.fullTitle,
+                                    example: cls.example, emoji: cls.emoji, tip: cls.tip, note: cls.note
+                                });
+                            });
+                        }
+                    });
+                }
+            });
+            return list;
+        }
+
+        // Utility: Shuffle array
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        // ================= TAB SWITCHING =================
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Show selected tab
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // Update button styles
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = 'tab-btn flex-1 min-w-[110px] py-2.5 px-3 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2 bg-emerald-500 text-white shadow-md shadow-emerald-200';
+                } else {
+                    btn.className = 'tab-btn flex-1 min-w-[110px] py-2.5 px-3 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2 bg-white text-slate-600 hover:bg-emerald-50 border border-slate-200';
+                }
+            });
+
+            // Initialize tab-specific logic if needed
+            if (tabId === 'matching' && !matchStarted) {
+                initMatchingGame();
+            } else if (tabId === 'typing' && typingDeck.length === 0) {
+                startTypingQuiz();
+            }
+        }
+
+        // ================= TAB 1: SUMMARY LOGIC =================
+        let summaryFilter = 'all';
+
+        function setSummaryFilter(filter) {
+            summaryFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === filter) {
+                    btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500 text-white transition';
+                } else {
+                    btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-emerald-100 transition';
+                }
+            });
+            renderSummary();
+        }
+
+        function renderSummary() {
+            const container = document.getElementById('summary-container');
+            const query = document.getElementById('summary-search').value.trim().toLowerCase();
+            container.innerHTML = '';
+
+            // If filtering by specific level other than 'all', show flat cards for clarity
+            if (summaryFilter !== 'all') {
+                const flat = getFlatData(true).filter(item => item.level === summaryFilter);
+                const filtered = flat.filter(item =>
+                    item.name.toLowerCase().includes(query) ||
+                    item.example.toLowerCase().includes(query) ||
+                    item.tip.toLowerCase().includes(query)
+                );
+
+                if (filtered.length === 0) {
+                    container.innerHTML = `<div class="text-center py-12 bg-white rounded-2xl text-slate-400">ไม่พบข้อมูลที่ค้นหา</div>`;
+                    return;
+                }
+
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3';
+                filtered.forEach(item => {
+                    const color = item.level === 'Phylum' ? 'emerald' : item.level === 'Subphylum' ? 'sky' : 'indigo';
+                    grid.innerHTML += `
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-${color}-100 hover:shadow-md transition">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-3xl">${item.emoji}</span>
+                                    <div>
+                                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-${color}-100 text-${color}-700">${item.level}</span>
+                                        <h3 class="text-lg font-bold text-slate-800">${item.name}</h3>
+                                        <p class="text-sm text-${color}-600 font-medium">→ ${item.example}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-3 bg-slate-50 p-2.5 rounded-xl"><i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i> ${item.tip}</p>
+                            ${item.note ? `<p class="text-[11px] text-amber-600 mt-1.5 px-1"><i class="fa-solid fa-circle-info mr-1"></i>${item.note}</p>` : ''}
+                        </div>
+                    `;
+                });
+                container.appendChild(grid);
+                return;
+            }
+
+            // Tree view for 'all'
+            let foundAny = false;
+            animalData.forEach(p => {
+                // Check match for phylum or any children
+                const pMatches = p.name.toLowerCase().includes(query) || p.example.toLowerCase().includes(query) || p.tip.toLowerCase().includes(query);
+                const subMatches = p.children ? p.children.some(s =>
+                    s.name.toLowerCase().includes(query) || s.example.toLowerCase().includes(query) ||
+                    (s.children && s.children.some(c => c.name.toLowerCase().includes(query) || c.example.toLowerCase().includes(query)))
+                ) : false;
+
+                if (query && !pMatches && !subMatches) return;
+                foundAny = true;
+
+                let childrenHTML = '';
+                if (p.children) {
+                    childrenHTML = `<div class="ml-6 sm:ml-8 mt-3 space-y-2.5 tree-line">`;
+                    p.children.forEach(sub => {
+                        let classHTML = '';
+                        if (sub.children) {
+                            classHTML = `<div class="ml-5 sm:ml-6 mt-2.5 space-y-2 tree-line">`;
+                            sub.children.forEach(cls => {
+                                classHTML += `
+                                    <div class="tree-item bg-indigo-50/70 border border-indigo-100 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                        <div class="flex items-center gap-2.5">
+                                            <span class="text-xl">${cls.emoji}</span>
+                                            <div>
+                                                <div class="flex items-center gap-2 flex-wrap">
+                                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-200/70 text-indigo-800">Class</span>
+                                                    <span class="font-bold text-slate-800 text-sm sm:text-base">${cls.name}</span>
+                                                    <span class="text-sm text-indigo-700 font-medium">→ ${cls.example}</span>
+                                                </div>
+                                                <p class="text-[11px] text-slate-500 mt-0.5"><i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i>${cls.tip}</p>
+                                                ${cls.note ? `<p class="text-[10px] text-amber-600 mt-0.5"><i class="fa-solid fa-circle-info mr-1"></i>${cls.note}</p>` : ''}
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            });
+                            classHTML += `</div>`;
+                        }
+
+                        childrenHTML += `
+                            <div class="tree-item bg-sky-50/70 border border-sky-100 rounded-xl p-3">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="text-2xl">${sub.emoji}</span>
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-200/70 text-sky-800">Subphylum</span>
+                                            <span class="font-bold text-slate-800 text-sm sm:text-base">${sub.name}</span>
+                                            <span class="text-sm text-sky-700 font-medium">→ ${sub.example}</span>
+                                        </div>
+                                        <p class="text-xs text-slate-500 mt-0.5"><i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i>${sub.tip}</p>
+                                        ${sub.note ? `<p class="text-[10px] text-amber-600 mt-0.5"><i class="fa-solid fa-circle-info mr-1"></i>${sub.note}</p>` : ''}
+                                    </div>
+                                </div>
+                                ${classHTML}
+                            </div>
+                        `;
+                    });
+                    childrenHTML += `</div>`;
+                }
+
+                container.innerHTML += `
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-emerald-100 hover:border-emerald-300 transition">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center flex-shrink-0 text-lg">
+                                ${p.id}
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Phylum</span>
+                                    <h3 class="text-lg sm:text-xl font-bold text-slate-800">${p.name}</h3>
+                                    <span class="text-2xl ml-1">${p.emoji}</span>
+                                    <span class="text-sm sm:text-base text-emerald-600 font-semibold">→ ${p.example}</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-1.5 bg-slate-50/80 px-3 py-1.5 rounded-lg inline-block">
+                                    <i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i> ทริคจำ: ${p.tip}
+                                </p>
+                                ${p.note ? `<p class="text-xs text-amber-600 mt-1.5"><i class="fa-solid fa-circle-info mr-1"></i>หมายเหตุ: ${p.note}</p>` : ''}
+                            </div>
+                        </div>
+                        ${childrenHTML}
+                    </div>
+                `;
+            });
+
+            if (!foundAny) {
+                container.innerHTML = `<div class="text-center py-12 bg-white rounded-2xl text-slate-400">ไม่พบข้อมูลที่ค้นหา</div>`;
+            }
+        }
+
+        document.getElementById('summary-search').addEventListener('input', renderSummary);
+
+        // ================= TAB 2: FLASHCARDS LOGIC =================
+        let fcMode = 'phylum';
+        let fcDeck = [];
+        let fcIndex = 0;
+        let isFlipped = false;
+
+        function setFlashcardMode(mode) {
+            fcMode = mode;
+            document.getElementById('fc-mode-phylum').className = mode === 'phylum'
+                ? 'px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-500 text-white transition'
+                : 'px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-emerald-50 transition';
+            document.getElementById('fc-mode-all').className = mode === 'all'
+                ? 'px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-500 text-white transition'
+                : 'px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-emerald-50 transition';
+            
+            fcDeck = getFlatData(mode === 'all');
+            fcIndex = 0;
+            renderFlashcard();
+        }
+
+        function shuffleFlashcards() {
+            fcDeck = shuffle(fcDeck);
+            fcIndex = 0;
+            renderFlashcard();
+        }
+
+        function renderFlashcard() {
+            if (isFlipped) {
+                document.getElementById('flashcard-inner').classList.remove('rotate-y-180');
+                isFlipped = false;
+            }
+
+            const card = fcDeck[fcIndex];
+            const color = card.level === 'Phylum' ? 'emerald' : card.level === 'Subphylum' ? 'sky' : 'indigo';
+
+            // Front
+            const badge = document.getElementById('fc-front-badge');
+            badge.textContent = card.level;
+            badge.className = `px-3 py-1 rounded-full text-xs font-semibold bg-${color}-100 text-${color}-700 mb-4`;
+            document.getElementById('fc-front-emoji').textContent = card.emoji;
+            document.getElementById('fc-front-title').textContent = card.name;
+            document.getElementById('fc-front').className = `absolute inset-0 backface-hidden bg-white rounded-3xl shadow-lg border-2 border-${color}-200 p-6 flex flex-col items-center justify-center text-center`;
+
+            // Back
+            document.getElementById('fc-back-example').textContent = card.example;
+            document.getElementById('fc-back-sci').textContent = card.fullTitle;
+            document.getElementById('fc-back-tip').textContent = card.tip;
+
+            // Progress
+            document.getElementById('fc-counter').textContent = `การ์ดที่ ${fcIndex + 1} / ${fcDeck.length}`;
+            document.getElementById('fc-progress').style.width = `${((fcIndex + 1) / fcDeck.length) * 100}%`;
+        }
+
+        function flipCard() {
+            isFlipped = !isFlipped;
+            document.getElementById('flashcard-inner').classList.toggle('rotate-y-180');
+        }
+
+        function nextCard() {
+            fcIndex = (fcIndex + 1) % fcDeck.length;
+            renderFlashcard();
+        }
+
+        function prevCard() {
+            fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+            renderFlashcard();
+        }
+
+        // ================= TAB 3: MATCHING GAME LOGIC =================
+        let matchStarted = false;
+        let matchRound = 0;
+        let matchTimerInterval = null;
+        let matchSeconds = 0;
+        let matchMistakes = 0;
+        let matchedCount = 0;
+        let currentPairs = [];
+        let selectedLeft = null;
+        let selectedRight = null;
+
+        function formatTime(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function initMatchingGame() {
+            matchStarted = true;
+            matchRound++;
+            matchSeconds = 0;
+            matchMistakes = 0;
+            matchedCount = 0;
+            selectedLeft = null;
+            selectedRight = null;
+
+            clearInterval(matchTimerInterval);
+            document.getElementById('match-timer').textContent = '00:00';
+            document.getElementById('match-mistakes').textContent = '0';
+            document.getElementById('match-round').textContent = `รอบที่ ${matchRound}`;
+            document.getElementById('match-win-banner').classList.add('hidden');
+
+            // Filter out container nodes with very long examples for cleaner matching
+            const pool = getFlatData(true).filter(item => item.id !== 7 && item.id !== 9);
+            currentPairs = shuffle(pool).slice(0, 6);
+            document.getElementById('match-progress').textContent = `0/${currentPairs.length}`;
+
+            const leftItems = shuffle(currentPairs);
+            const rightItems = shuffle(currentPairs);
+
+            const colLeft = document.getElementById('match-col-left');
+            const colRight = document.getElementById('match-col-right');
+            colLeft.innerHTML = '';
+            colRight.innerHTML = '';
+
+            leftItems.forEach(item => {
+                const color = item.level === 'Phylum' ? 'emerald' : item.level === 'Subphylum' ? 'sky' : 'indigo';
+                const btn = document.createElement('button');
+                btn.dataset.id = item.id;
+                btn.className = 'match-left w-full text-left p-4 rounded-2xl bg-white border-2 border-slate-200 shadow-sm hover:border-emerald-300 transition flex items-center justify-between';
+                btn.innerHTML = `
+                    <div>
+                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-${color}-100 text-${color}-700">${item.level}</span>
+                        <div class="font-bold text-slate-800 text-base sm:text-lg mt-0.5">${item.name}</div>
+                    </div>
+                    <i class="fa-solid fa-circle text-slate-200 text-xs status-icon"></i>
+                `;
+                btn.onclick = () => selectMatchItem('left', btn);
+                colLeft.appendChild(btn);
+            });
+
+            rightItems.forEach(item => {
+                const btn = document.createElement('button');
+                btn.dataset.id = item.id;
+                btn.className = 'match-right w-full text-left p-4 rounded-2xl bg-white border-2 border-slate-200 shadow-sm hover:border-sky-300 transition flex items-center gap-3';
+                btn.innerHTML = `
+                    <span class="text-2xl">${item.emoji}</span>
+                    <div class="font-semibold text-slate-700 text-base sm:text-lg flex-1">${item.example}</div>
+                    <i class="fa-solid fa-circle text-slate-200 text-xs status-icon"></i>
+                `;
+                btn.onclick = () => selectMatchItem('right', btn);
+                colRight.appendChild(btn);
+            });
+
+            matchTimerInterval = setInterval(() => {
+                matchSeconds++;
+                document.getElementById('match-timer').textContent = formatTime(matchSeconds);
+            }, 1000);
+        }
+
+        function selectMatchItem(side, btn) {
+            if (btn.disabled) return;
+
+            if (side === 'left') {
+                if (selectedLeft) selectedLeft.classList.remove('border-emerald-500', 'bg-emerald-50');
+                selectedLeft = btn;
+                btn.classList.add('border-emerald-500', 'bg-emerald-50');
+            } else {
+                if (selectedRight) selectedRight.classList.remove('border-sky-500', 'bg-sky-50');
+                selectedRight = btn;
+                btn.classList.add('border-sky-500', 'bg-sky-50');
+            }
+
+            if (selectedLeft && selectedRight) {
+                const leftEl = selectedLeft;
+                const rightEl = selectedRight;
+                selectedLeft = null;
+                selectedRight = null;
+
+                if (leftEl.dataset.id === rightEl.dataset.id) {
+                    // Correct Match!
+                    matchedCount++;
+                    document.getElementById('match-progress').textContent = `${matchedCount}/${currentPairs.length}`;
+                    
+                    [leftEl, rightEl].forEach(el => {
+                        el.disabled = true;
+                        el.className = 'w-full text-left p-4 rounded-2xl bg-emerald-100 border-2 border-emerald-500 text-emerald-800 shadow-sm animate-pop flex items-center justify-between gap-3 cursor-default opacity-90';
+                        const icon = el.querySelector('.status-icon');
+                        if (icon) icon.className = 'fa-solid fa-circle-check text-emerald-500 text-lg';
+                    });
+
+                    if (matchedCount === currentPairs.length) {
+                        clearInterval(matchTimerInterval);
+                        document.getElementById('match-win-stats').textContent = `ใช้เวลา ${formatTime(matchSeconds)} | ผิด ${matchMistakes} ครั้ง`;
+                        document.getElementById('match-win-banner').classList.remove('hidden');
+                    }
+                } else {
+                    // Wrong Match!
+                    matchMistakes++;
+                    document.getElementById('match-mistakes').textContent = matchMistakes;
+
+                    [leftEl, rightEl].forEach(el => {
+                        el.classList.add('border-rose-400', 'bg-rose-50', 'animate-shake');
+                        setTimeout(() => {
+                            el.classList.remove('border-rose-400', 'bg-rose-50', 'border-emerald-500', 'bg-emerald-50', 'border-sky-500', 'bg-sky-50', 'animate-shake');
+                        }, 450);
+                    });
+                }
+            }
+        }
+
+        // ================= TAB 4: TYPING QUIZ LOGIC =================
+        let tpMode = 'phylum';
+        let typingDeck = [];
+        let tpIndex = 0;
+        let tpScore = 0;
+        let tpHistory = [];
+        let tpAnswered = false;
+
+        function setTypingMode(mode) {
+            tpMode = mode;
+            document.getElementById('tp-mode-phylum').className = mode === 'phylum'
+                ? 'px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-500 text-white transition'
+                : 'px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-emerald-50 transition';
+            document.getElementById('tp-mode-all').className = mode === 'all'
+                ? 'px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-500 text-white transition'
+                : 'px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-emerald-50 transition';
+            startTypingQuiz();
+        }
+
+        function startTypingQuiz() {
+            const raw = getFlatData(tpMode === 'all');
+            typingDeck = shuffle(raw);
+            tpIndex = 0;
+            tpScore = 0;
+            tpHistory = [];
+            document.getElementById('typing-quiz-box').classList.remove('hidden');
+            document.getElementById('typing-result-box').classList.add('hidden');
+            renderTypingQuestion();
+        }
+
+        function renderTypingQuestion() {
+            tpAnswered = false;
+            const q = typingDeck[tpIndex];
+
+            document.getElementById('tp-counter').textContent = `ข้อที่ ${tpIndex + 1} / ${typingDeck.length}`;
+            document.getElementById('tp-score').textContent = tpScore;
+            document.getElementById('tp-progress').style.width = `${((tpIndex + 1) / typingDeck.length) * 100}%`;
+
+            document.getElementById('tp-emoji').textContent = q.emoji;
+            document.getElementById('tp-example').textContent = q.example;
+            document.getElementById('tp-question-label').innerHTML = `สัตว์นี้คือ <strong class="underline">${q.level}</strong> อะไร? (พิมพ์เฉพาะชื่อภาษาอังกฤษ)`;
+
+            const input = document.getElementById('tp-input');
+            input.value = '';
+            input.disabled = false;
+            input.className = 'w-full text-center text-lg py-3 px-4 rounded-2xl border-2 border-slate-200 focus:outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 transition';
+            input.focus();
+
+            document.getElementById('tp-hint-box').classList.add('hidden');
+            document.getElementById('tp-feedback').classList.add('hidden');
+            document.getElementById('tp-next-btn').classList.add('hidden');
+            document.getElementById('tp-submit-btn').classList.remove('hidden');
+            document.getElementById('tp-hint-btn').classList.remove('hidden');
+        }
+
+        function showTypingHint() {
+            const q = typingDeck[tpIndex];
+            const firstLetter = q.name[0];
+            const underscores = '_ '.repeat(q.name.length - 1).trim();
+            const hintBox = document.getElementById('tp-hint-box');
+            hintBox.textContent = `คำใบ้: ${firstLetter} ${underscores} (${q.name.length} ตัวอักษร)`;
+            hintBox.classList.remove('hidden');
+        }
+
+        function checkTypingAnswer(e) {
+            e.preventDefault();
+            if (tpAnswered) return;
+
+            const q = typingDeck[tpIndex];
+            const input = document.getElementById('tp-input');
+            const userAns = input.value.trim();
+
+            if (!userAns) return;
+
+            tpAnswered = true;
+            input.disabled = true;
+
+            const isCorrect = userAns.toLowerCase() === q.name.toLowerCase();
+            if (isCorrect) tpScore++;
+
+            tpHistory.push({
+                question: `${q.example} (${q.level})`,
+                correctAnswer: q.name,
+                userAnswer: userAns,
+                isCorrect
+            });
+
+            const fb = document.getElementById('tp-feedback');
+            fb.classList.remove('hidden');
+            if (isCorrect) {
+                input.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-700');
+                fb.className = 'mt-5 p-4 rounded-2xl text-sm font-medium bg-emerald-50 border border-emerald-200 text-emerald-700 animate-pop';
+                fb.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> ถูกต้อง! <strong>${q.fullTitle}</strong><br><span class="text-xs font-normal text-emerald-600 mt-1 inline-block">${q.tip}</span>`;
+            } else {
+                input.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-700');
+                fb.className = 'mt-5 p-4 rounded-2xl text-sm font-medium bg-rose-50 border border-rose-200 text-rose-700 animate-shake';
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> ยังไม่ถูกครับ คำตอบที่ถูกต้องคือ <strong>${q.name}</strong><br><span class="text-xs font-normal text-rose-600 mt-1 inline-block">${q.tip}</span>`;
+            }
+
+            document.getElementById('tp-score').textContent = tpScore;
+            document.getElementById('tp-submit-btn').classList.add('hidden');
+            document.getElementById('tp-hint-btn').classList.add('hidden');
+            document.getElementById('tp-next-btn').classList.remove('hidden');
+            document.getElementById('tp-next-btn').textContent = tpIndex + 1 === typingDeck.length ? 'ดูสรุปคะแนน' : 'ข้อถัดไป';
+        }
+
+        function nextTypingQuestion() {
+            if (tpIndex + 1 < typingDeck.length) {
+                tpIndex++;
+                renderTypingQuestion();
+            } else {
+                showTypingResult();
+            }
+        }
+
+        function showTypingResult() {
+            document.getElementById('typing-quiz-box').classList.add('hidden');
+            document.getElementById('typing-result-box').classList.remove('hidden');
+
+            const pct = Math.round((tpScore / typingDeck.length) * 100);
+            document.getElementById('tp-res-score').textContent = `คุณได้ ${tpScore} / ${typingDeck.length} คะแนน (${pct}%)`;
+            document.getElementById('tp-res-emoji').textContent = pct >= 80 ? '🏆' : pct >= 50 ? '👏' : '💪';
+
+            const review = document.getElementById('tp-res-review');
+            review.innerHTML = '';
+            tpHistory.forEach((h, i) => {
+                review.innerHTML += `
+                    <div class="p-3 rounded-xl border text-xs flex items-center justify-between gap-2 ${h.isCorrect ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}">
+                        <div>
+                            <span class="font-bold text-slate-700">${i + 1}. ${h.question}</span>
+                            <div class="text-slate-500 mt-0.5">คำตอบของคุณ: <span class="${h.isCorrect ? 'text-emerald-700 font-semibold' : 'text-rose-600 line-through'}">${h.userAnswer}</span></div>
+                        </div>
+                        <div class="text-right font-bold ${h.isCorrect ? 'text-emerald-600' : 'text-rose-600'}">
+                            ${h.isCorrect ? '<i class="fa-solid fa-check"></i>' : h.correctAnswer}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // ================= INITIALIZE =================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSummary();
+            setFlashcardMode('phylum');
+        });
+    </script>
+</body>
+</html>
